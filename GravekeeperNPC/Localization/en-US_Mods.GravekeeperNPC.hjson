@@ -8,6 +8,17 @@ NPCs: {
 		Dialogue1: Rare trinkets cost more. Some of them took a great many funerals to find.
 		Dialogue2: Keep fighting out there. My shelves will not fill themselves.
 		Dialogue3: Do not ask where I got it. You already know.
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
 	}
 }
 
