@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+.tml-save/
+*.tmod
+.vs/
+.idea/
+*.user
