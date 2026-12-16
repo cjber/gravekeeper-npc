@@ -3,6 +3,7 @@ NPCs: {
 		DisplayName: Gravekeeper
 		Bestiary: Tends the dead and keeps what they leave behind. Every enemy you put in the ground adds to the stock.
 		NoStock: Nothing to sell yet. Slay {0} of any enemy and I will have its leavings on my shelves.
+		NoStockProgress: You have slain {0} {1}. Slay {2} more and their leavings will join the shelves.
 		NextPage: Next page ({0}/{1})
 		Dialogue0: Every corpse leaves something. I just make sure it finds a good home.
 		Dialogue1: Rare trinkets cost more. Some of them took a great many funerals to find.
@@ -27,18 +28,61 @@ Configs: {
 		DisplayName: Gravekeeper NPC
 
 		KillsToUnlock: {
-			Label: Kills to unlock an enemy's loot
-			Tooltip: How many Bestiary kills of an enemy are needed before the Gravekeeper sells its drops
+			Label: Kills before an enemy's loot is sold
+			Tooltip: How many Bestiary kills of an enemy you need before the Gravekeeper stocks its drops. Bosses only need one defeat.
 		}
 
 		PriceMultiplier: {
 			Label: Price multiplier
-			Tooltip: Multiplies every price. At 1, a common drop costs its normal value; rarer drops cost up to 6 times more
+			Tooltip: Multiplies every price. At 1, a common drop costs its normal value; rarer drops cost up to 6 times more.
+		}
+
+		MinPriceSilver: {
+			Label: Minimum price (silver)
+			Tooltip: The least any item can cost, in silver, before the multiplier and rarity markup.
+		}
+
+		RarityMarkup: {
+			Label: Rare drops cost more
+			Tooltip: Charge extra for drops rarer than 1 in 10, up to 6 times the price. Turn off to price every item by value alone.
 		}
 
 		IncludeBossLoot: {
 			Label: Sell boss loot
-			Tooltip: Also sell the drops of bosses you have defeated
+			Tooltip: Also stock the drops of bosses after you have defeated them once.
+		}
+
+		SortOrder: {
+			Label: Shop order
+			Tooltip: How items are sorted across shop pages.
+			ItemId: Item ID
+			CheapestFirst: Cheapest first
+			MostExpensiveFirst: Most expensive first
+			RarestFirst: Rarest first
+		}
+	}
+
+	StockSort: {
+		Tooltip: ""
+
+		ItemId: {
+			Label: Item Id
+			Tooltip: ""
+		}
+
+		CheapestFirst: {
+			Label: Cheapest First
+			Tooltip: ""
+		}
+
+		MostExpensiveFirst: {
+			Label: Most Expensive First
+			Tooltip: ""
+		}
+
+		RarestFirst: {
+			Label: Rarest First
+			Tooltip: ""
 		}
 	}
 }

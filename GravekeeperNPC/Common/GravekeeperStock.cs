@@ -7,6 +7,9 @@ using Terraria.ModLoader;
 
 namespace GravekeeperNPC.Common;
 
+/// <summary>An enemy partway to going on sale, with the enemy type and kills still needed.</summary>
+public readonly record struct UnlockHint(int NpcType, int Kills, int RemainingKills);
+
 /// <summary>Reads the world's Bestiary kill counts and every enemy's own drop rules to list what the Gravekeeper sells.</summary>
 public static class GravekeeperStock
 {
@@ -17,9 +20,11 @@ public static class GravekeeperStock
         for (int type = 1; type < NPCLoader.NPCCount; type++)
         {
             if (type == excludeNpcType || !ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample)) continue;
-            if (!config.IncludeBossLoot && (sample.boss || NPCID.Sets.ShouldBeCountedAsBoss[type])) continue;
+            bool isBoss = sample.boss || NPCID.Sets.ShouldBeCountedAsBoss[type];
+            if (!config.IncludeBossLoot && isBoss) continue;
             if (!ContentSamples.NpcBestiaryCreditIdsByNpcNetIds.TryGetValue(type, out string credit)) continue;
-            if (!LootCatalog.IsUnlocked(Main.BestiaryTracker.Kills.GetKillCount(credit), config.KillsToUnlock)) continue;
+            int kills = Main.BestiaryTracker.Kills.GetKillCount(credit);
+            if (!LootCatalog.IsUnlocked(kills, LootCatalog.KillsRequired(isBoss, config.KillsToUnlock))) continue;
 
             // Only the enemy's own rules: biome-wide global drops (souls, keys, event loot) are not tied to one enemy.
             rates.Clear();
@@ -34,7 +39,32 @@ public static class GravekeeperStock
                 if (Sellable(info.itemId)) drops.Add(new LootEntry(info.itemId, info.dropRate));
             }
         }
-        return LootCatalog.Merge(drops);
+        List<LootEntry> stock = LootCatalog.Merge(drops);
+        return LootCatalog.Sort(stock, config.SortOrder, itemId => ContentSamples.ItemsByType[itemId].value);
+    }
+
+    /// <summary>The partially killed enemy closest to going on sale, for the empty-shop chat line.</summary>
+    public static UnlockHint? FindClosestUnlock(GravekeeperConfig config, int excludeNpcType)
+    {
+        var progress = new List<UnlockProgress>();
+        var types = new List<int>();
+        for (int type = 1; type < NPCLoader.NPCCount; type++)
+        {
+            if (type == excludeNpcType || !ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample)) continue;
+            bool isBoss = sample.boss || NPCID.Sets.ShouldBeCountedAsBoss[type];
+            if (isBoss && !config.IncludeBossLoot) continue;
+            if (!ContentSamples.NpcBestiaryCreditIdsByNpcNetIds.TryGetValue(type, out string credit)) continue;
+            int kills = Main.BestiaryTracker.Kills.GetKillCount(credit);
+            int required = LootCatalog.KillsRequired(isBoss, config.KillsToUnlock);
+            if (kills <= 0 || kills >= required) continue;
+            if (!Main.ItemDropsDB.GetRulesForNPCID(type, includeGlobalDrops: false).Any()) continue;
+            progress.Add(new UnlockProgress(kills, required));
+            types.Add(type);
+        }
+        int index = LootCatalog.ClosestIndex(progress);
+        if (index < 0) return null;
+        UnlockProgress closest = progress[index];
+        return new UnlockHint(types[index], closest.Kills, closest.Required - closest.Kills);
     }
 
     static bool Sellable(int itemId) =>

@@ -58,10 +58,15 @@ public class Gravekeeper : ModNPC
 
     public override string GetChat()
     {
-        stock = GravekeeperStock.Build(ModContent.GetInstance<GravekeeperConfig>(), Type);
+        var config = ModContent.GetInstance<GravekeeperConfig>();
+        stock = GravekeeperStock.Build(config, Type);
         page = LootCatalog.ClampPage(page, stock.Count);
         if (stock.Count == 0)
-            return this.GetLocalization("NoStock").Format(ModContent.GetInstance<GravekeeperConfig>().KillsToUnlock);
+        {
+            if (GravekeeperStock.FindClosestUnlock(config, Type) is UnlockHint closest)
+                return this.GetLocalization("NoStockProgress").Format(closest.Kills, Lang.GetNPCNameValue(closest.NpcType), closest.RemainingKills);
+            return this.GetLocalization("NoStock").Format(config.KillsToUnlock);
+        }
         return this.GetLocalization($"Dialogue{Main.rand.Next(DialogueLines)}").Value;
     }
 
@@ -90,7 +95,7 @@ public class Gravekeeper : ModNPC
         {
             if (slot >= items.Length) break;
             var item = new Item(entry.ItemId);
-            item.shopCustomPrice = LootCatalog.Price(item.value, entry.DropRate, config.PriceMultiplier);
+            item.shopCustomPrice = LootCatalog.Price(item.value, entry.DropRate, config.PriceMultiplier, config.MinPriceSilver * 100, config.RarityMarkup);
             items[slot++] = item;
         }
     }
