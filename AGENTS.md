@@ -1,26 +1,29 @@
 # AGENTS.md
 
-tModLoader (Terraria) mod. Mod sources live in `GravekeeperNPC/`; the stock rules in
-`GravekeeperNPC/Common/LootCatalog.cs` have no Terraria types so `tests/` runs without tModLoader.
+tModLoader (Terraria) mod. The Gravekeeper is a town NPC who sells the drops of enemies you have killed, ready per enemy once the Bestiary counts enough kills. Mod sources live in `GravekeeperNPC/`; the Terraria-free rules in `GravekeeperNPC/Common/LootCatalog.cs` have no Terraria types so `tests/` runs without tModLoader.
 
 ## Commands
 
-- Setup: .NET 8 SDK; tModLoader installed through Steam for the mod build (`TML_DIR` overrides its path).
-- Gate: `scripts/gate.sh` (whitespace format check, `dotnet run --project tests`, mod build and package to `dist/`).
+- Setup: .NET 8 SDK and tModLoader 1.4.4 (`TML_DIR` overrides the Steam path).
+- Gate: `scripts/gate.sh` (whitespace format check, `dotnet run --project tests`, mod build into `.tml-save/`, package to `dist/gravekeeper-npc.tmod`). Fails when tModLoader is missing.
 - Tests only: `dotnet run --project tests`.
-- Release: none yet; the packaged mod is `dist/gravekeeper-npc.tmod`.
+- Load smoke: `scripts/smoke.sh` after the gate (headless server on a small world, running the `GRAVEKEEPER_NPC_TEST=1` checks in `GravekeeperTestSystem`).
+- Release: push a signed `vX.Y.Z` tag on `main` matching `GravekeeperNPC/build.txt`; `release.yml` builds with the pinned tModLoader and attaches the `.tmod` and CHANGELOG notes to the GitHub release. Publish to the Steam Workshop from tModLoader's Mod Sources menu.
 
 ## Conventions
 
-- Keep Terraria-free rules (unlocking, merging, pricing, paging) in `Common/LootCatalog.cs` and test them in `tests/Program.cs`.
+- Keep Terraria-free rules (unlocking, merging, pricing, sorting, paging and unlock hints) in `Common/LootCatalog.cs` and test them in `tests/Program.cs`.
 - `Common/GravekeeperStock.cs` reads Bestiary kill counts and drop rules; the shop is filled in `Gravekeeper.ModifyActiveShop`.
-- User-facing text lives in `GravekeeperNPC/Localization/*.hjson`.
+- User-facing text lives in `GravekeeperNPC/Localization/*.hjson`; keys in `en-US_Mods.GravekeeperNPC.hjson` start at `NPCs:` and `Configs:` because the file name supplies `Mods.GravekeeperNPC`.
 - The mod build writes to the repo-local `.tml-save/`, never to your own tModLoader data.
+- `ModifyActiveShop` runs on the local client only, so the shop stock is built from the talking player's Bestiary in single player and multiplayer.
 
 ## Standards
 
 - `repo-standards`
+- `game-mod`
+- `terraria-mod`
 
 ## Waivers
 
-- RS-14: no tagged releases yet; the mod ships through the tModLoader Mod Browser.
+None.
