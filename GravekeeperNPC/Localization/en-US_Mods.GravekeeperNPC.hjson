@@ -10,12 +10,12 @@ NPCs: {
 		Dialogue3: Do not ask where I got it. You already know.
 
 		TownNPCMood: {
-			Content: I am content.
-			NoHome: I hate not having a home.
-			FarFromHome: I am too far from home.
-			LoveSpace: I love having so much space.
-			DislikeCrowded: I dislike how crowded I am.
-			HateCrowded: I hate how crowded I am.
+			Content: Quiet as a crypt. Just how I like it.
+			NoHome: Even the dead get a roof. Find me a house.
+			FarFromHome: I am too far from my plot.
+			LoveSpace: Plenty of room here. Room enough for a whole cemetery.
+			DislikeCrowded: Too many living neighbours for my taste.
+			HateCrowded: This town is more crowded than a graveyard on Halloween.
 			LikeNPC_Princess: I like {NPCName}.
 			Princess_LovesNPC: I like {NPCName}.
 		}
