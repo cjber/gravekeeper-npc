@@ -1,0 +1,33 @@
+NPCs: {
+	Gravekeeper: {
+		DisplayName: Gravekeeper
+		Bestiary: Tends the dead and keeps what they leave behind. Every enemy you put in the ground adds to the stock.
+		NoStock: Nothing to sell yet. Slay {0} of any enemy and I will have its leavings on my shelves.
+		NextPage: Next page ({0}/{1})
+		Dialogue0: Every corpse leaves something. I just make sure it finds a good home.
+		Dialogue1: Rare trinkets cost more. Some of them took a great many funerals to find.
+		Dialogue2: Keep fighting out there. My shelves will not fill themselves.
+		Dialogue3: Do not ask where I got it. You already know.
+	}
+}
+
+Configs: {
+	GravekeeperConfig: {
+		DisplayName: Gravekeeper NPC
+
+		KillsToUnlock: {
+			Label: Kills to unlock an enemy's loot
+			Tooltip: How many Bestiary kills of an enemy are needed before the Gravekeeper sells its drops
+		}
+
+		PriceMultiplier: {
+			Label: Price multiplier
+			Tooltip: Multiplies every price. At 1, a common drop costs its normal value; rarer drops cost up to 6 times more
+		}
+
+		IncludeBossLoot: {
+			Label: Sell boss loot
+			Tooltip: Also sell the drops of bosses you have defeated
+		}
+	}
+}

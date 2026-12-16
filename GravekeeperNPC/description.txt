@@ -1,0 +1,5 @@
+Adds the Gravekeeper, a town NPC who sells the loot of enemies you have slain.
+
+The Gravekeeper moves in once the Eye of Cthulhu has been defeated and a house is free. The stock is every item an enemy can drop, unlocked for each enemy once your world's Bestiary counts enough kills of it (10 by default). Rarer drops cost more. Use Next page in the chat window when the stock outgrows one shop window.
+
+Config: kills needed to unlock an enemy's loot, the price multiplier, and whether boss loot is sold (off by default).

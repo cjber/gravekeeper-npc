@@ -1,0 +1,4 @@
+author = cjber
+version = 1.0
+displayName = Gravekeeper NPC
+homepage = https://github.com/cjber/gravekeeper-npc
