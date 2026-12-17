@@ -7,7 +7,7 @@ A tModLoader mod for Terraria that adds the Gravekeeper, a town NPC who sells th
 
 ![Gravekeeper shop sorted rarest first with the buy price tooltip on a rare drop](docs/screenshots/shop.png)
 
-The Gravekeeper's shop sorted rarest first, with the buy price shown for a rare drop. The next page is on the chat button.
+The Gravekeeper's shop sorted rarest first, with the buy price shown for a rare drop.
 
 ## Install
 

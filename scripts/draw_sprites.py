@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the Gravekeeper sprite sheet and head icon from hand-placed pixel grids.
 
-Every frame is built from hand-drawn body parts and limb poses in a fixed 27-colour palette, at the
+Every frame is built from hand-drawn body parts and limb poses in a fixed 29-colour palette, at the
 game's native 40x56 frame size. Frames 0 and 1 stand idle, 2-15 walk, 16-20 talk and sit, and 21-24
 attack with the shovel. Run from the repository root: python3 scripts/draw_sprites.py
 """
