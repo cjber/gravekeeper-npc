@@ -40,9 +40,9 @@ Coins, hearts and mana stars, and drops shared by every enemy in a biome (souls,
 
 Talking to the Gravekeeper, with the Shop and Next page buttons in the chat window.
 
-![Gravekeeper NPC settings with Shop order set to Rarest first](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/config.png)
+![Gravekeeper NPC settings showing the unlocking and price options](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/config.png)
 
-The Gravekeeper NPC settings, with Shop order set to Rarest first.
+The Gravekeeper NPC settings: unlocking and prices.
 
 ## Settings
 
