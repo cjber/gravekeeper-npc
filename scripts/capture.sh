@@ -44,6 +44,7 @@ dotnet build capture/GravekeeperNPCCapture/GravekeeperNPCCapture.csproj -c Debug
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
 }
+rm -rf capture/GravekeeperNPCCapture/Localization
 if [[ ! -f $save/Mods/GravekeeperNPCCapture.tmod ]]; then
   echo "capture helper did not build into $save/Mods" >&2
   exit 1
@@ -75,8 +76,6 @@ ln -sfn "$real_home/.steam/steam.pid" "$save/home/.steam/steam.pid"
 ln -sfn "$real_home/.steam/steam.pipe" "$save/home/.steam/steam.pipe"
 ln -sfn "$real_home/.steam/steam.token" "$save/home/.steam/steam.token"
 ln -sfn "$real_home/.steam/registry.vdf" "$save/home/.steam/registry.vdf"
-ln -sfn "$real_home/.steam/root" "$save/home/.steam/root"
-ln -sfn "$real_home/.steam/steam" "$save/home/.steam/steam"
 
 export LD_LIBRARY_PATH="$tml/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
@@ -223,6 +222,7 @@ run_client() {
     unset WAYLAND_DISPLAY
     cd "$CAPTURE_TML"
     if [[ $CAPTURE_PLAYER_ONLY == 1 ]]; then
+      ( sleep 8; for _ in 1 2 3 4 5 6 7 8 9 10; do xdotool mousemove 800 806; sleep 0.3; xdotool mousedown 1; sleep 0.2; xdotool mouseup 1; sleep 1.5; done ) &
       exec dotnet "$CAPTURE_TML/tModLoader.dll" -nosteam -nosound \
         -tmlsavedirectory "$CAPTURE_SAVE" -modpath "$CAPTURE_SAVE/Mods"
     else

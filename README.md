@@ -24,7 +24,7 @@ From source: clone this repository, install the .NET 8 SDK, and run `scripts/gat
 3. Talk to the Gravekeeper and press **Shop**. Hover an item to see its buy price.
 4. When the stock is larger than one shop window of 40 items, press **Next page** in the chat window.
 
-![Talking to the Gravekeeper in the cottage graveyard with Shop and Next page (2/3) buttons](docs/screenshots/chat.png)
+![Talking to the Gravekeeper in the cottage graveyard with Shop and Next page (2/2) buttons](docs/screenshots/chat.png)
 
 Talking to the Gravekeeper, with the Shop and Next page buttons in the chat window.
 

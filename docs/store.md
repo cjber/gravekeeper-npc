@@ -28,7 +28,7 @@ A shop window holds 40 items. When the stock is larger, press **Next page** in t
 
 Coins, hearts and mana stars, boss treasure bags, and drops shared by every enemy in a biome (souls, biome keys, event loot) are never sold.
 
-![Talking to the Gravekeeper with Shop and Next page (2/3) buttons](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/chat.png)
+![Talking to the Gravekeeper with Shop and Next page (2/2) buttons](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/chat.png)
 
 Talking to the Gravekeeper, with the Shop and Next page buttons in the chat window.
 

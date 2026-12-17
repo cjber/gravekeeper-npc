@@ -58,6 +58,7 @@ public class CaptureSystem : ModSystem
     private bool hasCameraFocus;
     private bool sceneStaged;
     private bool configOpen;
+    private int configFrames;
 
     public override void Load()
     {
@@ -114,6 +115,7 @@ public class CaptureSystem : ModSystem
         hasCameraFocus = false;
         sceneStaged = false;
         configOpen = false;
+        configFrames = 0;
         gravekeeperIndex = -1;
         guideIndex = -1;
         baseX = Math.Clamp(Main.spawnTileX, 100, Main.maxTilesX - 100);
@@ -182,6 +184,7 @@ public class CaptureSystem : ModSystem
         timer = 0;
         waitingForSave = false;
         configOpen = false;
+        configFrames = 0;
         CloseUi(player);
         Main.mouseText = false;
         SetMouse(5, Main.screenHeight - 5);
@@ -189,25 +192,26 @@ public class CaptureSystem : ModSystem
         player.velocity = Vector2.Zero;
         player.direction = 1;
 
+        float midX = (playerSpot.X + gravekeeperSpot.X) / 2f;
         if (index == 0)
         {
             SeedFullBestiary();
             SetConfigSort("RarestFirst");
-            cameraFocus = new Vector2(playerSpot.X + 110f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX - 240f, groundY * 16f - 84f);
         }
         else if (index == 1)
         {
             SeedFullBestiary();
-            cameraFocus = new Vector2(playerSpot.X + 110f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX, groundY * 16f - 84f);
         }
         else if (index == 2)
         {
             SeedProgressBestiary();
-            cameraFocus = new Vector2(playerSpot.X + 110f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX, groundY * 16f - 84f);
         }
         else
         {
-            cameraFocus = new Vector2(playerSpot.X - 250f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX - 380f, groundY * 16f - 84f);
         }
         hasCameraFocus = true;
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
@@ -313,19 +317,17 @@ public class CaptureSystem : ModSystem
         {
             CloseUi(player);
             ModConfig config = ModLoader.GetMod("GravekeeperNPC").GetConfig("GravekeeperConfig");
+            Main.UIScale = 1.25f;
             config.Open(null, null, false, false);
             configOpen = true;
+            configFrames = 0;
             SetMouse(30, Main.screenHeight - 20);
             phase = 1;
             timer = 0;
+            Mod.Logger.Info($"{Prefix} opened config");
             return;
         }
 
-        if (phase == 1 && timer >= 45)
-        {
-            phase = 2;
-            RequestSave();
-        }
     }
 
     private void SetChatButtons(ref string button, ref string button2)
@@ -385,9 +387,21 @@ public class CaptureSystem : ModSystem
             }
             return;
         }
-        if (done || !waitingForSave)
+        if (done)
+            return;
+        if (configOpen && !waitingForSave)
+        {
+            configFrames++;
+            if (configFrames >= 60)
+            {
+                waitingForSave = true;
+                pendingFile = ShotFiles[shotIndex];
+            }
+        }
+        if (!waitingForSave)
             return;
         waitingForSave = false;
+        configOpen = false;
         try
         {
             SaveScreenshot(Path.Combine(captureDir, pendingFile));
@@ -541,42 +555,47 @@ public class CaptureSystem : ModSystem
 
     private void PlaceGraves()
     {
-        int[] xs = { baseX + 8, baseX + 11, baseX + 14, baseX + 17 };
-        int[] styles = { 0, 3, 5, 1 };
+        int[] xs = { baseX + 11, baseX + 14, baseX + 17 };
+        int[] styles = { 0, 3, 5 };
         for (int i = 0; i < xs.Length; i++)
         {
             bool placed = false;
-            for (int y = groundY - 1; y >= groundY - 3 && !placed; y--)
+            for (int y = groundY - 6; y <= groundY - 1 && !placed; y++)
                 placed = WorldGen.PlaceObject(xs[i], y, TileID.Tombstones, true, styles[i]);
-            Mod.Logger.Info($"{Prefix} grave x={xs[i]} style={styles[i]} placed={placed}");
+            int top = -1;
+            int bottom = -1;
+            for (int y = groundY - 10; y <= groundY; y++)
+            {
+                if (Main.tile[xs[i], y].HasTile && Main.tile[xs[i], y].TileType == TileID.Tombstones)
+                {
+                    if (top < 0)
+                        top = y;
+                    bottom = y;
+                }
+            }
+            Mod.Logger.Info($"{Prefix} grave x={xs[i]} style={styles[i]} placed={placed} top={top} bottom={bottom} ground={groundY}");
         }
     }
 
     private void PlacePlants()
     {
-        int[] styles = { 1, 2, 6, 21, 24, 28, 30 };
-        for (int i = 0; i < styles.Length; i++)
+        int[] xs = { baseX - 2, baseX - 1, baseX + 1, baseX + 2, baseX + 4, baseX + 20 };
+        int[] styles = { 1, 2, 6, 21, 24, 28 };
+        for (int i = 0; i < xs.Length; i++)
         {
-            int x = baseX + 5 + i * 2;
-            if (x >= baseX + 7 && x <= baseX + 19 && i > 0)
-                x += 1;
-            if (x >= baseX - 3 && x <= baseX - 1)
-                x = baseX + 1;
-            if (x >= baseX + 7 && x <= baseX + 19)
-            {
-                Tile above = Main.tile[x, groundY];
-                if (above.HasTile && above.TileType == TileID.Grass)
-                {
-                    WorldGen.PlaceTile(x, groundY - 1, TileID.Plants, mute: true, forced: true, style: styles[i]);
-                }
-            }
+            Tile ground = Main.tile[xs[i], groundY];
+            if (!ground.HasTile || ground.TileType != TileID.Grass)
+                continue;
+            WorldGen.PlaceTile(xs[i], groundY - 1, TileID.Plants, mute: true, forced: true, style: styles[i]);
         }
     }
 
     private void SpawnNpcs()
     {
+        for (int i = 0; i < Main.npc.Length; i++)
+            Main.npc[i].active = false;
         int gravekeeperType = ModLoader.GetMod("GravekeeperNPC").Find<ModNPC>("Gravekeeper").Type;
-        int gx = baseX + 9;
+        int gx = baseX + 8;
         NPC gravekeeper = NPC.NewNPCDirect(
             new EntitySource_Misc("GravekeeperNPCCapture"),
             new Vector2(gx * 16f, (groundY - 3) * 16f),
@@ -642,7 +661,7 @@ public class CaptureSystem : ModSystem
         player.inventory[54].SetDefaults(ItemID.WoodenArrow);
         player.inventory[54].stack = 180;
         player.selectedItem = 0;
-        player.position = new Vector2((baseX + 3) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
+        player.position = new Vector2((baseX + 5) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
         playerSpot = player.position;
         player.velocity = Vector2.Zero;
         player.fallStart = (int)(player.position.Y / 16f);
@@ -658,21 +677,32 @@ public class CaptureSystem : ModSystem
     {
         for (int type = 1; type < NPCLoader.NPCCount; type++)
         {
-            if (!ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample))
+            if (!ContentSamples.NpcsByNetId.ContainsKey(type))
                 continue;
-            bool isBoss = sample.boss || NPCID.Sets.ShouldBeCountedAsBoss[type];
-            if (isBoss || type >= 400)
-                continue;
-            int kills = 12 + type % 60;
-            if (type == NPCID.BlueSlime)
-                kills = 180;
-            else if (type == NPCID.Zombie)
-                kills = 90;
-            else if (type == NPCID.DemonEye)
+            SetKills(type, 0);
+        }
+        short[] enemies =
+        {
+            NPCID.BlueSlime, NPCID.DemonEye, NPCID.Zombie, NPCID.EaterofSouls, NPCID.Skeleton,
+            NPCID.Hornet, NPCID.ManEater, NPCID.UndeadMiner, NPCID.Harpy, NPCID.CaveBat,
+            NPCID.Vulture, NPCID.JungleBat, NPCID.Snatcher, NPCID.BlueJellyfish, NPCID.Shark,
+            NPCID.Crab, NPCID.Antlion, NPCID.GoblinScout, NPCID.GoblinPeon, NPCID.GoblinThief,
+            NPCID.GoblinWarrior, NPCID.GoblinSorcerer, NPCID.GoblinArcher, NPCID.Slimer,
+            NPCID.IceSlime, NPCID.Crimera, NPCID.FaceMonster, NPCID.SpikedIceSlime, NPCID.Nymph,
+            NPCID.MotherSlime, NPCID.GiantWormHead,
+        };
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            int kills = 15 + i * 3;
+            if (enemies[i] == NPCID.BlueSlime)
+                kills = 140;
+            else if (enemies[i] == NPCID.Zombie)
+                kills = 85;
+            else if (enemies[i] == NPCID.DemonEye)
                 kills = 70;
-            else if (type == NPCID.CaveBat)
-                kills = 60;
-            SetKills(type, kills);
+            else if (enemies[i] == NPCID.CaveBat)
+                kills = 55;
+            SetKills(enemies[i], kills);
         }
     }
 
