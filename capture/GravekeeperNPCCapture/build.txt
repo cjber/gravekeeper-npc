@@ -1,0 +1,4 @@
+displayName = Gravekeeper NPC Capture Helper
+author = cjber
+version = 0.1.0
+side = Client
