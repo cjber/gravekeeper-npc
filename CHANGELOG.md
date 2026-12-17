@@ -4,24 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
 ### Added
 
-- Boss loot has its own settings: defeats needed before a boss's loot is sold (default 1) and a price multiplier for items only bosses drop.
-- Kills for specific enemies: give any enemy or boss, modded ones included, its own kill count, or 0 to never sell it. A listed boss sells even when boss loot is off.
-- Share kills between players: in multiplayer, every player's kills in the world count toward every shop. Off by default.
-- Modded enemies with no Bestiary entry are counted by a tally the world keeps.
-- A new screenshot of the shop with boss loot on.
-
-### Fixed
-
-- Bosses in Expert and Master worlds now sell their real loot. Before, only the treasure bag was listed, so their stock was empty.
-- Sorting by cheapest or most expensive now uses the price you pay, including the price multiplier, minimum price and rarity markup.
+- Boss loot has its own settings: defeats needed before a boss's loot is sold (default 1), and a price multiplier for items only bosses drop.
+- Per-enemy kill counts: give any enemy or boss, modded ones included, its own kill count, or 0 to never sell it.
+- Optional shared kills in multiplayer: every player's kills count toward every shop. Off by default.
+- Modded enemies with no Bestiary entry are now counted.
 
 ### Changed
 
-- Redrew the Gravekeeper sprite sheet, head icon and mod icons as hand-placed pixel art in a fixed palette.
-- Replaced the documentation images with real in-game captures from a staged cottage graveyard, and added the capture script and test-only helper that rebuild them on Xvfb.
-- Rewrote the README and store description around the per-enemy Bestiary kill threshold, the settings and how to use the shop.
+- The config screen is grouped under Unlocking, Prices and Shop.
+
+### Fixed
+
+- Bosses in Expert and Master worlds now sell their real loot, not just the treasure bag.
+- Sorting by price uses the price you actually pay.
 
 ## [1.1.0] - 2026-12-17
 
