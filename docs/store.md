@@ -32,7 +32,7 @@ The shop after defeating seven bosses with boss loot on, sorted most expensive f
 
 You can also give any enemy or boss its own kill count. Set it to 0 and the Gravekeeper never sells that enemy's drops; set a boss's count and it sells even with boss loot off.
 
-A shop window holds A shop window holds 40 items. When the stock is larger, press **Next page** in the chat window. You can sort the stock by item id, cheapest first, most expensive first or rarest first.
+A shop window holds 40 items. When the stock is larger, press **Next page** in the chat window. You can sort the stock by item id, cheapest first, most expensive first or rarest first.
 
 Coins, hearts and mana stars, and drops shared by every enemy in a biome (souls, biome keys, event loot) are never sold.
 
