@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - New config options: minimum price in silver, a switch for the rare-drop markup, and the order items appear in across shop pages.
