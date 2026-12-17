@@ -1,62 +1,85 @@
 # Gravekeeper NPC
 
-A tModLoader mod for Terraria that adds the Gravekeeper, a town NPC who sells the drops of enemies you have killed. Once your world's Bestiary records enough kills of an enemy, its loot goes on his shelves so you can buy the rare drop without a long farm.
+A tModLoader mod for Terraria that adds the Gravekeeper, a town NPC who sells the drops of enemies you have killed. Each enemy has its own count in your world's Bestiary; when that enemy's count reaches the threshold, its drops go on his shelves.
 
 [![CI](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/gravekeeper-npc)](https://github.com/cjber/gravekeeper-npc/releases)
 
-![Gravekeeper shop showing enemy drops with a buy price tooltip](docs/screenshots/shop.png)
+![Gravekeeper shop sorted rarest first with the buy price tooltip on a rare drop](docs/screenshots/shop.png)
 
-The Gravekeeper's shop, showing enemy drops and a buy price tooltip.
+The Gravekeeper's shop sorted rarest first, with the buy price shown for a rare drop. The next page is on the chat button.
 
 ## Install
 
-Requires tModLoader for Terraria 1.4.4, and the .NET 8 SDK to build from source.
+Requires tModLoader for Terraria 1.4.4.
 
-From source:
+From a release: download `gravekeeper-npc.tmod` from the [latest release](https://github.com/cjber/gravekeeper-npc/releases), copy it into your tModLoader `Mods` folder, and enable **Gravekeeper NPC** under Workshop > Manage Mods.
 
-1. Clone this repository.
-2. If tModLoader is not in the default Steam folder, set `TML_DIR` to your tModLoader install.
-3. Run `scripts/gate.sh` to build `dist/gravekeeper-npc.tmod`.
-4. Copy `dist/gravekeeper-npc.tmod` into your tModLoader `Mods` folder and enable **Gravekeeper NPC** under Workshop > Manage Mods.
+From source: clone this repository, install the .NET 8 SDK, and run `scripts/gate.sh`. If tModLoader is not in the default Steam folder, set `TML_DIR` to your tModLoader install first. Copy `dist/gravekeeper-npc.tmod` into your tModLoader `Mods` folder and enable **Gravekeeper NPC** under Workshop > Manage Mods.
 
-## Quickstart
+## Using the Gravekeeper
 
-1. Enable the mod and play a world where the Eye of Cthulhu is dead.
-2. Leave a house free; the Gravekeeper moves in like any other town NPC.
-3. Kill 10 of an enemy (check its Bestiary entry), then talk to the Gravekeeper and press **Shop**.
-4. Change the kill count, prices, boss loot or shop order in Settings > Mod Configuration > Gravekeeper NPC.
+1. Defeat the Eye of Cthulhu and leave a free house. The Gravekeeper moves in like any other town NPC.
+2. Kill an enemy until its Bestiary count reaches the threshold. Each enemy is counted on its own: normal enemies need 10 kills of that enemy by default, and bosses need one defeat when boss loot is turned on. The threshold is per enemy, not a total across all enemies.
+3. Talk to the Gravekeeper and press **Shop**. Hover an item to see its buy price.
+4. When the stock is larger than one shop window of 40 items, press **Next page** in the chat window.
 
-![Gravekeeper chat window with Shop and Next page (2/3) buttons](docs/screenshots/chat.png)
+![Talking to the Gravekeeper in the cottage graveyard with Shop and Next page (2/3) buttons](docs/screenshots/chat.png)
 
 Talking to the Gravekeeper, with the Shop and Next page buttons in the chat window.
 
-## Features
+When nothing is for sale yet, the Gravekeeper names the enemy closest to going on sale and how many more kills it needs.
 
-| | |
-| --- | --- |
-| Moves in | After the Eye of Cthulhu is defeated, once a house is free. |
-| Stock | Every item an enemy can drop, ready per enemy once your world's Bestiary counts enough kills of it (10 by default). Drops that cannot happen in your world, such as Expert-only loot in a Classic world, stay hidden, the same as in the Bestiary. |
-| Bosses | Boss loot is off by default. When turned on, a boss's drops go on sale after its first defeat. |
-| Prices | The item's value (at least 5 silver by default) times the price multiplier. Drops rarer than 1 in 10 cost more, up to 6 times at the rarest, and that markup can be turned off. The vanilla happiness discount or markup applies on top. |
-| Order | Items are sorted by item id by default. You can choose cheapest first, most expensive first or rarest first in the config. |
-| Paging | A shop window holds 40 items. When the stock is larger, **Next page** in the chat window opens the next 40. |
-| Not sold | Coins, hearts and mana stars, boss treasure bags, and drops shared by every enemy in a biome (souls, biome keys, event loot). |
-| Kills hint | When nothing is for sale yet, the Gravekeeper names the enemy closest to going on sale and how many more kills it needs. |
-| Config | Kills before an enemy's loot is sold (1 to 1000), price multiplier (0.1 to 10, default 2), minimum price in silver (0 to 100, default 5), rare drops cost more (on by default), sell boss loot (off by default), and shop order. Server-side in multiplayer. |
+![Empty shop chat naming the Demon Eye and the three kills left before its drops go on sale](docs/screenshots/progress.png)
+
+Before any stock is ready, the chat window shows which enemy is closest to going on sale and the kills left.
+
+## What he sells
+
+Every item an enemy can drop goes on sale once that enemy's count reaches the threshold. Items that cannot drop in your world, such as Expert-only loot in a Classic world, stay hidden the same as in the Bestiary. If several enemies you have killed can drop the same item, it appears once at the best drop rate among them.
+
+Coins, hearts, mana stars, boss treasure bags, and drops shared by every enemy in a biome (souls, biome keys, event loot) are never sold. Modded enemies work too: any NPC with a Bestiary entry and drop rules adds its loot.
+
+Boss loot is off by default. When it is turned on, a boss's drops go on sale after its first defeat.
+
+## Prices and order
+
+Prices start at the item's value, with a floor of 5 silver by default, multiplied by the price multiplier (2 by default). Drops rarer than 1 in 10 cost more, up to 6 times the price at the rarest; the rare-drop markup can be turned off. The vanilla NPC happiness discount or markup applies on top.
+
+Items are sorted by item id by default. The shop order setting also offers cheapest first, most expensive first and rarest first; ties keep the lower item id. The order carries across shop pages.
+
+## Settings
+
+Open Settings > Mod Configuration > Gravekeeper NPC. The settings are server-side in multiplayer.
+
+![Gravekeeper NPC settings with Shop order set to Rarest first](docs/screenshots/config.png)
+
+The Gravekeeper NPC settings, with Shop order set to Rarest first.
+
+| Setting | Default | Range | What it does |
+| --- | --- | --- | --- |
+| Kills before an enemy's loot is sold | 10 | 1 to 1000 | Bestiary kills of one enemy needed before its drops go on sale. Bosses need one defeat. |
+| Price multiplier | 2 | 0.1 to 10 | Multiplies every buy price. |
+| Minimum price (silver) | 5 | 0 to 100 | The least an item can cost before the multiplier and rare-drop markup. |
+| Rare drops cost more | On | On or off | Adds the rarity markup for drops rarer than 1 in 10. Turn off to price by value alone. |
+| Sell boss loot | Off | On or off | Put boss drops on sale after the first defeat of each boss. |
+| Shop order | Item ID | Item ID, Cheapest first, Most expensive first, Rarest first | Order of the stock across shop pages. |
 
 ## Compatibility
 
-Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer, where the config is server-side. Works with modded enemies: any NPC with a Bestiary entry and drop rules adds its loot.
+Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer. In multiplayer the settings come from the server and each player sees stock built from their own Bestiary. Works alongside mods that add enemies with Bestiary entries and drop rules.
 
 ## Development
 
 ```bash
 dotnet run --project tests   # unlocking, pricing, sorting, paging and unlock hints, no tModLoader needed
-scripts/gate.sh              # format check, tests, and the mod build into dist/
+scripts/gate.sh              # format check, tests, mod build and package to dist/
 scripts/smoke.sh             # headless server load and mod checks after the gate
+scripts/capture.sh           # rebuild docs/screenshots from a real client on Xvfb after the gate
+python3 scripts/draw_sprites.py   # redraw the NPC sprite sheet and head icon
+python3 scripts/draw_icon.py      # redraw the mod icons
 ```
 
-The mod build needs a local tModLoader install. Set `TML_DIR` if it is not in the default Steam folder. `scripts/gate.sh` fails when tModLoader is missing instead of skipping the mod build. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and the load smoke, and uploads `dist/gravekeeper-npc.tmod`.
+The mod build needs a local tModLoader install. Set `TML_DIR` if it is not in the default Steam folder. `scripts/gate.sh` fails when tModLoader is missing instead of skipping the mod build. CI installs the pinned tModLoader from `scripts/tml-version.txt`, runs the gate and the load smoke, and uploads `dist/gravekeeper-npc.tmod`. `scripts/capture.sh` builds the test-only helper in `capture/GravekeeperNPCCapture/` and runs a real client with a repo-local save; the helper is never part of the mod package.
 
 See [CONTRIBUTING](https://github.com/cjber/.github/blob/main/CONTRIBUTING.md) and [SECURITY](https://github.com/cjber/.github/blob/main/SECURITY.md). Licensed under [MIT](LICENSE).

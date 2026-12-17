@@ -10,3 +10,5 @@ dist/
 
 .cache/
 .build/
+
+__pycache__/
