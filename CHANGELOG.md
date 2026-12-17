@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Boss loot has its own settings: defeats needed before a boss's loot is sold (default 1) and a price multiplier for items only bosses drop.
+- Kills for specific enemies: give any enemy or boss, modded ones included, its own kill count, or 0 to never sell it. A listed boss sells even when boss loot is off.
+- Share kills between players: in multiplayer, every player's kills in the world count toward every shop. Off by default.
+- Modded enemies with no Bestiary entry are counted by a tally the world keeps.
+- A new screenshot of the shop with boss loot on.
+
+### Fixed
+
+- Bosses in Expert and Master worlds now sell their real loot. Before, only the treasure bag was listed, so their stock was empty.
+- Sorting by cheapest or most expensive now uses the price you pay, including the price multiplier, minimum price and rarity markup.
+
 ### Changed
 
 - Redrew the Gravekeeper sprite sheet, head icon and mod icons as hand-placed pixel art in a fixed palette.

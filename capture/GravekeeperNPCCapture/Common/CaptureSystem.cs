@@ -30,6 +30,7 @@ public class CaptureSystem : ModSystem
         "shop.png",
         "chat.png",
         "progress.png",
+        "boss.png",
         "config.png",
     };
 
@@ -171,6 +172,9 @@ public class CaptureSystem : ModSystem
             case 2:
                 UpdateProgress(player);
                 break;
+            case 3:
+                UpdateShop(player);
+                break;
             default:
                 UpdateConfig(player);
                 break;
@@ -196,7 +200,8 @@ public class CaptureSystem : ModSystem
         if (index == 0)
         {
             SeedFullBestiary();
-            SetConfigSort("RarestFirst");
+            SetConfig("SortOrder", "RarestFirst");
+            SetConfig("IncludeBossLoot", false);
             cameraFocus = new Vector2(midX - 240f, groundY * 16f - 84f);
         }
         else if (index == 1)
@@ -209,8 +214,17 @@ public class CaptureSystem : ModSystem
             SeedProgressBestiary();
             cameraFocus = new Vector2(midX, groundY * 16f - 84f);
         }
+        else if (index == 3)
+        {
+            SeedBossBestiary();
+            SetConfig("SortOrder", "MostExpensiveFirst");
+            SetConfig("IncludeBossLoot", true);
+            cameraFocus = new Vector2(midX - 240f, groundY * 16f - 84f);
+        }
         else
         {
+            SetConfig("SortOrder", "RarestFirst");
+            SetConfig("IncludeBossLoot", false);
             cameraFocus = new Vector2(midX - 380f, groundY * 16f - 84f);
         }
         hasCameraFocus = true;
@@ -706,6 +720,19 @@ public class CaptureSystem : ModSystem
         }
     }
 
+    // Only bosses have kills, so with boss loot on the shop holds nothing but boss drops.
+    private void SeedBossBestiary()
+    {
+        for (int type = 1; type < NPCLoader.NPCCount; type++)
+        {
+            if (ContentSamples.NpcsByNetId.ContainsKey(type))
+                SetKills(type, 0);
+        }
+        short[] bosses = { NPCID.KingSlime, NPCID.EyeofCthulhu, NPCID.EaterofWorldsHead, NPCID.BrainofCthulhu, NPCID.QueenBee, NPCID.SkeletronHead, NPCID.WallofFlesh };
+        foreach (short boss in bosses)
+            SetKills(boss, 1);
+    }
+
     private void SeedProgressBestiary()
     {
         for (int type = 1; type < NPCLoader.NPCCount; type++)
@@ -726,13 +753,13 @@ public class CaptureSystem : ModSystem
             Main.BestiaryTracker.Kills.SetKillCountDirectly(credit, kills);
     }
 
-    private static void SetConfigSort(string name)
+    private static void SetConfig(string option, object value)
     {
         ModConfig config = ModLoader.GetMod("GravekeeperNPC").GetConfig("GravekeeperConfig");
-        PropertyInfo property = config.GetType().GetProperty("SortOrder");
+        PropertyInfo property = config.GetType().GetProperty(option);
         if (property == null)
             return;
-        property.SetValue(config, Enum.Parse(property.PropertyType, name));
+        property.SetValue(config, value is string name ? Enum.Parse(property.PropertyType, name) : value);
     }
 
     private int FindGroundY(int x)

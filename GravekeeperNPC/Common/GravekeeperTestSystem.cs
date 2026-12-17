@@ -1,9 +1,13 @@
 using System;
+using System.IO;
+using System.Linq;
 using GravekeeperNPC.Content.NPCs;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
+using Terraria.ModLoader.IO;
 
 namespace GravekeeperNPC.Common;
 
@@ -47,6 +51,10 @@ public class GravekeeperTestSystem : ModSystem
         Check("default minimum price is 5 silver", config.MinPriceSilver == LootCatalog.DefaultMinPriceSilver);
         Check("rarity markup is on by default", config.RarityMarkup);
         Check("boss loot is off by default", !config.IncludeBossLoot);
+        Check("default boss kills to unlock is 1", config.BossKillsToUnlock == LootCatalog.DefaultBossKillsToUnlock);
+        Check("default boss price multiplier is 1", config.BossPriceMultiplier == LootCatalog.DefaultBossPriceMultiplier);
+        Check("no per-enemy overrides by default", config.EnemyKillOverrides.Count == 0);
+        Check("shared kills are off by default", !config.SharedKills);
         Check("stock is sorted by item id by default", config.SortOrder == StockSort.ItemId);
 
         int npcType = ModContent.NPCType<Gravekeeper>();
@@ -65,7 +73,9 @@ public class GravekeeperTestSystem : ModSystem
 
         string configs = "Mods.GravekeeperNPC.Configs.GravekeeperConfig.";
         Check("config name is localised", IsLocalised(configs + "DisplayName"));
-        foreach (string option in new[] { "KillsToUnlock", "PriceMultiplier", "MinPriceSilver", "RarityMarkup", "IncludeBossLoot", "SortOrder" })
+        foreach (string header in new[] { "Unlocking", "Prices", "Shop" })
+            Check($"{header} header is localised", IsLocalised(configs + "Headers." + header));
+        foreach (string option in new[] { "KillsToUnlock", "PriceMultiplier", "MinPriceSilver", "RarityMarkup", "IncludeBossLoot", "BossKillsToUnlock", "BossPriceMultiplier", "EnemyKillOverrides", "SharedKills", "SortOrder" })
         {
             Check($"{option} label is localised", IsLocalised(configs + option + ".Label"));
             Check($"{option} tooltip is localised", IsLocalised(configs + option + ".Tooltip"));
@@ -85,10 +95,77 @@ public class GravekeeperTestSystem : ModSystem
         }
         Check("built stock only holds sellable drops", stockValid);
 
+        CheckBossRules(Check, config, npcType);
+        CheckTally(Check);
+
         UnlockHint? hint = GravekeeperStock.FindClosestUnlock(config, npcType);
         Check("unlock hint scan runs", hint == null || (hint.Value.Kills > 0 && hint.Value.RemainingKills > 0));
 
         Mod.Logger.Info($"{Prefix} DONE pass={passed} fail={failed}");
+    }
+
+    // Expert worlds only list a boss's treasure bag in the Bestiary, so the shop has to look inside it.
+    private static void CheckBossRules(Action<string, bool> check, GravekeeperConfig config, int npcType)
+    {
+        int mode = Main.GameMode;
+        try
+        {
+            Main.GameMode = GameModeID.Normal;
+            check("classic Eye of Cthulhu sells no Expert-only loot", !GravekeeperStock.DropsOf(NPCID.EyeofCthulhu, true).Exists(e => e.ItemId == ItemID.EoCShield));
+            Main.GameMode = GameModeID.Expert;
+            check("Expert Eye of Cthulhu sells the loot inside its bag", GravekeeperStock.DropsOf(NPCID.EyeofCthulhu, true).Exists(e => e.ItemId == ItemID.EoCShield));
+            check("Expert drops are marked boss-only", GravekeeperStock.DropsOf(NPCID.EyeofCthulhu, true).TrueForAll(e => e.BossOnly));
+        }
+        finally
+        {
+            Main.GameMode = mode;
+        }
+
+        var bossOn = new GravekeeperConfig { IncludeBossLoot = true, BossKillsToUnlock = 3 };
+        check("boss loot off hides bosses", !GravekeeperStock.Candidates(config, npcType).Any(c => c.IsBoss));
+        check("boss loot on uses the boss kill count", GravekeeperStock.Candidates(bossOn, npcType).Any(c => c.NpcType == NPCID.EyeofCthulhu && c.Required == 3));
+
+        var overridden = new GravekeeperConfig();
+        overridden.EnemyKillOverrides[new NPCDefinition(NPCID.EyeofCthulhu)] = 2;
+        overridden.EnemyKillOverrides[new NPCDefinition(NPCID.BlueSlime)] = 0;
+        var candidates = GravekeeperStock.Candidates(overridden, npcType).ToList();
+        check("an override sells a boss even with boss loot off", candidates.Any(c => c.NpcType == NPCID.EyeofCthulhu && c.Required == 2));
+        check("an override of zero hides an enemy", !candidates.Any(c => c.NpcType == NPCID.BlueSlime));
+        check("other enemies keep the normal count", candidates.Any(c => c.NpcType == NPCID.Zombie && c.Required == LootCatalog.DefaultKillsToUnlock));
+    }
+
+    // The tally is saved with the world and sent to joining clients as one block, so check both round trips.
+    private static void CheckTally(Action<string, bool> check)
+    {
+        KillTally.Clear();
+        try
+        {
+            KillTally.Add("Test/A");
+            KillTally.Add("Test/A");
+            KillTally.Add("Test/B");
+            var system = ModContent.GetInstance<KillTallySystem>();
+
+            var tag = new TagCompound();
+            system.SaveWorldData(tag);
+            KillTally.Clear();
+            system.LoadWorldData(tag);
+            check("tally survives a world save and load", KillTally.Get("Test/A") == 2 && KillTally.Get("Test/B") == 1);
+
+            using var stream = new MemoryStream();
+            using (var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true))
+                system.NetSend(writer);
+            KillTally.Clear();
+            stream.Position = 0;
+            using (var reader = new BinaryReader(stream))
+                system.NetReceive(reader);
+            check("tally survives the join sync", KillTally.Get("Test/A") == 2 && KillTally.Get("Test/B") == 1);
+
+            check("vanilla enemies have a kill key", GravekeeperStock.KillKey(NPCID.BlueSlime) != null);
+        }
+        finally
+        {
+            KillTally.Clear();
+        }
     }
 
     // Language.Exists is true for a key with an empty value, so a missing translation that tModLoader filled in

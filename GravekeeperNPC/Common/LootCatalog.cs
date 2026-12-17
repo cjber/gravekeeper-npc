@@ -4,8 +4,11 @@ using System.Linq;
 
 namespace GravekeeperNPC.Common;
 
-/// <summary>One item the Gravekeeper can sell, with the best chance any unlocked enemy has of dropping it.</summary>
-public readonly record struct LootEntry(int ItemId, float DropRate);
+/// <summary>One item the Gravekeeper can sell, with the best chance any unlocked enemy has of dropping it. BossOnly is true when only bosses drop it.</summary>
+public readonly record struct LootEntry(int ItemId, float DropRate, bool BossOnly = false);
+
+/// <summary>The price settings that turn a drop into a buy price.</summary>
+public readonly record struct PriceRules(float Multiplier, float BossMultiplier, int MinBasePrice, bool RarityMarkup);
 
 /// <summary>How the Gravekeeper's stock is ordered across shop pages.</summary>
 public enum StockSort
@@ -26,28 +29,49 @@ public static class LootCatalog
     public const int DefaultMinPriceSilver = 5;
     public const int MinBasePrice = DefaultMinPriceSilver * 100; // 5 silver, so worthless drops still cost something
     public const int DefaultKillsToUnlock = 10;
+    public const int DefaultBossKillsToUnlock = 1;
     public const float DefaultPriceMultiplier = 2f;
+    public const float DefaultBossPriceMultiplier = 1f;
+
+    /// <summary>A kill override of 0 keeps that enemy's loot off the shelves for good.</summary>
+    public const int NeverSold = 0;
 
     // Drops at 1 in 10 or better sell at base price; rarer ones scale up with each tenfold of rarity, capped.
     const float CommonRate = 0.1f;
     const double RarityStepFactor = 1.5;
     const double MaxRarityFactor = 6;
 
-    public static bool IsUnlocked(int kills, int killsToUnlock) => kills >= Math.Max(1, killsToUnlock);
+    /// <summary>A required count of NeverSold (0) never unlocks.</summary>
+    public static bool IsUnlocked(int kills, int required) => required > NeverSold && kills >= required;
 
-    /// <summary>Normal enemies need the configured kill count; bosses unlock on their first defeat.</summary>
-    public static int KillsRequired(bool isBoss, int killsToUnlock) => isBoss ? 1 : Math.Max(1, killsToUnlock);
+    /// <summary>
+    /// Kills an enemy needs before its drops are sold. A per-enemy override wins (0 hides it); otherwise bosses use
+    /// the boss count and everything else uses the normal count.
+    /// </summary>
+    public static int KillsRequired(bool isBoss, int killsToUnlock, int bossKillsToUnlock, int? killsOverride = null)
+    {
+        if (killsOverride is int forced) return Math.Max(NeverSold, forced);
+        return Math.Max(1, isBoss ? bossKillsToUnlock : killsToUnlock);
+    }
 
-    /// <summary>Merges drops reported by many enemies into one entry per item, keeping the best rate, sorted by item id.</summary>
+    /// <summary>
+    /// Kills to count for one enemy. The player's own Bestiary count is used alone unless shared kills are on,
+    /// when the world's tally of every player's kills counts too; the higher of the two wins.
+    /// </summary>
+    public static int Kills(int bestiaryKills, int tallyKills, bool useTally) => useTally ? Math.Max(bestiaryKills, tallyKills) : bestiaryKills;
+
+    /// <summary>Merges drops reported by many enemies into one entry per item, keeping the best rate, sorted by item id. An item is boss-only unless a normal enemy drops it too.</summary>
     public static List<LootEntry> Merge(IEnumerable<LootEntry> drops)
     {
-        var best = new Dictionary<int, float>();
-        foreach (var (itemId, rate) in drops)
+        var best = new Dictionary<int, LootEntry>();
+        foreach (LootEntry drop in drops)
         {
-            if (itemId <= 0 || rate <= 0) continue;
-            best[itemId] = best.TryGetValue(itemId, out var seen) ? Math.Max(seen, rate) : rate;
+            if (drop.ItemId <= 0 || drop.DropRate <= 0) continue;
+            best[drop.ItemId] = best.TryGetValue(drop.ItemId, out LootEntry seen)
+                ? new LootEntry(drop.ItemId, Math.Max(seen.DropRate, drop.DropRate), seen.BossOnly && drop.BossOnly)
+                : drop;
         }
-        return best.OrderBy(p => p.Key).Select(p => new LootEntry(p.Key, Math.Min(1f, p.Value))).ToList();
+        return best.OrderBy(p => p.Key).Select(p => p.Value with { DropRate = Math.Min(1f, p.Value.DropRate) }).ToList();
     }
 
     public static double RarityFactor(float dropRate)
@@ -57,23 +81,23 @@ public static class LootCatalog
         return Math.Min(MaxRarityFactor, 1 + Math.Log10(CommonRate / rate) * RarityStepFactor);
     }
 
-    /// <summary>Buy price in copper coins.</summary>
-    public static int Price(int itemValue, float dropRate, float multiplier, int minBasePrice = MinBasePrice, bool rarityMarkup = true)
+    /// <summary>Buy price in copper coins. Boss-only items also take the boss multiplier.</summary>
+    public static int Price(int itemValue, LootEntry entry, PriceRules rules)
     {
-        double basePrice = Math.Max(itemValue, Math.Max(0, minBasePrice));
-        double factor = rarityMarkup ? RarityFactor(dropRate) : 1;
-        double price = basePrice * Math.Max(0, multiplier) * factor;
-        return (int)Math.Clamp(Math.Round(price), 1, int.MaxValue);
+        double basePrice = Math.Max(itemValue, Math.Max(0, rules.MinBasePrice));
+        double factor = rules.RarityMarkup ? RarityFactor(entry.DropRate) : 1;
+        double multiplier = Math.Max(0, rules.Multiplier) * (entry.BossOnly ? Math.Max(0, rules.BossMultiplier) : 1);
+        return (int)Math.Clamp(Math.Round(basePrice * multiplier * factor), 1, int.MaxValue);
     }
 
-    /// <summary>Orders stock for the shop pages. Ties keep the lower item id, and the input order is left alone.</summary>
-    public static List<LootEntry> Sort(IEnumerable<LootEntry> entries, StockSort order, Func<int, int> itemValue)
+    /// <summary>Orders stock for the shop pages by the price the shopper will pay. Ties keep the lower item id, and the input order is left alone.</summary>
+    public static List<LootEntry> Sort(IEnumerable<LootEntry> entries, StockSort order, Func<LootEntry, int> price)
     {
         var sorted = entries.ToList();
         Comparison<LootEntry> compare = order switch
         {
-            StockSort.CheapestFirst => (a, b) => Tie(Price(itemValue(a.ItemId), a.DropRate, 1f).CompareTo(Price(itemValue(b.ItemId), b.DropRate, 1f)), a.ItemId, b.ItemId),
-            StockSort.MostExpensiveFirst => (a, b) => Tie(Price(itemValue(b.ItemId), b.DropRate, 1f).CompareTo(Price(itemValue(a.ItemId), a.DropRate, 1f)), a.ItemId, b.ItemId),
+            StockSort.CheapestFirst => (a, b) => Tie(price(a).CompareTo(price(b)), a.ItemId, b.ItemId),
+            StockSort.MostExpensiveFirst => (a, b) => Tie(price(b).CompareTo(price(a)), a.ItemId, b.ItemId),
             StockSort.RarestFirst => (a, b) => Tie(a.DropRate.CompareTo(b.DropRate), a.ItemId, b.ItemId),
             _ => (a, b) => a.ItemId.CompareTo(b.ItemId),
         };

@@ -88,14 +88,14 @@ public class Gravekeeper : ModNPC
 
     public override void ModifyActiveShop(string shopName, Item[] items)
     {
-        var config = ModContent.GetInstance<GravekeeperConfig>();
+        PriceRules rules = ModContent.GetInstance<GravekeeperConfig>().ToPriceRules();
         for (int i = 0; i < items.Length; i++) items[i] = null;
         int slot = 0;
         foreach (LootEntry entry in LootCatalog.Page(stock, page))
         {
             if (slot >= items.Length) break;
             var item = new Item(entry.ItemId);
-            item.shopCustomPrice = LootCatalog.Price(item.value, entry.DropRate, config.PriceMultiplier, config.MinPriceSilver * 100, config.RarityMarkup);
+            item.shopCustomPrice = LootCatalog.Price(item.value, entry, rules);
             items[slot++] = item;
         }
     }
