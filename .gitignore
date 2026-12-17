@@ -7,3 +7,8 @@ dist/
 .idea/
 *.user
 .dotnet-home/
+
+.cache/
+.build/
+
+__pycache__/

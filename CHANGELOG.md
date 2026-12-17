@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Redrew the Gravekeeper sprite sheet, head icon and mod icons as hand-placed pixel art in a fixed palette.
+- Replaced the documentation images with real in-game captures from a staged cottage graveyard, and added the capture script and test-only helper that rebuild them on Xvfb.
+- Rewrote the README and store description around the per-enemy Bestiary kill threshold, the settings and how to use the shop.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

@@ -1,6 +1,6 @@
 {
   "name": "Gravekeeper NPC",
-  "summary": "A town NPC who sells the loot of enemies you have killed once your Bestiary has enough kills of each enemy.",
+  "summary": "A town NPC who sells the drops of enemies you have killed once your Bestiary count for that enemy reaches the threshold.",
   "categories": ["NPC", "Economy", "Gameplay"],
   "game_versions": ["1.4.4"]
 }
