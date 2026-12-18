@@ -47,7 +47,6 @@ dotnet build capture/GravekeeperNPCCapture/GravekeeperNPCCapture.csproj -c Debug
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
 }
-rm -rf capture/GravekeeperNPCCapture/Localization
 if [[ ! -f $save/Mods/GravekeeperNPCCapture.tmod ]]; then
   echo "capture helper did not build into $save/Mods" >&2
   exit 1
@@ -213,7 +212,7 @@ run_client() {
   local player_only=$2
   rm -f "$clientlog"
   export CAPTURE_PLAYER_ONLY="$player_only"
-  setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  setsid xvfb-run -n "$((300 + RANDOM % 600))" -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"

@@ -226,7 +226,7 @@ public class CaptureSystem : ModSystem
         player.velocity = Vector2.Zero;
         player.direction = leadMode ? -1 : 1;
         Main.hideUI = index >= LeadShot;
-        ambientTime = index >= LeadShot ? 46000.0 : 32400.0;
+        ambientTime = index >= LeadShot ? 49000.0 : 32400.0;
 
         float midX = (playerSpot.X + gravekeeperSpot.X) / 2f;
         if (index == 0)
@@ -271,9 +271,9 @@ public class CaptureSystem : ModSystem
     private void StageLeadFraming(int index)
     {
         bool close = index == LeadShot;
-        leadZoom = close ? 3.3f : 2.6f;
-        float focusX = (baseX + (close ? -4f : 2f)) * 16f;
-        float groundLine = close ? 0.84f : 0.86f;
+        leadZoom = close ? 2.8f : 2.2f;
+        float focusX = (baseX + (close ? -3f : 3f)) * 16f;
+        float groundLine = 0.83f;
         cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / leadZoom);
     }
 
@@ -651,19 +651,9 @@ public class CaptureSystem : ModSystem
         }
     }
 
-    /// <summary>Lead candidate dressing: more graves for the vanilla Graveyard mood, lamp posts, a fence and trees.</summary>
+    /// <summary>Lead dressing: lamp posts, a fence and trees. The three graves stay under the vanilla Graveyard tile minimum, so its grey filter stays off.</summary>
     private void DressGraveyard()
     {
-        int[] graveX = { 10, 13, 16, 19, 22, 25, -20, -23, -26, -29 };
-        for (int i = 0; i < graveX.Length; i++)
-        {
-            int x = baseX + graveX[i];
-            bool placed = false;
-            for (int y = groundY - 6; y <= groundY - 1 && !placed; y++)
-                placed = WorldGen.PlaceObject(x, y, TileID.Tombstones, true, i % 6);
-            if (!placed)
-                Mod.Logger.Info($"{Prefix} extra grave failed at {x}");
-        }
         foreach (int offset in new[] { -18, 7, 27 })
             Place(baseX + offset, groundY - 1, TileID.Lamps, 0);
         for (int x = baseX + 8; x <= baseX + 30; x++)
