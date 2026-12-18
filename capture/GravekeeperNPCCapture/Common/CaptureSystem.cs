@@ -68,6 +68,17 @@ public class CaptureSystem : ModSystem
     private bool configOpen;
     private int configFrames;
 
+    // Puts the ground line at about 87 percent of the frame so only a strip of dirt shows below it.
+    private const float GroundOffset = 330f;
+
+    private static void HideCursor(On_Main.orig_DrawCursor orig, Vector2 bonus, bool smart)
+    {
+    }
+
+    private static void HideCursorLayer(On_Main.orig_DrawInterface_36_Cursor orig)
+    {
+    }
+
     public override void Load()
     {
         active = Environment.GetEnvironmentVariable("GRAVEKEEPER_NPC_CAPTURE") == "1" && !Main.dedServ;
@@ -79,13 +90,19 @@ public class CaptureSystem : ModSystem
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), ".cache", "capture-out");
         Directory.CreateDirectory(captureDir);
         Main.OnPostDraw += OnPostDraw;
+        On_Main.DrawCursor += HideCursor;
+        On_Main.DrawInterface_36_Cursor += HideCursorLayer;
         Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
 
     public override void Unload()
     {
         if (active)
+        {
             Main.OnPostDraw -= OnPostDraw;
+            On_Main.DrawCursor -= HideCursor;
+            On_Main.DrawInterface_36_Cursor -= HideCursorLayer;
+        }
         active = false;
     }
 
@@ -188,7 +205,7 @@ public class CaptureSystem : ModSystem
             case 3:
                 UpdateShop(player);
                 break;
-            case 4:
+            case LeadShot:
                 UpdateLead();
                 break;
             default:
@@ -220,24 +237,24 @@ public class CaptureSystem : ModSystem
             SeedFullBestiary();
             SetConfig("SortOrder", "RarestFirst");
             SetConfig("IncludeBossLoot", false);
-            cameraFocus = new Vector2(midX - 240f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX - 240f, groundY * 16f - GroundOffset);
         }
         else if (index == 1)
         {
             SeedFullBestiary();
-            cameraFocus = new Vector2(midX, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX, groundY * 16f - GroundOffset);
         }
         else if (index == 2)
         {
             SeedProgressBestiary();
-            cameraFocus = new Vector2(midX, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX, groundY * 16f - GroundOffset);
         }
         else if (index == 3)
         {
             SeedBossBestiary();
             SetConfig("SortOrder", "MostExpensiveFirst");
             SetConfig("IncludeBossLoot", true);
-            cameraFocus = new Vector2(midX - 240f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX - 240f, groundY * 16f - GroundOffset);
         }
         else if (index == LeadShot)
         {
@@ -247,18 +264,18 @@ public class CaptureSystem : ModSystem
         {
             SetConfig("SortOrder", "RarestFirst");
             SetConfig("IncludeBossLoot", false);
-            cameraFocus = new Vector2(midX - 380f, groundY * 16f - 84f);
+            cameraFocus = new Vector2(midX - 380f, groundY * 16f - GroundOffset);
         }
         hasCameraFocus = true;
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
     }
 
-    /// <summary>Lead framing: close on the Gravekeeper beside the cottage, with the ground line at 83 percent of the frame.</summary>
+    /// <summary>Lead framing: close on the Gravekeeper beside the cottage, with the ground line at 87 percent of the frame.</summary>
     private void StageLeadFraming()
     {
-        leadZoom = 2.8f;
-        float focusX = (baseX - 3f) * 16f;
-        const float groundLine = 0.83f;
+        leadZoom = 3.0f;
+        float focusX = (baseX + 7f) * 16f;
+        const float groundLine = 0.87f;
         cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / leadZoom);
     }
 
@@ -373,7 +390,7 @@ public class CaptureSystem : ModSystem
             config.Open(null, null, false, false);
             configOpen = true;
             configFrames = 0;
-            SetMouse(30, Main.screenHeight - 20);
+            SetMouse(-100, -100);
             phase = 1;
             timer = 0;
             Mod.Logger.Info($"{Prefix} opened config");
@@ -647,20 +664,9 @@ public class CaptureSystem : ModSystem
         foreach (int offset in new[] { -34, -31, -23, 31, 34, 38 })
         {
             WorldGen.PlaceTile(baseX + offset, groundY - 1, TileID.Saplings, mute: true, forced: true);
-            bool grown = WorldGen.GrowTree(baseX + offset, groundY);
-            Mod.Logger.Info($"{Prefix} tree at {offset} grown={grown}");
+            WorldGen.GrowTree(baseX + offset, groundY);
         }
         FrameArea(baseX - 44, groundY - 30, baseX + 44, groundY + 2);
-        int tombs = 0;
-        for (int x = baseX - 44; x <= baseX + 44; x++)
-        {
-            for (int y = groundY - 6; y <= groundY; y++)
-            {
-                if (Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.Tombstones)
-                    tombs++;
-            }
-        }
-        Mod.Logger.Info($"{Prefix} tombstone tiles={tombs}");
     }
 
     /// <summary>Warm light pools around the cottage and the lamp posts so the dusk scene stays readable.</summary>

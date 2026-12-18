@@ -51,7 +51,8 @@ fi
 
 cp dist/gravekeeper-npc.tmod "$save/Mods/GravekeeperNPC.tmod"
 printf '[\n  "GravekeeperNPC",\n  "GravekeeperNPCCapture"\n]\n' > "$save/Mods/enabled.json"
-cat > "$save/config.json" <<'EOF'
+tml_version=$(sed -n 's/^tml_version=//p' scripts/tml-version.txt)
+cat > "$save/config.json" <<EOF
 {
   "Language": "en-US",
   "Fullscreen": false,
@@ -67,7 +68,7 @@ cat > "$save/config.json" <<'EOF'
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
   "BetaUpgradeWelcomed144": true,
-  "LastLaunchedTModLoaderVersion": "2026.10.3.1"
+  "LastLaunchedTModLoaderVersion": "$tml_version"
 }
 EOF
 real_home=$HOME
