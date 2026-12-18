@@ -330,7 +330,23 @@ public class CaptureSystem : ModSystem
         }
         else if (timer > 2 && timer < 280)
         {
-            player.itemAnimation = Math.Max(player.itemAnimation, 20);
+            // Hold the writ up mid-use and keep the bound zombies wreathed in shadowflame so both read at gallery size.
+            player.selectedItem = 9;
+            player.itemAnimationMax = 30;
+            player.itemAnimation = 20;
+            player.itemTime = 10;
+            if (timer % 2 == 0)
+            {
+                foreach ((int index, _) in zombies)
+                {
+                    NPC zombie = Main.npc[index];
+                    for (int i = 0; i < 3; i++)
+                    {
+                        Dust dust = Dust.NewDustDirect(zombie.position, zombie.width, zombie.height, DustID.Shadowflame, 0f, -3f, 0, default, 1.8f);
+                        dust.noGravity = true;
+                    }
+                }
+            }
         }
 
         // Let the lighting and render targets settle after the zoom change before the frame is taken.
