@@ -38,7 +38,9 @@ public class WritOfBurial : ModItem
     public override bool? UseItem(Player player)
     {
         if (player.whoAmI != Main.myPlayer) return true;
-        NPC target = Main.npc[WritPlayer.NearestEnemy(player, Range)];
+        int index = WritPlayer.NearestEnemy(player, Range);
+        if (index < 0) return false;
+        NPC target = Main.npc[index];
         player.GetModPlayer<WritPlayer>().Bind(target.netID, GravekeeperStock.KillKey(target.netID));
         CombatText.NewText(player.getRect(), Colors.RarityBlue, Lang.GetNPCNameValue(target.netID));
         for (int i = 0; i < 16; i++)

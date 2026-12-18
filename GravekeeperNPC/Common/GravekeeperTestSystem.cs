@@ -165,6 +165,13 @@ public class GravekeeperTestSystem : ModSystem
         writ.LoadData(tag);
         check("the writ survives a save and load", writ.BoundType == NPCID.BlueSlime && writ.Charges == LootCatalog.WritCharges - 1 && Kills() == before + 2);
 
+        writ.Bind(NPCID.GreenSlime, GravekeeperStock.KillKey(NPCID.GreenSlime));
+        var slimeTag = new TagCompound();
+        writ.SaveData(slimeTag);
+        writ.LoadData(slimeTag);
+        check("a writ bound to a negative-id variant survives a save", writ.BoundType == NPCID.GreenSlime && writ.Charges == LootCatalog.WritCharges);
+        writ.LoadData(tag);
+
         for (int i = 0; i < LootCatalog.WritCharges; i++) writ.RecordKill(key);
         check("a spent writ is free to bind again", writ.CanBind && writ.BoundKey == null);
         check("a spent writ credits twelve kills only", Kills() == before + LootCatalog.WritCharges * (LootCatalog.WritMultiplier - 1));

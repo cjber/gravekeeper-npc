@@ -21,7 +21,10 @@ public class WritPlayer : ModPlayer
 
     public bool CanBind => Charges <= 0;
 
-    public int BonusFor(string key) => key != null && bonus.TryGetValue(key, out int kills) ? kills : 0;
+    /// <summary>Bestiary counts are saved per world, so the credit is too: a writ's kills never follow the character into another world.</summary>
+    static string Slot(string key) => $"{Main.ActiveWorldFileData.UniqueId}/{key}";
+
+    public int BonusFor(string key) => key != null && bonus.TryGetValue(Slot(key), out int kills) ? kills : 0;
 
     public void Bind(int npcType, string key)
     {
@@ -35,7 +38,7 @@ public class WritPlayer : ModPlayer
     {
         if (Charges <= 0 || key == null || key != BoundKey) return;
         (int extra, int left) = LootCatalog.WritKill(Charges);
-        bonus[key] = BonusFor(key) + extra;
+        bonus[Slot(key)] = BonusFor(key) + extra;
         Charges = left;
         if (left == 0) BoundKey = null;
     }
@@ -68,7 +71,7 @@ public class WritPlayer : ModPlayer
         }
         if (!tag.ContainsKey("charges")) return;
         int type = new NPCDefinition(tag.GetString("boundMod"), tag.GetString("boundName")).Type;
-        if (type <= 0) return;
+        if (type == 0) return; // netIDs of some variants are negative
         BoundType = type;
         BoundKey = tag.GetString("boundKey");
         Charges = tag.GetInt("charges");
@@ -100,7 +103,7 @@ public class WritMarkNpc : GlobalNPC
     {
         if (Main.dedServ || !Main.rand.NextBool(5)) return;
         var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
-        if (writ.Charges <= 0 || npc.netID != writ.BoundType || npc.friendly) return;
+        if (writ.Charges <= 0 || npc.friendly || GravekeeperStock.KillKey(npc.netID) != writ.BoundKey) return;
         Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, Terraria.ID.DustID.Shadowflame, 0f, -1.5f);
         dust.noGravity = true;
     }

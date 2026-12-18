@@ -48,18 +48,18 @@ Prices start at the item's value, with a floor of 5 silver, multiplied by 2. Dro
 
 Settings > Mod Configuration > Gravekeeper NPC.
 
-| Option | Default | Range |
-| --- | --- | --- |
-| Kills before an enemy's loot is sold | 10 | 1 to 1000 |
-| Sell boss loot | Off | On or off |
-| Defeats before a boss's loot is sold | 1 | 1 to 100 |
-| Kills for specific enemies | Empty | Any enemy or boss, 0 never sells it |
-| Share kills between players | Off | On or off |
-| Price multiplier | 2 | 0.1 to 10 |
-| Boss loot price multiplier | 1 | 0.1 to 10 |
-| Minimum price (silver) | 5 | 0 to 100 |
-| Rare drops cost more | On | On or off |
-| Shop order | Item ID | Item ID, cheapest first, most expensive first, rarest first |
+| Option | Default | Range | What it does |
+| --- | --- | --- | --- |
+| Kills before an enemy's loot is sold | 10 | 1 to 1000 | Bestiary kills of one enemy needed before its drops go on sale. |
+| Sell boss loot | Off | On or off | Put boss drops on sale after the boss is defeated. |
+| Defeats before a boss's loot is sold | 1 | 1 to 100 | Defeats of one boss needed before its drops go on sale. |
+| Kills for specific enemies | Empty | Any enemy or boss, 0 never sells it | Own kill count for each listed enemy; listed enemies sell even with boss loot off. |
+| Share kills between players | Off | On or off | Multiplayer only: every player's kills in the world count for every shop. |
+| Price multiplier | 2 | 0.1 to 10 | Multiplies every buy price. |
+| Boss loot price multiplier | 1 | 0.1 to 10 | Extra multiplier for items only bosses drop. |
+| Minimum price (silver) | 5 | 0 to 100 | The least an item can cost before the multipliers. |
+| Rare drops cost more | On | On or off | Adds a markup for drops rarer than 1 in 10. |
+| Shop order | Item ID | Item ID, cheapest first, most expensive first, rarest first | Order of the stock across shop pages. |
 
 ## Compatibility
 
