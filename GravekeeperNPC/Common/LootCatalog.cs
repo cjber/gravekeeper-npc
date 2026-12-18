@@ -25,7 +25,11 @@ public readonly record struct UnlockProgress(int Kills, int Required);
 /// <summary>Terraria-free rules for the Gravekeeper's stock: unlocking, merging, pricing, sorting, paging and unlock hints.</summary>
 public static class LootCatalog
 {
-    public const int SlotsPerPage = 40;
+    /// <summary>Stock items per shop page; the 40th shop slot always holds the Writ of Burial.</summary>
+    public const int SlotsPerPage = 39;
+    public const int WritCharges = 12;
+    public const int WritMultiplier = 3;
+    public const int WritPrice = 10_000; // 1 gold
     public const int DefaultMinPriceSilver = 5;
     public const int MinBasePrice = DefaultMinPriceSilver * 100; // 5 silver, so worthless drops still cost something
     public const int DefaultKillsToUnlock = 10;
@@ -58,7 +62,15 @@ public static class LootCatalog
     /// Kills to count for one enemy. The player's own Bestiary count is used alone unless shared kills are on,
     /// when the world's tally of every player's kills counts too; the higher of the two wins.
     /// </summary>
-    public static int Kills(int bestiaryKills, int tallyKills, bool useTally) => useTally ? Math.Max(bestiaryKills, tallyKills) : bestiaryKills;
+    public static int Kills(int bestiaryKills, int tallyKills, bool useTally, int writBonus = 0) =>
+        (useTally ? Math.Max(bestiaryKills, tallyKills) : bestiaryKills) + Math.Max(0, writBonus);
+
+    /// <summary>
+    /// One kill of the enemy a writ is bound to: the extra kills it credits (so the kill counts WritMultiplier times)
+    /// and the charges left. A writ with no charges credits nothing.
+    /// </summary>
+    public static (int Extra, int ChargesLeft) WritKill(int charges) =>
+        charges <= 0 ? (0, 0) : (WritMultiplier - 1, charges - 1);
 
     /// <summary>Merges drops reported by many enemies into one entry per item, keeping the best rate, sorted by item id. An item is boss-only unless a normal enemy drops it too.</summary>
     public static List<LootEntry> Merge(IEnumerable<LootEntry> drops)

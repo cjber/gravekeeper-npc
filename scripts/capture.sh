@@ -19,7 +19,7 @@ if [[ ! -f dist/gravekeeper-npc.tmod ]]; then
   exit 1
 fi
 
-shots=(shop chat progress boss lead-town config)
+shots=(shop chat progress boss lead-hunt config)
 save=$PWD/.cache/capture
 out=$save/out
 world=GravekeeperNPCCapture
@@ -217,7 +217,7 @@ run_client() {
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
     export XDG_CACHE_HOME="$CAPTURE_SAVE/home/.cache"
     export LD_LIBRARY_PATH="$CAPTURE_TML/Libraries/Native/Linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    export SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
+    export SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILE=/dev/null ALSOFT_DRIVERS=null SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 XDG_SESSION_TYPE=x11
     export GRAVEKEEPER_NPC_CAPTURE=1
     export GRAVEKEEPER_NPC_CAPTURE_PLAYER_ONLY="$CAPTURE_PLAYER_ONLY"
     export GRAVEKEEPER_NPC_CAPTURE_DIR="$CAPTURE_OUT"
@@ -295,7 +295,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["lead-town.png", "shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
+names = ["lead-hunt.png", "shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
 failed = False
 for name in names:
     path = out / name

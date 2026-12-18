@@ -11,6 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 NPC_DIR = ROOT / "GravekeeperNPC" / "Content" / "NPCs"
+ITEM_DIR = ROOT / "GravekeeperNPC" / "Content" / "Items"
 
 PAL = {
     ".": None,
@@ -43,6 +44,11 @@ PAL = {
     "q": (216, 141, 42),  # lantern amber
     "Q": (255, 208, 112), # lantern light
     "r": (110, 82, 56),   # rust/dirt
+    "p": (222, 205, 166), # parchment
+    "P": (190, 168, 128), # parchment shade
+    "x": (96, 74, 52),    # ink
+    "X": (160, 48, 46),   # wax light
+    "R": (112, 30, 36),   # wax dark
 }
 
 
@@ -436,7 +442,47 @@ HEAD_ICON = rows(24, [
 ])
 
 
+# Writ of Burial: a parchment scroll on two brass rods with a wax seal, drawn at the game's 22 by 30 item size.
+WRIT = rows(22, [
+    (3, "oooooooooooooooo"),
+    (2, "ogGGGGGGGGGGGGGGggo"),
+    (3, "oooooooooooooooo"),
+    (4, "oPppppppppppPo"),
+    (4, "oppxxxxxxxxxpo"),
+    (4, "oppppppppppppo"),
+    (4, "oppxxxxxxxppPo"),
+    (4, "oppppppppppppo"),
+    (4, "oppxxxxxxxxxpo"),
+    (4, "oppppppppppppo"),
+    (4, "oppxxxxxxppPpo"),
+    (4, "oppppppppppppo"),
+    (4, "oppxxxxxxxxxpo"),
+    (4, "oppppppppppppo"),
+    (4, "oppxxxxxppppPo"),
+    (4, "oppppppppppppo"),
+    (4, "oppxxxxxxxxxpo"),
+    (4, "oppppppppppppo"),
+    (4, "oppppppppppppo"),
+    (4, "oppp" + "oooooo" + "pppo"),
+    (4, "opp" + "oXXXXXXo" + "ppo"),
+    (4, "opp" + "oXRRRRXo" + "ppo"),
+    (4, "opp" + "oXRRRRXo" + "ppo"),
+    (4, "opp" + "oXXXXXXo" + "ppo"),
+    (4, "oppp" + "oooooo" + "pppo"),
+    (4, "oPppppppppppPo"),
+    (4, "oxxxxxxxxxxxxo"),
+    (3, "oooooooooooooooo"),
+    (2, "ogGGGGGGGGGGGGGGggo"),
+    (3, "oooooooooooooooo"),
+])
+
+
 def main():
+    ITEM_DIR.mkdir(parents=True, exist_ok=True)
+    writ = Image.new("RGBA", (22, 30), (0, 0, 0, 0))
+    stamp(writ, 0, 0, WRIT)
+    writ.save(ITEM_DIR / "WritOfBurial.png")
+
     NPC_DIR.mkdir(parents=True, exist_ok=True)
     sheet = Image.new("RGBA", (40, 56 * 25), (0, 0, 0, 0))
     for index in range(25):
