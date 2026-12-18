@@ -19,7 +19,7 @@ if [[ ! -f dist/gravekeeper-npc.tmod ]]; then
   exit 1
 fi
 
-shots=(shop chat progress boss lead-town config)
+shots=(shop chat progress boss lead-hunt config)
 save=$PWD/.cache/capture
 out=$save/out
 world=GravekeeperNPCCapture
@@ -295,7 +295,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["lead-town.png", "shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
+names = ["lead-hunt.png", "shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
 failed = False
 for name in names:
     path = out / name

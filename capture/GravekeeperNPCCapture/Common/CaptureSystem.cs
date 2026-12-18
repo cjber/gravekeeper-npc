@@ -33,7 +33,7 @@ public class CaptureSystem : ModSystem
         "chat.png",
         "progress.png",
         "boss.png",
-        "lead-town.png",
+        "lead-hunt.png",
         "config.png",
     };
 
@@ -222,6 +222,11 @@ public class CaptureSystem : ModSystem
         configOpen = false;
         configFrames = 0;
         CloseUi(player);
+        foreach ((int index, _) in zombies)
+            Main.npc[index].active = false;
+        zombies.Clear();
+        player.inventory[9].SetDefaults(ItemID.None);
+        player.selectedItem = 0;
         Main.mouseText = false;
         SetMouse(5, Main.screenHeight - 5);
         player.position = playerSpot;
@@ -257,6 +262,8 @@ public class CaptureSystem : ModSystem
         }
         else if (index == LeadShot)
         {
+            player.direction = 1;
+            SpawnHuntZombies();
             Frame((baseX + 7f) * 16f, 3f, 0.87f);
         }
         else
@@ -276,8 +283,56 @@ public class CaptureSystem : ModSystem
         cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / zoom);
     }
 
+    private readonly List<(int Index, Vector2 Spot)> zombies = new();
+
+    /// <summary>Two zombies stand between the player and the graves, held in place so the writ has something to bind.</summary>
+    private void SpawnHuntZombies()
+    {
+        zombies.Clear();
+        foreach (int offset in new[] { 8, 10 })
+        {
+            NPC zombie = NPC.NewNPCDirect(new EntitySource_Misc("GravekeeperNPCCapture"), new Vector2((baseX + offset) * 16f, (groundY - 3) * 16f), NPCID.Zombie);
+            zombie.position = new Vector2((baseX + offset) * 16f + 8f - zombie.width / 2f, groundY * 16f - zombie.height);
+            zombie.direction = -1;
+            zombie.dontTakeDamage = true;
+            zombies.Add((zombie.whoAmI, zombie.position));
+        }
+    }
+
+    private void HoldZombies()
+    {
+        foreach ((int index, Vector2 spot) in zombies)
+        {
+            NPC zombie = Main.npc[index];
+            if (!zombie.active || zombie.type != NPCID.Zombie)
+                continue;
+            zombie.position = spot;
+            zombie.velocity = Vector2.Zero;
+            zombie.direction = -1;
+            zombie.spriteDirection = -1;
+            zombie.timeLeft = 1000;
+        }
+    }
+
     private void UpdateLead()
     {
+        Player player = Main.LocalPlayer;
+        HoldZombies();
+        // Read the writ with the real item: the first frames select it and use it on the nearest zombie.
+        if (timer == 2)
+        {
+            player.inventory[9].SetDefaults(ModLoader.GetMod("GravekeeperNPC").Find<ModItem>("WritOfBurial").Type);
+            player.selectedItem = 9;
+            player.controlUseItem = true;
+            player.releaseUseItem = true;
+            player.ItemCheck();
+            Mod.Logger.Info($"{Prefix} writ used animation={player.itemAnimation}");
+        }
+        else if (timer > 2 && timer < 280)
+        {
+            player.itemAnimation = Math.Max(player.itemAnimation, 20);
+        }
+
         // Let the lighting and render targets settle after the zoom change before the frame is taken.
         if (timer >= 300)
             RequestSave();
@@ -309,14 +364,15 @@ public class CaptureSystem : ModSystem
         if (phase == 1)
         {
             // Shop slots are drawn under the inventory at a 0.755 scale: ten columns, four visible rows.
-            int slot = 0;
+            // The first shop shot hovers the Writ of Burial in the last slot; the boss shot hovers the first item.
+            int slot = shotIndex == 0 ? 39 : 0;
             int col = slot % 10;
             int row = slot / 10;
             int x = (int)(73f + col * 56f * 0.755f + 20f);
             int y = (int)(Main.instance.invBottom + row * 56f * 0.755f + 20f);
             SetMouse(x, y);
             Item[] items = Main.instance.shop[Main.npcShop].item;
-            int firstType = items[0] != null ? items[0].type : ItemID.None;
+            int firstType = items[slot] != null ? items[slot].type : ItemID.None;
             if (timer > 15 && Main.HoverItem.type > ItemID.None && Main.HoverItem.shopCustomPrice > 0)
             {
                 Mod.Logger.Info($"{Prefix} shop hover type={Main.HoverItem.type} price={Main.HoverItem.shopCustomPrice}");

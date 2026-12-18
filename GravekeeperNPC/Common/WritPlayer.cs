@@ -92,3 +92,16 @@ public class WritPlayer : ModPlayer
         return best;
     }
 }
+
+/// <summary>Wisps of shadowflame rise from every enemy of the type the local player's writ is bound to, so the kills that count are easy to pick out.</summary>
+public class WritMarkNpc : GlobalNPC
+{
+    public override void PostAI(NPC npc)
+    {
+        if (Main.dedServ || !Main.rand.NextBool(5)) return;
+        var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
+        if (writ.Charges <= 0 || npc.netID != writ.BoundType || npc.friendly) return;
+        Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, Terraria.ID.DustID.Shadowflame, 0f, -1.5f);
+        dust.noGravity = true;
+    }
+}
