@@ -1,0 +1,126 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "a1946308b61405bccfb8aa9e53d3d0ffa85bb1442232515bbf299a06cb3051c2",
+  "source_commit": "3d97bf7980885b0b963752a2555f1cbb6790e406",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "local",
+    "finished_at": "2026-12-18T03:44:28Z"
+  },
+  "review": {
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-18T03:44:36Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "All six gallery images reviewed against mod-look/1."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/boss.png",
+      "kind": "capture",
+      "sha256": "91e62df03ba02f198816b904050d2f59b6c1fba4e3daea3c4ca0baf86617d07c",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Shop with the Slime Staff boss-loot tooltip; the scene below is fully lit; no cursor."
+    },
+    {
+      "path": "docs/screenshots/chat.png",
+      "kind": "capture",
+      "sha256": "dcf9d33049762e35a671ccec6a338106b1223cb1fdaf2e84b163e0c2fc95197c",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Dialogue box top centre; NPC, player and graves on the ground below."
+    },
+    {
+      "path": "docs/screenshots/config.png",
+      "kind": "capture",
+      "sha256": "24caa2673f7cd4ddc78b13bf041d2dceee80c2e9c60673e7b5f931e759bdbd1a",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Config panel over the lake, with the Gravekeeper and cottage visible at the bottom right."
+    },
+    {
+      "path": "docs/screenshots/lead-town.png",
+      "kind": "capture",
+      "sha256": "f2521b4037c1bae05c9c532c2cba169fccb34e45a61350ea935277ad43cff4c5",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Dusk lead: Gravekeeper, player, cottage and three graves on lit ground; no HUD, no cursor."
+    },
+    {
+      "path": "docs/screenshots/progress.png",
+      "kind": "capture",
+      "sha256": "32e33e57e79acad37df75188cf2aa8042abf851cbea3b213edaa52a295b1d2ad",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Kill progress line in the dialogue box; the whole scene is visible."
+    },
+    {
+      "path": "docs/screenshots/shop.png",
+      "kind": "capture",
+      "sha256": "c99137643ca0de84fed7995c857cddd28bedd6d616a57ac24b7b75048e3afe62",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Shop open with the Eater's Bone tooltip; NPC, player, cottage and graves on lit ground below; no cursor or settings label."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "a7ddbe9da7b81ce689e68a318185dc3d7a09ab9a01f12a34959ed76db230c92c",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "wizard-hat old man, readable at 64 px"
+    }
+  ]
+}
