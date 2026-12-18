@@ -222,8 +222,8 @@ public class CaptureSystem : ModSystem
         configOpen = false;
         configFrames = 0;
         CloseUi(player);
-        foreach ((int index, _) in zombies)
-            Main.npc[index].active = false;
+        foreach ((int zombieIndex, _) in zombies)
+            Main.npc[zombieIndex].active = false;
         zombies.Clear();
         player.inventory[9].SetDefaults(ItemID.None);
         player.selectedItem = 0;
