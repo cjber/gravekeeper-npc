@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "fca8d651cdee58042ef09a5ae418a6f3d2677a70167469958fa5c1f450bef280",
+  "input_digest": "3123e2f17066144828fc314982282a1d6ce70e4517de1e4fec4b315b875cf596",
   "digest_scheme": 3,
-  "source_commit": "0ec8053dd5048eacbcdbce8078d54b8405ead1e3",
+  "source_commit": "20c0e564f8134f587102f27276c4593b5a8bd205",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T17:37:03Z"
+    "finished_at": "2026-12-18T18:24:27Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T18:01:11Z",
+    "reviewed_at": "2026-12-18T18:35:55Z",
     "coverage": {
       "verdict": "pass",
       "note": "Lead plus one capture per feature: chat, progress, the writ shop, boss loot, config."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "d891677dc2149b31e6a545906766d27744a2c2995352f43c76d2494a2244887e",
+      "sha256": "9dbff7e2829327bb12cc821b223d0b84bf36b4323a195f6084f1b4f5e1685df7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "5224520c77ef43287dfb532094ed34c36d86bb933b1b43ada28407db0af34e64",
+      "sha256": "1b900eb841a237ed8650441dde9918b45b2e40110e8e4e8030cde4eb35b5d428",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "44cfc1d2f1378db401fc2ca556cb04859c40387448e66925f553cddb8816077a",
+      "sha256": "f16a92330243b8c1c37d2d5fe309bb31c85ba42326860f967632f73cb8349f36",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "a56cef6ff2df570aeb9788ee42ab2641b3fa96f6a64eec401ba4be26f3c45d89",
+      "sha256": "ebca09a80f13fa252ff25a3dd3393df7612feef8a573ea7bdedfc7358a84d670",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "ec0d508e4b0bed13f72042af951032edb9b4c30c5a4c8a3648049301ae5d8cf8",
+      "sha256": "a3a48f927ded2319f8d4316e353c61c19abcde570c5ee1a75ec401dbe62cc4a4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "38e1e889b9c87d5285ab412c7b9c71075dd96a843056acedf9d81e8c1abc21a7",
+      "sha256": "7d5d90556cba4d7dd5ac562fddbc81fbac04f402bca37a646f8925eb42740e67",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
