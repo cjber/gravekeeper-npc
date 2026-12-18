@@ -5,7 +5,7 @@ A tModLoader mod for Terraria that adds the Gravekeeper, a town NPC who sells th
 [![CI](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/gravekeeper-npc)](https://github.com/cjber/gravekeeper-npc/releases)
 
-![The Gravekeeper standing beside a cottage at dusk with three graves and a wooden fence](docs/screenshots/lead-town.png)
+![A dusk town scene with the Gravekeeper, the player, a cottage and three graves](docs/screenshots/lead-town.png)
 
 The Gravekeeper settles in beside your town.
 

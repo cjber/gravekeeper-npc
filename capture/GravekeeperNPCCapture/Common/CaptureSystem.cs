@@ -721,7 +721,6 @@ public class CaptureSystem : ModSystem
         gravekeeper.homeless = true;
         gravekeeper.velocity = Vector2.Zero;
         gravekeeper.position = new Vector2(gx * 16f + 8f - gravekeeper.width / 2f, groundY * 16f - gravekeeper.height);
-        gravekeeper.direction = -1;
         gravekeeperSpot = gravekeeper.position;
         gravekeeper.netUpdate = true;
 
@@ -735,7 +734,6 @@ public class CaptureSystem : ModSystem
         guide.homeless = true;
         guide.velocity = Vector2.Zero;
         guide.position = new Vector2(guideX * 16f + 8f - guide.width / 2f, groundY * 16f - guide.height);
-        guide.direction = 1;
         guideSpot = guide.position;
         guide.netUpdate = true;
     }
@@ -782,7 +780,6 @@ public class CaptureSystem : ModSystem
         player.velocity = Vector2.Zero;
         player.fallStart = (int)(player.position.Y / 16f);
         player.fallStart2 = player.fallStart;
-        player.direction = 1;
         player.itemAnimation = 0;
         player.itemTime = 0;
         player.SetTalkNPC(-1);

@@ -210,6 +210,7 @@ run_client() {
   local player_only=$2
   rm -f "$clientlog"
   export CAPTURE_PLAYER_ONLY="$player_only"
+  # A random starting display number avoids colliding with other Xvfb servers; -a then finds a free one from there.
   setsid xvfb-run -n "$((300 + RANDOM % 600))" -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
