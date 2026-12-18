@@ -1,26 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "fc3dcad04b1ade547bc37c4f8cecbd17a09794b3eec18eca0fc25870d7a7f52f",
-  "source_commit": "0453e4cf7d6481e8d6cde74c244cdac4e9a5145c",
+  "input_digest": "fca8d651cdee58042ef09a5ae418a6f3d2677a70167469958fa5c1f450bef280",
+  "digest_scheme": 3,
+  "source_commit": "0ec8053dd5048eacbcdbce8078d54b8405ead1e3",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T03:47:06Z"
+    "finished_at": "2026-12-18T17:37:03Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T03:47:18Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T18:01:11Z",
     "coverage": {
       "verdict": "pass",
-      "note": "All six gallery images reviewed against mod-look/1."
+      "note": "Lead plus one capture per feature: chat, progress, the writ shop, boss loot, config."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "1f00c77412ed96d929869de89f74e4abd257c6ccbbaba7f2dee673dac7e8bfd2",
+      "sha256": "d891677dc2149b31e6a545906766d27744a2c2995352f43c76d2494a2244887e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Shop with the Eater's Bone boss-loot tooltip; the scene below is fully lit; no cursor."
+      "note": "Shop with the Eater's Bone boss-loot tooltip; the scene below is fully lit."
     },
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "a35908740c5071806bddf94d9a01196d8a115d5916070500acd467b9bd3f1fa3",
+      "sha256": "5224520c77ef43287dfb532094ed34c36d86bb933b1b43ada28407db0af34e64",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dialogue box top centre; NPC, player and graves on the ground below."
+      "note": "Gravekeeper dialogue about rare trinkets costing more, with the cottage and graveyard behind."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "f87f568800b531215f0517625966d4459ecc059bc883577317aa839afd85f047",
+      "sha256": "44cfc1d2f1378db401fc2ca556cb04859c40387448e66925f553cddb8816077a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Config panel over the lake, with the Gravekeeper and cottage visible at the bottom right."
+      "note": "The mod's config screen with the unlock, boss, shared-kill and price settings."
     },
     {
-      "path": "docs/screenshots/lead-town.png",
+      "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "c0e8d41ced3afc916ed0e591fcc097bc74189fffd84fb4c594c1df86b64bc820",
+      "sha256": "a56cef6ff2df570aeb9788ee42ab2641b3fa96f6a64eec401ba4be26f3c45d89",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dusk lead: Gravekeeper, player, cottage and three graves on lit ground; no HUD, no cursor."
+      "note": "Dusk graveyard at the cottage: the Gravekeeper and player face two zombies marked with purple shadowflame by a bound writ; lit by torches, no UI."
     },
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "99fb0c94cc67211061bf9643cb242fd1e7d14f2257717ed21226df512eb03e58",
+      "sha256": "ec0d508e4b0bed13f72042af951032edb9b4c30c5a4c8a3648049301ae5d8cf8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Kill progress line in the dialogue box; the whole scene is visible."
+      "note": "Gravekeeper progress line: 7 Demon Eye slain, 3 more to stock."
     },
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "e6130ac96e92195e2a9473c17614900864e88a34b9ee87f2c7ec48a6a4253fd8",
+      "sha256": "38e1e889b9c87d5285ab412c7b9c71075dd96a843056acedf9d81e8c1abc21a7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +112,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Shop open with the Slime Staff tooltip; NPC, player, cottage and graves on lit ground below; no cursor or settings label."
+      "note": "Shop open with the Writ of Burial in the last slot and its tooltip (cost, 12 kills counting 3 times, Not bound)."
     },
     {
       "path": "media/icon-400.png",
@@ -120,7 +121,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "wizard-hat old man, readable at 64 px"
+      "note": "Hand-placed Gravekeeper head from the NPC sprite: hat, beard, readable at small sizes."
     }
   ]
 }
