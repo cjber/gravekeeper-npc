@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Writ of Burial, sold by the Gravekeeper for 1 gold: use it near an enemy to bind it, and the next 12 kills of that enemy each count three times towards its stock. The Gravekeeper's chat names the bound enemy.
+
+### Changed
+
+- A shop page holds 39 drops, with the Writ of Burial in the last slot of every page.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added

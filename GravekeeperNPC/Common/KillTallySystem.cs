@@ -56,13 +56,14 @@ public class KillTallySystem : ModSystem
     public static void Broadcast(Mod mod, string key, int kills)
     {
         ModPacket packet = mod.GetPacket();
+        packet.Write((byte)GravekeeperMod.Packet.Tally);
         packet.Write(key);
         packet.Write(kills);
         packet.Send();
     }
 }
 
-/// <summary>Adds each enemy death to the tally on the server or in single player.</summary>
+/// <summary>Adds each enemy death to the tally and credits the killer's writ, on the server or in single player.</summary>
 public class KillTallyNpc : GlobalNPC
 {
     public override void OnKill(NPC npc)
@@ -74,5 +75,20 @@ public class KillTallyNpc : GlobalNPC
         if (key == null) return;
         int kills = KillTally.Add(key);
         if (Main.netMode == NetmodeID.Server) KillTallySystem.Broadcast(Mod, key, kills);
+
+        // The player who got the kill earns writ credit; their own client holds the writ.
+        int killer = npc.lastInteraction;
+        if (killer < 0 || killer >= Main.maxPlayers || !Main.player[killer].active) return;
+        if (Main.netMode == NetmodeID.Server)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)GravekeeperMod.Packet.Kill);
+            packet.Write(key);
+            packet.Send(killer);
+        }
+        else
+        {
+            Main.player[killer].GetModPlayer<WritPlayer>().RecordKill(key);
+        }
     }
 }

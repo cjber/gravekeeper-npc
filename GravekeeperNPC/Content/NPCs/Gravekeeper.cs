@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using GravekeeperNPC.Common;
+using GravekeeperNPC.Content.Items;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
@@ -64,10 +65,18 @@ public class Gravekeeper : ModNPC
         if (stock.Count == 0)
         {
             if (GravekeeperStock.FindClosestUnlock(config, Type) is UnlockHint closest)
-                return this.GetLocalization("NoStockProgress").Format(closest.Kills, Lang.GetNPCNameValue(closest.NpcType), closest.RemainingKills);
-            return this.GetLocalization("NoStock").Format(config.KillsToUnlock);
+                return this.GetLocalization("NoStockProgress").Format(closest.Kills, Lang.GetNPCNameValue(closest.NpcType), closest.RemainingKills) + WritLine();
+            return this.GetLocalization("NoStock").Format(config.KillsToUnlock) + WritLine();
         }
-        return this.GetLocalization($"Dialogue{Main.rand.Next(DialogueLines)}").Value;
+        return this.GetLocalization($"Dialogue{Main.rand.Next(DialogueLines)}").Value + WritLine();
+    }
+
+    /// <summary>A line naming the enemy the player's writ is bound to, or nothing when no writ is bound.</summary>
+    string WritLine()
+    {
+        var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
+        if (writ.Charges <= 0) return "";
+        return "\n" + this.GetLocalization("WritBound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges, LootCatalog.WritMultiplier);
     }
 
     public override void SetChatButtons(ref string button, ref string button2)
@@ -97,6 +106,13 @@ public class Gravekeeper : ModNPC
             var item = new Item(entry.ItemId);
             item.shopCustomPrice = LootCatalog.Price(item.value, entry, rules);
             items[slot++] = item;
+        }
+        // The writ keeps the last slot on every page.
+        if (items.Length > LootCatalog.SlotsPerPage)
+        {
+            var writ = new Item(ModContent.ItemType<WritOfBurial>());
+            writ.shopCustomPrice = LootCatalog.WritPrice;
+            items[LootCatalog.SlotsPerPage] = writ;
         }
     }
 }

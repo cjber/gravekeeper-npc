@@ -68,6 +68,12 @@ public class GravekeeperTestSystem : ModSystem
         Check("next page button text is localised", IsLocalised(root + "NextPage"));
         for (int i = 0; i < 4; i++)
             Check($"dialogue line {i} is localised", IsLocalised(root + $"Dialogue{i}"));
+        Check("writ chat line is localised", IsLocalised(root + "WritBound"));
+        Check("writ item is registered", ModContent.ItemType<Content.Items.WritOfBurial>() > 0);
+        Check("writ name is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.DisplayName"));
+        Check("writ tooltip is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.Tooltip"));
+        Check("writ bound text is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.Bound"));
+        Check("writ unbound text is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.Unbound"));
         Check("mood content text is localised", IsLocalised(root + "TownNPCMood.Content"));
         Check("mood no home text is localised", IsLocalised(root + "TownNPCMood.NoHome"));
 
@@ -97,6 +103,7 @@ public class GravekeeperTestSystem : ModSystem
 
         CheckBossRules(Check, config, npcType);
         CheckTally(Check);
+        CheckWrit(Check, config, npcType);
 
         UnlockHint? hint = GravekeeperStock.FindClosestUnlock(config, npcType);
         Check("unlock hint scan runs", hint == null || (hint.Value.Kills > 0 && hint.Value.RemainingKills > 0));
@@ -132,6 +139,40 @@ public class GravekeeperTestSystem : ModSystem
         check("an override sells a boss even with boss loot off", candidates.Any(c => c.NpcType == NPCID.EyeofCthulhu && c.Required == 2));
         check("an override of zero hides an enemy", !candidates.Any(c => c.NpcType == NPCID.BlueSlime));
         check("other enemies keep the normal count", candidates.Any(c => c.NpcType == NPCID.Zombie && c.Required == LootCatalog.DefaultKillsToUnlock));
+    }
+
+    // A bound writ triples the next kills of one enemy, then runs out; the credit lands in the shop's kill count and survives a save.
+    private static void CheckWrit(Action<string, bool> check, GravekeeperConfig config, int npcType)
+    {
+        var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
+        string key = GravekeeperStock.KillKey(NPCID.BlueSlime);
+        int Kills() => GravekeeperStock.Candidates(config, npcType).First(c => c.NpcType == NPCID.BlueSlime).Kills;
+        int before = Kills();
+        check("a fresh writ is unbound", writ.CanBind && writ.BonusFor(key) == 0);
+        writ.RecordKill(key);
+        check("a kill with no writ credits nothing", writ.BonusFor(key) == 0);
+        writ.Bind(NPCID.BlueSlime, key);
+        check("binding fills the writ", writ.Charges == LootCatalog.WritCharges && !writ.CanBind);
+        writ.RecordKill(GravekeeperStock.KillKey(NPCID.Zombie));
+        check("another enemy's kill leaves the writ alone", writ.Charges == LootCatalog.WritCharges);
+        writ.RecordKill(key);
+        check("a bound kill counts three times in the shop", Kills() == before + LootCatalog.WritMultiplier - 1 && writ.Charges == LootCatalog.WritCharges - 1);
+
+        var tag = new TagCompound();
+        writ.SaveData(tag);
+        writ.LoadData(new TagCompound());
+        check("a cleared writ is unbound", writ.CanBind && writ.BonusFor(key) == 0);
+        writ.LoadData(tag);
+        check("the writ survives a save and load", writ.BoundType == NPCID.BlueSlime && writ.Charges == LootCatalog.WritCharges - 1 && Kills() == before + 2);
+
+        for (int i = 0; i < LootCatalog.WritCharges; i++) writ.RecordKill(key);
+        check("a spent writ is free to bind again", writ.CanBind && writ.BoundKey == null);
+        check("a spent writ credits twelve kills only", Kills() == before + LootCatalog.WritCharges * (LootCatalog.WritMultiplier - 1));
+        writ.LoadData(new TagCompound());
+
+        var items = new Item[LootCatalog.SlotsPerPage + 1];
+        ModContent.GetInstance<Content.NPCs.Gravekeeper>().ModifyActiveShop(Content.NPCs.Gravekeeper.ShopName, items);
+        check("the shop always sells the writ in its last slot", items[LootCatalog.SlotsPerPage]?.type == ModContent.ItemType<Content.Items.WritOfBurial>());
     }
 
     // The tally is saved with the world and sent to joining clients as one block, so check both round trips.

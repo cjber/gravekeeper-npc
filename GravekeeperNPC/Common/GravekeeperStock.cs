@@ -41,6 +41,7 @@ public static class GravekeeperStock
         {
             if (!definition.IsUnloaded) overrides[definition.Type] = kills;
         }
+        var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
         for (int type = 1; type < NPCLoader.NPCCount; type++)
         {
             if (type == excludeNpcType || !ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample)) continue;
@@ -54,7 +55,7 @@ public static class GravekeeperStock
             if (key == null) continue;
             // An enemy with no Bestiary entry can only be counted by the world tally.
             int bestiary = credit == null ? 0 : Main.BestiaryTracker.Kills.GetKillCount(credit);
-            int kills = LootCatalog.Kills(bestiary, KillTally.Get(key), config.SharedKills || credit == null);
+            int kills = LootCatalog.Kills(bestiary, KillTally.Get(key), config.SharedKills || credit == null, writ.BonusFor(key));
             yield return new Candidate(type, isBoss, kills, required);
         }
     }

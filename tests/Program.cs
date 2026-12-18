@@ -23,6 +23,13 @@ Check("own Bestiary count is used without shared kills", LootCatalog.Kills(3, 40
 Check("shared kills take the higher count", LootCatalog.Kills(3, 40, true), 40);
 Check("shared kills keep a higher own count", LootCatalog.Kills(60, 40, true), 60);
 
+Check("writ credit adds to the own count", LootCatalog.Kills(3, 40, false, 8), 11);
+Check("writ credit adds to shared kills", LootCatalog.Kills(3, 40, true, 8), 48);
+Check("a negative writ credit is ignored", LootCatalog.Kills(3, 0, false, -5), 3);
+Check("a writ kill counts three times", LootCatalog.WritKill(12), (2, 11));
+Check("the last charge is spent", LootCatalog.WritKill(1), (2, 0));
+Check("a spent writ credits nothing", LootCatalog.WritKill(0), (0, 0));
+
 var merged = LootCatalog.Merge(new LootEntry[] { new(5, 0.01f), new(3, 0.5f), new(5, 0.2f), new(0, 1f), new(7, 0f), new(9, 3f) });
 Check("merge drops invalid items and rates", merged.Count, 3);
 Check("merge sorts by item id", string.Join(",", merged.Select(e => e.ItemId)), "3,5,9");
@@ -79,14 +86,15 @@ Check("a zero count removes the enemy", KillTally.All.Count, 0);
 KillTally.Clear();
 
 Check("empty stock has one page", LootCatalog.PageCount(0), 1);
-Check("40 entries fit one page", LootCatalog.PageCount(40), 1);
-Check("41 entries need two pages", LootCatalog.PageCount(41), 2);
+Check("a full page fits one page", LootCatalog.PageCount(LootCatalog.SlotsPerPage), 1);
+Check("one more entry needs two pages", LootCatalog.PageCount(LootCatalog.SlotsPerPage + 1), 2);
 Check("next page advances", LootCatalog.NextPage(0, 100), 1);
 Check("next page wraps", LootCatalog.NextPage(2, 100), 0);
 Check("stale page is clamped", LootCatalog.ClampPage(5, 50), 1);
 var items = Enumerable.Range(0, 100).ToList();
-Check("page slices 40 items", LootCatalog.Page(items, 1).First(), 40);
-Check("last page holds the rest", LootCatalog.Page(items, 2).Count(), 20);
+Check("page slices a full page", LootCatalog.Page(items, 1).First(), LootCatalog.SlotsPerPage);
+Check("last page holds the rest", LootCatalog.Page(items, 2).Count(), 100 - 2 * LootCatalog.SlotsPerPage);
+Check("a page leaves the shop's last slot free", LootCatalog.SlotsPerPage, 39);
 
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} test(s) failed");
 return failures == 0 ? 0 : 1;

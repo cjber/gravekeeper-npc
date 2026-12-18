@@ -1,0 +1,57 @@
+using GravekeeperNPC.Common;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+
+namespace GravekeeperNPC.Content.Items;
+
+/// <summary>Sold by the Gravekeeper. Binds to the nearest enemy so its next kills count extra towards the shop.</summary>
+public class WritOfBurial : ModItem
+{
+    const float Range = 560f;
+
+    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier);
+
+    public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
+
+    public override void SetDefaults()
+    {
+        Item.width = 22;
+        Item.height = 30;
+        Item.maxStack = Item.CommonMaxStack;
+        Item.useStyle = ItemUseStyleID.HoldUp;
+        Item.useTime = Item.useAnimation = 30;
+        Item.UseSound = SoundID.Item29;
+        Item.consumable = true;
+        Item.rare = ItemRarityID.Blue;
+        Item.value = LootCatalog.WritPrice / 5; // sells back for a fifth of its shop price
+    }
+
+    public override bool CanUseItem(Player player)
+    {
+        var writ = player.GetModPlayer<WritPlayer>();
+        if (!writ.CanBind) return false;
+        return WritPlayer.NearestEnemy(player, Range) >= 0;
+    }
+
+    public override bool? UseItem(Player player)
+    {
+        if (player.whoAmI != Main.myPlayer) return true;
+        NPC target = Main.npc[WritPlayer.NearestEnemy(player, Range)];
+        player.GetModPlayer<WritPlayer>().Bind(target.netID, GravekeeperStock.KillKey(target.netID));
+        CombatText.NewText(player.getRect(), Colors.RarityBlue, Lang.GetNPCNameValue(target.netID));
+        for (int i = 0; i < 16; i++)
+            Dust.NewDust(target.position, target.width, target.height, DustID.Shadowflame, 0f, -2f);
+        return true;
+    }
+
+    public override void ModifyTooltips(System.Collections.Generic.List<TooltipLine> tooltips)
+    {
+        var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
+        string line = writ.Charges > 0
+            ? this.GetLocalization("Bound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges)
+            : this.GetLocalization("Unbound").Value;
+        tooltips.Add(new TooltipLine(Mod, "WritState", line));
+    }
+}
