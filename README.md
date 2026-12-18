@@ -5,7 +5,7 @@ A tModLoader mod for Terraria that adds the Gravekeeper, a town NPC who sells th
 [![CI](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/gravekeeper-npc)](https://github.com/cjber/gravekeeper-npc/releases)
 
-![The player holds up a Writ of Burial beside the Gravekeeper while shadowflame rises from two zombies at dusk](docs/screenshots/lead-hunt.png)
+![The Gravekeeper and the player stand by the graveyard fence at dusk while shadowflame from a bound Writ of Burial rises from two zombies](docs/screenshots/lead-hunt.png)
 
 The player has just bound a Writ of Burial to the zombies by the graves.
 

@@ -2,7 +2,7 @@
 
 The Gravekeeper is a town NPC who sells the drops of enemies you have killed. Each enemy is counted on its own in your Bestiary; once you have killed enough of one, everything it drops goes on his shelves, so you can buy the rare drop instead of farming for it.
 
-![The player holds up a Writ of Burial beside the Gravekeeper while shadowflame rises from two zombies at dusk](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/lead-hunt.png)
+![The Gravekeeper and the player stand by the graveyard fence at dusk while shadowflame from a bound Writ of Burial rises from two zombies](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/lead-hunt.png)
 
 The player has just bound a Writ of Burial to the zombies by the graves.
 

@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "3123e2f17066144828fc314982282a1d6ce70e4517de1e4fec4b315b875cf596",
+  "input_digest": "90fb3727c8c6823e1db4a4e63958dc63dc4ceb03e6cf8c0f21b0d679a2be9d1c",
   "digest_scheme": 3,
-  "source_commit": "20c0e564f8134f587102f27276c4593b5a8bd205",
+  "source_commit": "6b52052aa0402ba64ac0fe46538f32a2f7054808",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T18:24:27Z"
+    "finished_at": "2026-12-18T19:08:18Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T18:35:55Z",
+    "reviewed_at": "2026-12-18T19:08:35Z",
     "coverage": {
       "verdict": "pass",
       "note": "Lead plus one capture per feature: chat, progress, the writ shop, boss loot, config."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "9dbff7e2829327bb12cc821b223d0b84bf36b4323a195f6084f1b4f5e1685df7",
+      "sha256": "3ed75278a5034913a795aee880cd43860ac489ced0dada057d5b426e69a3564c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "1b900eb841a237ed8650441dde9918b45b2e40110e8e4e8030cde4eb35b5d428",
+      "sha256": "96ad1618a8ca212cbc01c66ae3b8f57959e95053a81814ed8e7615eb9b806070",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "f16a92330243b8c1c37d2d5fe309bb31c85ba42326860f967632f73cb8349f36",
+      "sha256": "f9ffca52e4f81925218489cb7613ae404ff266202f263e666d7d5da24070be94",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The mod's config screen with the unlock, boss, shared-kill and price settings."
+      "note": "Config screen headed 'Gravekeeper NPC: Shop and Unlocks'; unlock and price settings readable."
     },
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "ebca09a80f13fa252ff25a3dd3393df7612feef8a573ea7bdedfc7358a84d670",
+      "sha256": "84de5fc0b5e319d7178e0853e1a958df8d5a743dad66dedf9ddff13e5a799067",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dusk graveyard at the cottage: the Gravekeeper and player face two zombies marked with purple shadowflame by a bound writ; lit by torches, no UI."
+      "note": "Dusk graveyard at the cottage: the Gravekeeper and player face two zombies wreathed in clearly visible purple shadowflame from a bound writ; torch-lit, no UI. The writ itself is not visible in hand, so the alt text names only its effect."
     },
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "a3a48f927ded2319f8d4316e353c61c19abcde570c5ee1a75ec401dbe62cc4a4",
+      "sha256": "2516a61c07f05d2c93023f237179fd0cce26eaa964102274ac82eab0ce3aec10",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "7d5d90556cba4d7dd5ac562fddbc81fbac04f402bca37a646f8925eb42740e67",
+      "sha256": "1372528893510fa4d694fd5dde6b6305e2af45f5d46d364c805b6f769e2dbc33",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
