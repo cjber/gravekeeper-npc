@@ -19,10 +19,7 @@ if [[ ! -f dist/gravekeeper-npc.tmod ]]; then
   exit 1
 fi
 
-shots=(shop chat progress boss config)
-if [[ -n ${CAPTURE_ONLY:-} ]]; then
-  IFS=, read -r -a shots <<< "$CAPTURE_ONLY"
-fi
+shots=(shop chat progress boss lead-town config)
 save=$PWD/.cache/capture
 out=$save/out
 world=GravekeeperNPCCapture
@@ -288,12 +285,6 @@ for shot in "${shots[@]}"; do
   fi
 done
 
-# CAPTURE_ONLY=<shot>,<shot> takes just those shots and leaves docs/screenshots alone.
-if [[ -n ${CAPTURE_ONLY:-} ]]; then
-  echo "captured $CAPTURE_ONLY into $out"
-  exit 0
-fi
-
 python3 - "$out" <<'PY'
 import shutil
 import sys
@@ -302,7 +293,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
+names = ["lead-town.png", "shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
 failed = False
 for name in names:
     path = out / name

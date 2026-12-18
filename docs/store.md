@@ -2,6 +2,10 @@
 
 The Gravekeeper is a town NPC who sells the loot of enemies you have killed. Each enemy has its own count in your Bestiary; once that enemy's count reaches the threshold, its drops go on sale, so you can buy the rare one without farming for hours.
 
+![The Gravekeeper standing beside a cottage at dusk with a few graves and a wooden fence](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/lead-town.png)
+
+The Gravekeeper settles in beside your town.
+
 ![Gravekeeper shop sorted rarest first with the buy price tooltip on a rare drop](https://raw.githubusercontent.com/cjber/gravekeeper-npc/main/docs/screenshots/shop.png)
 
 The Gravekeeper's shop sorted rarest first, with the buy price shown for a rare drop.
