@@ -5,6 +5,10 @@ A tModLoader mod for Terraria that adds the Gravekeeper, a town NPC who sells th
 [![CI](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/gravekeeper-npc/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/gravekeeper-npc)](https://github.com/cjber/gravekeeper-npc/releases)
 
+![A dusk town scene with the Gravekeeper, the player, a cottage and three graves](docs/screenshots/lead-town.png)
+
+The Gravekeeper settles in beside your town.
+
 ![Gravekeeper shop sorted rarest first with the buy price tooltip on a rare drop](docs/screenshots/shop.png)
 
 The Gravekeeper's shop sorted rarest first, with the buy price shown for a rare drop.
@@ -66,7 +70,7 @@ Items are sorted by item id by default. The shop order setting also offers cheap
 
 Open Settings > Mod Configuration > Gravekeeper NPC. The settings are server-side in multiplayer.
 
-![Gravekeeper NPC settings with the unlocking options and Shop order set to Rarest first](docs/screenshots/config.png)
+![Gravekeeper NPC settings with the unlocking options](docs/screenshots/config.png)
 
 The Gravekeeper NPC settings.
 

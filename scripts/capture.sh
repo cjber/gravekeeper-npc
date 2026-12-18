@@ -19,7 +19,7 @@ if [[ ! -f dist/gravekeeper-npc.tmod ]]; then
   exit 1
 fi
 
-shots=(shop chat progress boss config)
+shots=(shop chat progress boss lead-town config)
 save=$PWD/.cache/capture
 out=$save/out
 world=GravekeeperNPCCapture
@@ -44,7 +44,6 @@ dotnet build capture/GravekeeperNPCCapture/GravekeeperNPCCapture.csproj -c Debug
   tail -n 60 "$save/helper-build.log" >&2
   exit 1
 }
-rm -rf capture/GravekeeperNPCCapture/Localization
 if [[ ! -f $save/Mods/GravekeeperNPCCapture.tmod ]]; then
   echo "capture helper did not build into $save/Mods" >&2
   exit 1
@@ -52,7 +51,8 @@ fi
 
 cp dist/gravekeeper-npc.tmod "$save/Mods/GravekeeperNPC.tmod"
 printf '[\n  "GravekeeperNPC",\n  "GravekeeperNPCCapture"\n]\n' > "$save/Mods/enabled.json"
-cat > "$save/config.json" <<'EOF'
+tml_version=$(sed -n 's/^tml_version=//p' scripts/tml-version.txt)
+cat > "$save/config.json" <<EOF
 {
   "Language": "en-US",
   "Fullscreen": false,
@@ -67,7 +67,8 @@ cat > "$save/config.json" <<'EOF'
   "ShowItemText": true,
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
-  "BetaUpgradeWelcomed144": true
+  "BetaUpgradeWelcomed144": true,
+  "LastLaunchedTModLoaderVersion": "$tml_version"
 }
 EOF
 real_home=$HOME
@@ -209,7 +210,8 @@ run_client() {
   local player_only=$2
   rm -f "$clientlog"
   export CAPTURE_PLAYER_ONLY="$player_only"
-  setsid xvfb-run -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
+  # A random starting display number avoids colliding with other Xvfb servers; -a then finds a free one from there.
+  setsid xvfb-run -n "$((300 + RANDOM % 600))" -a -s "-screen 0 1600x900x24 -nolisten tcp" bash -c '
     export HOME="$CAPTURE_SAVE/home"
     export XDG_DATA_HOME="$CAPTURE_SAVE/home/.local/share"
     export XDG_CONFIG_HOME="$CAPTURE_SAVE/home/.config"
@@ -293,7 +295,7 @@ from PIL import Image, ImageStat
 
 out = Path(sys.argv[1])
 dest = Path("docs/screenshots")
-names = ["shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
+names = ["lead-town.png", "shop.png", "chat.png", "progress.png", "boss.png", "config.png"]
 failed = False
 for name in names:
     path = out / name
