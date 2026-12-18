@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "90fb3727c8c6823e1db4a4e63958dc63dc4ceb03e6cf8c0f21b0d679a2be9d1c",
+  "input_digest": "bbc5139da76f33d14309051a29de91e0a0344230f85c91f0e93e53c6b67096d9",
   "digest_scheme": 3,
-  "source_commit": "6b52052aa0402ba64ac0fe46538f32a2f7054808",
+  "source_commit": "d2e1597995f50cff43e15528c1e5ca98cf095fc1",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-18T19:08:18Z"
+    "finished_at": "2026-12-18T19:17:33Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T19:08:35Z",
+    "reviewed_at": "2026-12-18T19:17:41Z",
     "coverage": {
       "verdict": "pass",
       "note": "Lead plus one capture per feature: chat, progress, the writ shop, boss loot, config."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "3ed75278a5034913a795aee880cd43860ac489ced0dada057d5b426e69a3564c",
+      "sha256": "b3470356abf59e23751bd528ea20f6123a2aaff2db16979da2bbb86aa4c15c2d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "96ad1618a8ca212cbc01c66ae3b8f57959e95053a81814ed8e7615eb9b806070",
+      "sha256": "a8d38785ba67d79b27defb0a8da1d542d3c90cc9bd918a0d6817c014d4a49c54",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "f9ffca52e4f81925218489cb7613ae404ff266202f263e666d7d5da24070be94",
+      "sha256": "6b6017060c2debc2b0dbc4421259a9063c3de411d114af76255254cfea580ec4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "84de5fc0b5e319d7178e0853e1a958df8d5a743dad66dedf9ddff13e5a799067",
+      "sha256": "2305389df54e299efef7badc2422fe5a9975242aaff52f5ba2c894fc0a69da3c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dusk graveyard at the cottage: the Gravekeeper and player face two zombies wreathed in clearly visible purple shadowflame from a bound writ; torch-lit, no UI. The writ itself is not visible in hand, so the alt text names only its effect."
+      "note": "Dusk graveyard at the cottage: the Gravekeeper and player face two zombies wreathed in visible purple shadowflame; torch-lit, no UI. The writ is not visible in hand, so the alt text describes only the flames."
     },
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "2516a61c07f05d2c93023f237179fd0cce26eaa964102274ac82eab0ce3aec10",
+      "sha256": "9fa64c520210cec23c4a1f287d8f4d73ddc22df4adf1f2b662b07ecb04c4ddeb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "1372528893510fa4d694fd5dde6b6305e2af45f5d46d364c805b6f769e2dbc33",
+      "sha256": "3057b5431ee63ed77cc9e02d436e3e77c92fd883fcdc54aa436f87e59bfeb9c0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
