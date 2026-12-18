@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.Graphics;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.IO;
@@ -32,7 +33,13 @@ public class CaptureSystem : ModSystem
         "progress.png",
         "boss.png",
         "config.png",
+        "lead-dusk-close.png",
+        "lead-dusk-wide.png",
     };
+
+    // The committed gallery shots; the lead candidates run only when CAPTURE_ONLY names them.
+    private const int GalleryShots = 5;
+    private const int LeadShot = 5;
 
     private static bool active;
     private bool playerOnly;
@@ -41,6 +48,10 @@ public class CaptureSystem : ModSystem
     private bool done;
     private string captureDir = "";
 
+    private readonly List<int> plan = new();
+    private bool leadMode;
+    private double ambientTime = 32400.0;
+    private float leadZoom = 2f;
     private int shotIndex = -1;
     private int savedCount;
     private int phase;
@@ -71,6 +82,16 @@ public class CaptureSystem : ModSystem
         if (string.IsNullOrEmpty(captureDir))
             captureDir = Path.Combine(Directory.GetCurrentDirectory(), ".cache", "capture-out");
         Directory.CreateDirectory(captureDir);
+        string only = Environment.GetEnvironmentVariable("CAPTURE_ONLY");
+        for (int i = 0; i < ShotFiles.Length; i++)
+        {
+            bool wanted = string.IsNullOrEmpty(only)
+                ? i < GalleryShots
+                : Array.IndexOf(only.Split(','), Path.GetFileNameWithoutExtension(ShotFiles[i])) >= 0;
+            if (wanted)
+                plan.Add(i);
+        }
+        leadMode = plan.Exists(i => i >= LeadShot);
         Main.OnPostDraw += OnPostDraw;
         Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
@@ -131,6 +152,12 @@ public class CaptureSystem : ModSystem
         Main.screenPosition = cameraFocus - new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
     }
 
+    public override void ModifyTransformMatrix(ref SpriteViewMatrix transform)
+    {
+        if (active && !done && !Main.dedServ && !Main.gameMenu && hasCameraFocus && shotIndex >= LeadShot)
+            transform.Zoom = new Vector2(leadZoom);
+    }
+
     public override void PostUpdateEverything()
     {
         if (!active || done || Main.dedServ || Main.gameMenu)
@@ -155,8 +182,8 @@ public class CaptureSystem : ModSystem
 
         if (shotIndex < 0)
         {
-            if (savedCount < ShotFiles.Length)
-                StartShot(savedCount, player);
+            if (savedCount < plan.Count)
+                StartShot(plan[savedCount], player);
             return;
         }
 
@@ -175,8 +202,11 @@ public class CaptureSystem : ModSystem
             case 3:
                 UpdateShop(player);
                 break;
-            default:
+            case 4:
                 UpdateConfig(player);
+                break;
+            default:
+                UpdateLead();
                 break;
         }
     }
@@ -194,7 +224,9 @@ public class CaptureSystem : ModSystem
         SetMouse(5, Main.screenHeight - 5);
         player.position = playerSpot;
         player.velocity = Vector2.Zero;
-        player.direction = 1;
+        player.direction = leadMode ? -1 : 1;
+        Main.hideUI = index >= LeadShot;
+        ambientTime = index >= LeadShot ? 46000.0 : 32400.0;
 
         float midX = (playerSpot.X + gravekeeperSpot.X) / 2f;
         if (index == 0)
@@ -221,14 +253,35 @@ public class CaptureSystem : ModSystem
             SetConfig("IncludeBossLoot", true);
             cameraFocus = new Vector2(midX - 240f, groundY * 16f - 84f);
         }
-        else
+        else if (index == 4)
         {
             SetConfig("SortOrder", "RarestFirst");
             SetConfig("IncludeBossLoot", false);
             cameraFocus = new Vector2(midX - 380f, groundY * 16f - 84f);
         }
+        else
+        {
+            StageLeadFraming(index);
+        }
         hasCameraFocus = true;
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
+    }
+
+    /// <summary>Lead candidate framings: the same dusk graveyard, close on the Gravekeeper or wide on the whole yard.</summary>
+    private void StageLeadFraming(int index)
+    {
+        bool close = index == LeadShot;
+        leadZoom = close ? 3.3f : 2.6f;
+        float focusX = (baseX + (close ? -4f : 2f)) * 16f;
+        float groundLine = close ? 0.84f : 0.86f;
+        cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / leadZoom);
+    }
+
+    private void UpdateLead()
+    {
+        // Let the lighting and render targets settle after the zoom change before the frame is taken.
+        if (timer >= 300)
+            RequestSave();
     }
 
     private void UpdateShop(Player player)
@@ -442,6 +495,8 @@ public class CaptureSystem : ModSystem
         BuildCottage();
         PlaceGraves();
         PlacePlants();
+        if (leadMode)
+            DressGraveyard();
         SpawnNpcs();
         DressPlayer(player);
         Mod.Logger.Info($"{Prefix} scene staged");
@@ -450,7 +505,7 @@ public class CaptureSystem : ModSystem
     private void ApplyAmbient()
     {
         Main.dayTime = true;
-        Main.time = 32400.0;
+        Main.time = ambientTime;
         Main.dayRate = 0.0;
         Main.raining = false;
         Main.maxRaining = 0f;
@@ -462,8 +517,13 @@ public class CaptureSystem : ModSystem
 
     private void KeepScene(Player player)
     {
-        Main.time = 32400.0;
+        Main.time = ambientTime;
         Main.raining = false;
+        if (leadMode && shotIndex >= LeadShot)
+        {
+            DriftFog();
+            WarmLights();
+        }
         player.velocity = new Vector2(0f, player.velocity.Y);
         if (player.position.Y + player.height > groundY * 16f)
         {
@@ -472,7 +532,7 @@ public class CaptureSystem : ModSystem
         }
         if (player.position.X < playerSpot.X - 4f || player.position.X > playerSpot.X + 4f)
             player.position.X = playerSpot.X;
-        PinNpc(gravekeeperIndex, gravekeeperSpot, -1);
+        PinNpc(gravekeeperIndex, gravekeeperSpot, leadMode ? 1 : -1);
         PinNpc(guideIndex, guideSpot, -1);
     }
 
@@ -493,8 +553,8 @@ public class CaptureSystem : ModSystem
 
     private void BuildTerrain()
     {
-        int left = baseX - 18;
-        int right = baseX + 20;
+        int left = baseX - (leadMode ? 44 : 18);
+        int right = baseX + (leadMode ? 44 : 20);
         int top = Math.Max(5, groundY - 30);
         int bottom = Math.Min(Main.maxTilesY - 10, groundY + 18);
         for (int x = left; x <= right; x++)
@@ -591,6 +651,68 @@ public class CaptureSystem : ModSystem
         }
     }
 
+    /// <summary>Lead candidate dressing: more graves for the vanilla Graveyard mood, lamp posts, a fence and trees.</summary>
+    private void DressGraveyard()
+    {
+        int[] graveX = { 10, 13, 16, 19, 22, 25, -20, -23, -26, -29 };
+        for (int i = 0; i < graveX.Length; i++)
+        {
+            int x = baseX + graveX[i];
+            bool placed = false;
+            for (int y = groundY - 6; y <= groundY - 1 && !placed; y++)
+                placed = WorldGen.PlaceObject(x, y, TileID.Tombstones, true, i % 6);
+            if (!placed)
+                Mod.Logger.Info($"{Prefix} extra grave failed at {x}");
+        }
+        foreach (int offset in new[] { -18, 7, 27 })
+            Place(baseX + offset, groundY - 1, TileID.Lamps, 0);
+        for (int x = baseX + 8; x <= baseX + 30; x++)
+        {
+            if (x % 4 == 0)
+                continue;
+            SetWall(x, groundY - 1, WallID.WoodenFence);
+            SetWall(x, groundY - 2, WallID.WoodenFence);
+        }
+        foreach (int offset in new[] { -34, -31, -23, 31, 34, 38 })
+        {
+            WorldGen.PlaceTile(baseX + offset, groundY - 1, TileID.Saplings, mute: true, forced: true);
+            bool grown = WorldGen.GrowTree(baseX + offset, groundY);
+            Mod.Logger.Info($"{Prefix} tree at {offset} grown={grown}");
+        }
+        FrameArea(baseX - 44, groundY - 30, baseX + 44, groundY + 2);
+        int tombs = 0;
+        for (int x = baseX - 44; x <= baseX + 44; x++)
+        {
+            for (int y = groundY - 6; y <= groundY; y++)
+            {
+                if (Main.tile[x, y].HasTile && Main.tile[x, y].TileType == TileID.Tombstones)
+                    tombs++;
+            }
+        }
+        Mod.Logger.Info($"{Prefix} tombstone tiles={tombs}");
+    }
+
+    /// <summary>Warm light pools around the cottage and the lamp posts so the dusk scene stays readable.</summary>
+    private void WarmLights()
+    {
+        foreach (int offset in new[] { -12, -6, -1, 3, 7, 17, 27 })
+            Lighting.AddLight(new Vector2((baseX + offset) * 16f, (groundY - 3) * 16f), 1.0f, 0.78f, 0.45f);
+        for (int x = baseX - 40; x <= baseX + 40; x += 3)
+            Lighting.AddLight(x, groundY - 8, 0.30f, 0.30f, 0.45f);
+    }
+
+    /// <summary>Low pale smoke along the grass, as the fog that settles over a graveyard at dusk.</summary>
+    private void DriftFog()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            float x = (baseX + Main.rand.NextFloat(-18f, 30f)) * 16f;
+            float y = (groundY - Main.rand.NextFloat(0.2f, 3f)) * 16f;
+            Dust fog = Dust.NewDustPerfect(new Vector2(x, y), DustID.Smoke, new Vector2(Main.rand.NextFloat(0.1f, 0.4f), 0f), 190, new Color(215, 220, 235), Main.rand.NextFloat(2f, 3f));
+            fog.noGravity = true;
+        }
+    }
+
     private void PlacePlants()
     {
         int[] xs = { baseX - 2, baseX - 1, baseX + 1, baseX + 2, baseX + 4, baseX + 20 };
@@ -609,7 +731,7 @@ public class CaptureSystem : ModSystem
         for (int i = 0; i < Main.npc.Length; i++)
             Main.npc[i].active = false;
         int gravekeeperType = ModLoader.GetMod("GravekeeperNPC").Find<ModNPC>("Gravekeeper").Type;
-        int gx = baseX + 8;
+        int gx = baseX + (leadMode ? -1 : 8);
         NPC gravekeeper = NPC.NewNPCDirect(
             new EntitySource_Misc("GravekeeperNPCCapture"),
             new Vector2(gx * 16f, (groundY - 3) * 16f),
@@ -675,7 +797,7 @@ public class CaptureSystem : ModSystem
         player.inventory[54].SetDefaults(ItemID.WoodenArrow);
         player.inventory[54].stack = 180;
         player.selectedItem = 0;
-        player.position = new Vector2((baseX + 5) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
+        player.position = new Vector2((baseX + (leadMode ? 3 : 5)) * 16f + 8f - player.width / 2f, groundY * 16f - player.height);
         playerSpot = player.position;
         player.velocity = Vector2.Zero;
         player.fallStart = (int)(player.position.Y / 16f);

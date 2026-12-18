@@ -20,6 +20,9 @@ if [[ ! -f dist/gravekeeper-npc.tmod ]]; then
 fi
 
 shots=(shop chat progress boss config)
+if [[ -n ${CAPTURE_ONLY:-} ]]; then
+  IFS=, read -r -a shots <<< "$CAPTURE_ONLY"
+fi
 save=$PWD/.cache/capture
 out=$save/out
 world=GravekeeperNPCCapture
@@ -67,7 +70,8 @@ cat > "$save/config.json" <<'EOF'
   "ShowItemText": true,
   "SeenFirstLaunchModderWelcomeMessage": true,
   "ShowFirstLaunchWelcomeMessage": false,
-  "BetaUpgradeWelcomed144": true
+  "BetaUpgradeWelcomed144": true,
+  "LastLaunchedTModLoaderVersion": "2026.10.3.1"
 }
 EOF
 real_home=$HOME
@@ -284,6 +288,12 @@ for shot in "${shots[@]}"; do
     exit 1
   fi
 done
+
+# CAPTURE_ONLY=<shot>,<shot> takes just those shots and leaves docs/screenshots alone.
+if [[ -n ${CAPTURE_ONLY:-} ]]; then
+  echo "captured $CAPTURE_ONLY into $out"
+  exit 0
+fi
 
 python3 - "$out" <<'PY'
 import shutil
