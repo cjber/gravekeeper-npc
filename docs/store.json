@@ -1,6 +1,44 @@
 {
   "name": "Gravekeeper NPC",
-  "summary": "A town NPC who sells the drops of enemies and bosses you have killed once your count for each reaches the threshold you set.",
-  "categories": ["NPC", "Economy", "Gameplay"],
-  "game_versions": ["1.4.4"]
+  "summary": "A town NPC who sells the drops of enemies you have killed, with a Writ of Burial to aim your kills at the drop you want.",
+  "categories": [
+    "NPC",
+    "Economy",
+    "Gameplay"
+  ],
+  "game_versions": [
+    "1.4.4"
+  ],
+  "gallery": [
+    {
+      "file": "docs/screenshots/lead-hunt.png",
+      "title": "Binding a writ",
+      "description": "The player binds a Writ of Burial to the zombies by the graves at dusk."
+    },
+    {
+      "file": "docs/screenshots/chat.png",
+      "title": "The Gravekeeper",
+      "description": "Talking to the Gravekeeper with the Shop and Next page buttons."
+    },
+    {
+      "file": "docs/screenshots/progress.png",
+      "title": "Kills left",
+      "description": "The chat names the enemy closest to going on sale."
+    },
+    {
+      "file": "docs/screenshots/shop.png",
+      "title": "The shop",
+      "description": "The shop sorted rarest first with the Writ of Burial in the last slot."
+    },
+    {
+      "file": "docs/screenshots/boss.png",
+      "title": "Boss loot",
+      "description": "The shop after defeating seven bosses, sorted most expensive first."
+    },
+    {
+      "file": "docs/screenshots/config.png",
+      "title": "Settings",
+      "description": "The Gravekeeper NPC settings."
+    }
+  ]
 }
