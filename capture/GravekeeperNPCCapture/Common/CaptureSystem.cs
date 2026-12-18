@@ -12,6 +12,7 @@ using Terraria.ID;
 using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using Terraria.UI;
 
 namespace GravekeeperNPCCapture.Common;
 
@@ -47,7 +48,7 @@ public class CaptureSystem : ModSystem
     private string captureDir = "";
 
     private double ambientTime = 32400.0;
-    private float leadZoom = 2f;
+    private float shotZoom = 2f;
     private int shotIndex = -1;
     private int savedCount;
     private int phase;
@@ -68,8 +69,6 @@ public class CaptureSystem : ModSystem
     private bool configOpen;
     private int configFrames;
 
-    // Puts the ground line at about 87 percent of the frame so only a strip of dirt shows below it.
-    private const float GroundOffset = 330f;
 
     private static void HideCursor(On_Main.orig_DrawCursor orig, Vector2 bonus, bool smart)
     {
@@ -157,8 +156,8 @@ public class CaptureSystem : ModSystem
 
     public override void ModifyTransformMatrix(ref SpriteViewMatrix transform)
     {
-        if (active && !done && !Main.dedServ && !Main.gameMenu && hasCameraFocus && shotIndex == LeadShot)
-            transform.Zoom = new Vector2(leadZoom);
+        if (active && !done && !Main.dedServ && !Main.gameMenu && hasCameraFocus)
+            transform.Zoom = new Vector2(shotZoom);
     }
 
     public override void PostUpdateEverything()
@@ -237,46 +236,44 @@ public class CaptureSystem : ModSystem
             SeedFullBestiary();
             SetConfig("SortOrder", "RarestFirst");
             SetConfig("IncludeBossLoot", false);
-            cameraFocus = new Vector2(midX - 240f, groundY * 16f - GroundOffset);
+            Frame(midX - 50f, 2f, 0.83f);
         }
         else if (index == 1)
         {
             SeedFullBestiary();
-            cameraFocus = new Vector2(midX, groundY * 16f - GroundOffset);
+            Frame(midX, 2f, 0.83f);
         }
         else if (index == 2)
         {
             SeedProgressBestiary();
-            cameraFocus = new Vector2(midX, groundY * 16f - GroundOffset);
+            Frame(midX, 2f, 0.83f);
         }
         else if (index == 3)
         {
             SeedBossBestiary();
             SetConfig("SortOrder", "MostExpensiveFirst");
             SetConfig("IncludeBossLoot", true);
-            cameraFocus = new Vector2(midX - 240f, groundY * 16f - GroundOffset);
+            Frame(midX - 50f, 2f, 0.83f);
         }
         else if (index == LeadShot)
         {
-            StageLeadFraming();
+            Frame((baseX + 7f) * 16f, 3f, 0.87f);
         }
         else
         {
             SetConfig("SortOrder", "RarestFirst");
             SetConfig("IncludeBossLoot", false);
-            cameraFocus = new Vector2(midX - 380f, groundY * 16f - GroundOffset);
+            Frame(midX - 380f, 2f, 0.83f);
         }
         hasCameraFocus = true;
         Mod.Logger.Info($"{Prefix} STAGED {ShotFiles[index]}");
     }
 
-    /// <summary>Lead framing: close on the Gravekeeper beside the cottage, with the ground line at 87 percent of the frame.</summary>
-    private void StageLeadFraming()
+    /// <summary>Centres the camera on focusX with the ground line at the given fraction of the frame height.</summary>
+    private void Frame(float focusX, float zoom, float groundLine)
     {
-        leadZoom = 3.0f;
-        float focusX = (baseX + 7f) * 16f;
-        const float groundLine = 0.87f;
-        cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / leadZoom);
+        shotZoom = zoom;
+        cameraFocus = new Vector2(focusX, groundY * 16f - (groundLine - 0.5f) * Main.screenHeight / zoom);
     }
 
     private void UpdateLead()
@@ -522,6 +519,8 @@ public class CaptureSystem : ModSystem
         Main.raining = false;
         if (shotIndex == LeadShot)
             WarmLights();
+        else
+            LightDirt();
         player.velocity = new Vector2(0f, player.velocity.Y);
         if (player.position.Y + player.height > groundY * 16f)
         {
@@ -667,6 +666,22 @@ public class CaptureSystem : ModSystem
             WorldGen.GrowTree(baseX + offset, groundY);
         }
         FrameArea(baseX - 44, groundY - 30, baseX + 44, groundY + 2);
+    }
+
+    /// <summary>Lights the dirt under the ground line so the frame bottom is not black.</summary>
+    private void LightDirt()
+    {
+        for (int x = baseX - 40; x <= baseX + 40; x++)
+        {
+            for (int y = groundY + 1; y <= groundY + 8; y++)
+                Lighting.AddLight(x, y, 0.55f, 0.45f, 0.35f);
+        }
+    }
+
+    public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
+    {
+        if (active)
+            layers.RemoveAll(layer => layer.Name == "Vanilla: Settings Button");
     }
 
     /// <summary>Warm light pools around the cottage and the lamp posts so the dusk scene stays readable.</summary>
