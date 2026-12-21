@@ -77,21 +77,22 @@ public class WritPlayer : ModPlayer
         Charges = tag.GetInt("charges");
     }
 
-    /// <summary>The nearest enemy within range that a writ can bind to, or -1. Bosses, town NPCs and critters are left out.</summary>
-    public static int NearestEnemy(Player player, float range)
+    /// <summary>Bind to the nearest eligible enemy within range. Return null when the writ stays unbound.</summary>
+    internal NPC TryBindNearest(float range)
     {
-        int best = -1;
+        NPC best = null;
         float bestDistance = range;
         for (int i = 0; i < Main.maxNPCs; i++)
         {
             NPC npc = Main.npc[i];
-            if (!npc.active || npc.friendly || npc.townNPC || npc.boss || npc.damage <= 0 || npc.realLife >= 0) continue;
+            if (!npc.active || npc.friendly || npc.townNPC || GravekeeperStock.IsBoss(npc) || npc.damage <= 0 || npc.realLife >= 0) continue;
             if (GravekeeperStock.KillKey(npc.netID) == null) continue;
-            float distance = player.Distance(npc.Center);
+            float distance = Player.Distance(npc.Center);
             if (distance > bestDistance) continue;
             bestDistance = distance;
-            best = i;
+            best = npc;
         }
+        if (best != null) Bind(best.netID, GravekeeperStock.KillKey(best.netID));
         return best;
     }
 }

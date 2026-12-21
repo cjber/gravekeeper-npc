@@ -37,14 +37,12 @@ public class WritOfBurial : ModItem
     public override bool? UseItem(Player player)
     {
         if (player.whoAmI != Main.myPlayer) return true;
-        int index = WritPlayer.NearestEnemy(player, Range);
-        if (index < 0)
+        NPC target = player.GetModPlayer<WritPlayer>().TryBindNearest(Range);
+        if (target == null)
         {
             CombatText.NewText(player.getRect(), Colors.RarityRed, this.GetLocalization("NoEnemy").Format(RangeTiles));
             return true; // Apply normal item time so the message appears once per use.
         }
-        NPC target = Main.npc[index];
-        player.GetModPlayer<WritPlayer>().Bind(target.netID, GravekeeperStock.KillKey(target.netID));
         CombatText.NewText(player.getRect(), Colors.RarityBlue, Lang.GetNPCNameValue(target.netID));
         for (int i = 0; i < 16; i++)
             Dust.NewDust(target.position, target.width, target.height, DustID.Shadowflame, 0f, -2f);
