@@ -9,9 +9,10 @@ namespace GravekeeperNPC.Content.Items;
 /// <summary>Sold by the Gravekeeper. Binds to the nearest enemy so its next kills count extra towards the shop.</summary>
 public class WritOfBurial : ModItem
 {
-    const float Range = 560f;
+    const int RangeTiles = 35;
+    const float Range = RangeTiles * 16f;
 
-    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier);
+    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier, RangeTiles);
 
     public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
 
@@ -28,18 +29,20 @@ public class WritOfBurial : ModItem
         Item.value = LootCatalog.WritPrice / 5; // sells back for a fifth of its shop price
     }
 
-    public override bool CanUseItem(Player player)
-    {
-        var writ = player.GetModPlayer<WritPlayer>();
-        if (!writ.CanBind) return false;
-        return WritPlayer.NearestEnemy(player, Range) >= 0;
-    }
+    public override bool CanUseItem(Player player) => player.GetModPlayer<WritPlayer>().CanBind;
+
+    // Only an unbound player can start a use. Spend a writ only if that use actually bound it.
+    public override bool ConsumeItem(Player player) => !player.GetModPlayer<WritPlayer>().CanBind;
 
     public override bool? UseItem(Player player)
     {
         if (player.whoAmI != Main.myPlayer) return true;
         int index = WritPlayer.NearestEnemy(player, Range);
-        if (index < 0) return false;
+        if (index < 0)
+        {
+            CombatText.NewText(player.getRect(), Colors.RarityRed, this.GetLocalization("NoEnemy").Format(RangeTiles));
+            return true; // Apply normal item time so the message appears once per use.
+        }
         NPC target = Main.npc[index];
         player.GetModPlayer<WritPlayer>().Bind(target.netID, GravekeeperStock.KillKey(target.netID));
         CombatText.NewText(player.getRect(), Colors.RarityBlue, Lang.GetNPCNameValue(target.netID));

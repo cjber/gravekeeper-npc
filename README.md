@@ -39,7 +39,7 @@ Before any stock is ready, the chat names the enemy that is closest.
 
 ## Aim your kills with a Writ of Burial
 
-The last slot of every shop page sells a Writ of Burial for 1 gold. Use it with an enemy nearby and it binds to the closest one. Shadowflame rises from every enemy of that type, and your next 12 kills of it each count three times towards the Gravekeeper's stock. The writ's tooltip and the Gravekeeper's chat show the enemy and the kills left. A writ binds one enemy at a time, and bosses cannot be bound.
+Each shop page ends with a Writ of Burial. Its base price is 1 gold, and normal shop adjustments such as NPC happiness can change what you pay. Use it to bind the nearest eligible non-boss enemy within 35 tiles. Shadowflame rises from every enemy of that type, and your next 12 kills of it each count three times towards the Gravekeeper's stock. The writ's tooltip and the Gravekeeper's chat show the enemy and the kills left. You can bind only one enemy type at a time.
 
 ![The shop sorted rarest first, with the Writ of Burial tooltip over the last slot](docs/screenshots/shop.png)
 

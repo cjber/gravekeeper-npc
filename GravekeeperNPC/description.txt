@@ -4,6 +4,6 @@ The Gravekeeper moves in once the Eye of Cthulhu has been defeated and a house i
 
 Bosses can be added too: their loot goes on sale after a set number of defeats, including the contents of Expert and Master treasure bags and the loot of modded bosses. Give any enemy or boss its own kill count, or set it to 0 to never sell it.
 
-Buy a Writ of Burial (1 gold, last shop slot) and use it near an enemy: the next 12 kills of that enemy each count three times towards its stock, and shadowflame marks the enemies that count.
+Buy a Writ of Burial from the last shop slot. Its base price is 1 gold before shop adjustments. Use it to bind the nearest eligible non-boss enemy within 35 tiles. Your next 12 kills of that enemy each count three times towards its stock, and shadowflame marks the enemies that count.
 
 Config: kills and boss defeats before loot is sold, per-enemy kill counts, shared kills in multiplayer, price multipliers, minimum price, rare-drop markup and shop order.

@@ -1,9 +1,14 @@
 Items: {
 	WritOfBurial: {
 		DisplayName: Writ of Burial
-		Tooltip: Use near an enemy to bind this writ to it. The next {0} kills of that enemy each count {1} times towards the Gravekeeper's stock.
+		Tooltip:
+			'''
+			Binds the nearest non-boss enemy within {2} tiles.
+			Your next {0} kills of that enemy count {1} times towards the Gravekeeper's stock.
+			'''
 		Bound: Bound to {0}: {1} kills left
 		Unbound: Not bound to an enemy
+		NoEnemy: No eligible enemy within {0} tiles
 	}
 }
 
