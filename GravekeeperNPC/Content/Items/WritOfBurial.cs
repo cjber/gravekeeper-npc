@@ -9,10 +9,7 @@ namespace GravekeeperNPC.Content.Items;
 /// <summary>Sold by the Gravekeeper. Binds to the nearest enemy so its next kills count extra towards the shop.</summary>
 public class WritOfBurial : ModItem
 {
-    const int RangeTiles = 35;
-    const float Range = RangeTiles * 16f;
-
-    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier, RangeTiles);
+    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier, WritPlayer.RangeTiles);
 
     public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
 
@@ -37,10 +34,10 @@ public class WritOfBurial : ModItem
     public override bool? UseItem(Player player)
     {
         if (player.whoAmI != Main.myPlayer) return true;
-        NPC target = player.GetModPlayer<WritPlayer>().TryBindNearest(Range);
+        NPC target = player.GetModPlayer<WritPlayer>().TryBindNearest();
         if (target == null)
         {
-            CombatText.NewText(player.getRect(), Colors.RarityRed, this.GetLocalization("NoEnemy").Format(RangeTiles));
+            CombatText.NewText(player.getRect(), Colors.RarityRed, this.GetLocalization("NoEnemy").Format(WritPlayer.RangeTiles));
             return true; // Apply normal item time so the message appears once per use.
         }
         CombatText.NewText(player.getRect(), Colors.RarityBlue, Lang.GetNPCNameValue(target.netID));

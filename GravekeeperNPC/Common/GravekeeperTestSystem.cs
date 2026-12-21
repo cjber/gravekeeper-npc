@@ -150,7 +150,7 @@ public class GravekeeperTestSystem : ModSystem
         int Kills() => GravekeeperStock.Candidates(config, npcType).First(c => c.NpcType == NPCID.BlueSlime).Kills;
         int before = Kills();
         check("a fresh writ is unbound", writ.CanBind && writ.BonusFor(key) == 0);
-        var item = ModContent.GetInstance<Content.Items.WritOfBurial>();
+        var item = new Item(ModContent.ItemType<Content.Items.WritOfBurial>()).ModItem;
         writ.RecordKill(key);
         check("a kill with no writ credits nothing", writ.BonusFor(key) == 0);
         // These checks run before natural spawns. Keep the server free of client dust and floating text.
@@ -162,21 +162,21 @@ public class GravekeeperTestSystem : ModSystem
             foreach (int type in new[] { NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail })
             {
                 target.type = target.netID = type;
-                check($"a writ skips boss segment {type}", writ.TryBindNearest(560f) == null);
+                check($"a writ skips boss segment {type}", writ.TryBindNearest() == null);
             }
             target.type = target.netID = NPCID.BlueSlime;
-            target.position.X += 561f;
-            check("a writ skips distant enemies", writ.TryBindNearest(560f) == null);
+            target.position.X += 35 * 16 + 1;
+            check("a writ skips distant enemies", writ.TryBindNearest() == null);
             check("a failed bind keeps the writ usable", item.CanUseItem(Main.LocalPlayer) && !item.ConsumeItem(Main.LocalPlayer));
             target.position.X -= 1f;
-            check("a writ binds at 35 tiles", writ.TryBindNearest(560f) == target && writ.BoundKey == key);
+            check("a writ binds at 35 tiles", writ.TryBindNearest() == target && writ.BoundKey == key);
         }
         finally
         {
             Main.npc[0] = original;
         }
         check("binding fills the writ", writ.Charges == LootCatalog.WritCharges && !writ.CanBind);
-        check("a successful bind spends the writ and blocks another", item.ConsumeItem(Main.LocalPlayer) && !item.CanUseItem(Main.LocalPlayer));
+        check("a successful bind spends the writ and blocks another", item.Item.consumable && item.ConsumeItem(Main.LocalPlayer) && !item.CanUseItem(Main.LocalPlayer));
         writ.RecordKill(GravekeeperStock.KillKey(NPCID.Zombie));
         check("another enemy's kill leaves the writ alone", writ.Charges == LootCatalog.WritCharges);
         writ.RecordKill(key);

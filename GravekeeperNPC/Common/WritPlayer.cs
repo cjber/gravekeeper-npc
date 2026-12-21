@@ -12,6 +12,7 @@ namespace GravekeeperNPC.Common;
 /// </summary>
 public class WritPlayer : ModPlayer
 {
+    internal const int RangeTiles = 35;
     readonly Dictionary<string, int> bonus = new();
 
     /// <summary>The kill key of the enemy the writ is bound to, or null when no writ is bound.</summary>
@@ -78,10 +79,10 @@ public class WritPlayer : ModPlayer
     }
 
     /// <summary>Bind to the nearest eligible enemy within range. Return null when the writ stays unbound.</summary>
-    internal NPC TryBindNearest(float range)
+    internal NPC TryBindNearest()
     {
         NPC best = null;
-        float bestDistance = range;
+        float bestDistance = RangeTiles * 16f;
         for (int i = 0; i < Main.maxNPCs; i++)
         {
             NPC npc = Main.npc[i];
