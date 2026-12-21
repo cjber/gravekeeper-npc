@@ -1,9 +1,14 @@
 Items: {
 	WritOfBurial: {
 		DisplayName: Writ of Burial
-		Tooltip: Use near an enemy to bind this writ to it. The next {0} kills of that enemy each count {1} times towards the Gravekeeper's stock.
-		Bound: Bound to {0}: {1} kills left
+		Tooltip:
+			'''
+			Binds the nearest non-boss enemy within {2} tiles.
+			Your next {0} kills of that enemy count {1} times towards the Gravekeeper's stock.
+			'''
+		Bound: Bound to {0} ({1}/{2} charges left)
 		Unbound: Not bound to an enemy
+		NoEnemy: No eligible enemy within {0} tiles
 	}
 }
 
@@ -12,8 +17,8 @@ NPCs: {
 		DisplayName: Gravekeeper
 		Bestiary: Tends the dead and keeps what they leave behind. Every enemy you put in the ground adds to the stock.
 		NoStock: Nothing to sell yet. Slay {0} of any enemy and I will have its leavings on my shelves.
-		NoStockProgress: You have slain {0} {1}. Slay {2} more and their leavings will join the shelves.
-		WritBound: Your writ is bound to {0}. The next {1} kills of it count {2} times.
+		NoStockProgress: My tally for {1} stands at {0}. Slay {2} more and I can sell you its loot.
+		WritBound: Your writ is bound to {0}. It has {1} of {3} charges left. Each kill counts {2} times.
 		NextPage: Next page ({0}/{1})
 		Dialogue0: Every corpse leaves something. I just make sure it finds a good home.
 		Dialogue1: Rare trinkets cost more. Some of them took a great many funerals to find.

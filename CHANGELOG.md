@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The Writ of Burial explains its 35-tile range and shows a message when no enemy qualifies.
+- The player guide explains how shop adjustments affect the base price of 1 gold.
+
 ## [1.3.0] - 2026-12-18
 
 ### Added

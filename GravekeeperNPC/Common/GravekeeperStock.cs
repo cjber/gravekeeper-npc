@@ -45,7 +45,7 @@ public static class GravekeeperStock
         for (int type = 1; type < NPCLoader.NPCCount; type++)
         {
             if (type == excludeNpcType || !ContentSamples.NpcsByNetId.TryGetValue(type, out NPC sample)) continue;
-            bool isBoss = sample.boss || NPCID.Sets.ShouldBeCountedAsBoss[type];
+            bool isBoss = IsBoss(sample);
             int? forced = overrides.TryGetValue(type, out int value) ? value : null;
             if (isBoss && !config.IncludeBossLoot && forced == null) continue;
             int required = LootCatalog.KillsRequired(isBoss, config.KillsToUnlock, config.BossKillsToUnlock, forced);
@@ -59,6 +59,14 @@ public static class GravekeeperStock
             yield return new Candidate(type, isBoss, kills, required);
         }
     }
+
+    /// <summary>
+    /// Whether an enemy counts as a boss. The Eater of Worlds' head is in ShouldBeCountedAsBoss, but its body
+    /// and tail are not; they share the head's Bestiary credit.
+    /// </summary>
+    internal static bool IsBoss(NPC npc) =>
+        npc.boss || NPCID.Sets.ShouldBeCountedAsBoss[npc.type]
+        || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail;
 
     /// <summary>The key the world tally uses for an enemy: its Bestiary credit id, or a modded enemy's own name when it has none.</summary>
     public static string KillKey(int npcType, string credit = null)

@@ -9,9 +9,7 @@ namespace GravekeeperNPC.Content.Items;
 /// <summary>Sold by the Gravekeeper. Binds to the nearest enemy so its next kills count extra towards the shop.</summary>
 public class WritOfBurial : ModItem
 {
-    const float Range = 560f;
-
-    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier);
+    public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(LootCatalog.WritCharges, LootCatalog.WritMultiplier, WritPlayer.RangeTiles);
 
     public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
 
@@ -28,20 +26,20 @@ public class WritOfBurial : ModItem
         Item.value = LootCatalog.WritPrice / 5; // sells back for a fifth of its shop price
     }
 
-    public override bool CanUseItem(Player player)
-    {
-        var writ = player.GetModPlayer<WritPlayer>();
-        if (!writ.CanBind) return false;
-        return WritPlayer.NearestEnemy(player, Range) >= 0;
-    }
+    public override bool CanUseItem(Player player) => player.GetModPlayer<WritPlayer>().CanBind;
+
+    // Only an unbound player can start a use. Spend a writ only if that use actually bound it.
+    public override bool ConsumeItem(Player player) => !player.GetModPlayer<WritPlayer>().CanBind;
 
     public override bool? UseItem(Player player)
     {
         if (player.whoAmI != Main.myPlayer) return true;
-        int index = WritPlayer.NearestEnemy(player, Range);
-        if (index < 0) return false;
-        NPC target = Main.npc[index];
-        player.GetModPlayer<WritPlayer>().Bind(target.netID, GravekeeperStock.KillKey(target.netID));
+        NPC target = player.GetModPlayer<WritPlayer>().TryBindNearest();
+        if (target == null)
+        {
+            CombatText.NewText(player.getRect(), Colors.RarityRed, this.GetLocalization("NoEnemy").Format(WritPlayer.RangeTiles));
+            return true; // Apply normal item time so the message appears once per use.
+        }
         CombatText.NewText(player.getRect(), Colors.RarityBlue, Lang.GetNPCNameValue(target.netID));
         for (int i = 0; i < 16; i++)
             Dust.NewDust(target.position, target.width, target.height, DustID.Shadowflame, 0f, -2f);
@@ -52,7 +50,7 @@ public class WritOfBurial : ModItem
     {
         var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
         string line = writ.Charges > 0
-            ? this.GetLocalization("Bound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges)
+            ? this.GetLocalization("Bound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges, LootCatalog.WritCharges)
             : this.GetLocalization("Unbound").Value;
         tooltips.Add(new TooltipLine(Mod, "WritState", line));
     }

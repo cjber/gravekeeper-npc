@@ -74,6 +74,7 @@ public class GravekeeperTestSystem : ModSystem
         Check("writ tooltip is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.Tooltip"));
         Check("writ bound text is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.Bound"));
         Check("writ unbound text is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.Unbound"));
+        Check("writ no enemy text is localised", IsLocalised("Mods.GravekeeperNPC.Items.WritOfBurial.NoEnemy"));
         Check("mood content text is localised", IsLocalised(root + "TownNPCMood.Content"));
         Check("mood no home text is localised", IsLocalised(root + "TownNPCMood.NoHome"));
 
@@ -149,10 +150,33 @@ public class GravekeeperTestSystem : ModSystem
         int Kills() => GravekeeperStock.Candidates(config, npcType).First(c => c.NpcType == NPCID.BlueSlime).Kills;
         int before = Kills();
         check("a fresh writ is unbound", writ.CanBind && writ.BonusFor(key) == 0);
+        var item = new Item(ModContent.ItemType<Content.Items.WritOfBurial>()).ModItem;
         writ.RecordKill(key);
         check("a kill with no writ credits nothing", writ.BonusFor(key) == 0);
-        writ.Bind(NPCID.BlueSlime, key);
+        // These checks run before natural spawns. Keep the server free of client dust and floating text.
+        NPC original = Main.npc[0];
+        try
+        {
+            var target = new NPC { active = true, damage = 10, realLife = -1, Center = Main.LocalPlayer.Center };
+            Main.npc[0] = target;
+            foreach (int type in new[] { NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail })
+            {
+                target.type = target.netID = type;
+                check($"a writ skips boss segment {type}", writ.TryBindNearest() == null);
+            }
+            target.type = target.netID = NPCID.BlueSlime;
+            target.position.X += 35 * 16 + 1;
+            check("a writ skips distant enemies", writ.TryBindNearest() == null);
+            check("a failed bind keeps the writ usable", item.CanUseItem(Main.LocalPlayer) && !item.ConsumeItem(Main.LocalPlayer));
+            target.position.X -= 1f;
+            check("a writ binds at 35 tiles", writ.TryBindNearest() == target && writ.BoundKey == key);
+        }
+        finally
+        {
+            Main.npc[0] = original;
+        }
         check("binding fills the writ", writ.Charges == LootCatalog.WritCharges && !writ.CanBind);
+        check("a successful bind spends the writ and blocks another", item.Item.consumable && item.ConsumeItem(Main.LocalPlayer) && !item.CanUseItem(Main.LocalPlayer));
         writ.RecordKill(GravekeeperStock.KillKey(NPCID.Zombie));
         check("another enemy's kill leaves the writ alone", writ.Charges == LootCatalog.WritCharges);
         writ.RecordKill(key);
@@ -179,7 +203,9 @@ public class GravekeeperTestSystem : ModSystem
 
         var items = new Item[LootCatalog.SlotsPerPage + 1];
         ModContent.GetInstance<Content.NPCs.Gravekeeper>().ModifyActiveShop(Content.NPCs.Gravekeeper.ShopName, items);
-        check("the shop always sells the writ in its last slot", items[LootCatalog.SlotsPerPage]?.type == ModContent.ItemType<Content.Items.WritOfBurial>());
+        Item stock = items[LootCatalog.SlotsPerPage];
+        check("the shop always sells the writ in its last slot", stock?.type == ModContent.ItemType<Content.Items.WritOfBurial>());
+        check("the writ costs one gold before shop adjustments", stock?.shopCustomPrice == Item.buyPrice(gold: 1));
     }
 
     // The tally is saved with the world and sent to joining clients as one block, so check both round trips.
