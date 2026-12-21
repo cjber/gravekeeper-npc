@@ -76,7 +76,7 @@ public class Gravekeeper : ModNPC
     {
         var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
         if (writ.Charges <= 0) return "";
-        return "\n" + this.GetLocalization("WritBound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges, LootCatalog.WritMultiplier);
+        return "\n" + this.GetLocalization("WritBound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges, LootCatalog.WritMultiplier, LootCatalog.WritCharges);
     }
 
     public override void SetChatButtons(ref string button, ref string button2)

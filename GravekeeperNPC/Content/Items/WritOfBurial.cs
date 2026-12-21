@@ -50,7 +50,7 @@ public class WritOfBurial : ModItem
     {
         var writ = Main.LocalPlayer.GetModPlayer<WritPlayer>();
         string line = writ.Charges > 0
-            ? this.GetLocalization("Bound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges)
+            ? this.GetLocalization("Bound").Format(Lang.GetNPCNameValue(writ.BoundType), writ.Charges, LootCatalog.WritCharges)
             : this.GetLocalization("Unbound").Value;
         tooltips.Add(new TooltipLine(Mod, "WritState", line));
     }
