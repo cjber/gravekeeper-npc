@@ -6,11 +6,9 @@ numbers only: x2 for the 80 px mod icon and x10 for the 400 px store icon. The 3
 24 px head sprite centred on the same flat background. Run from the repository root:
 python3 scripts/draw_icon.py
 """
-from pathlib import Path
-
 from PIL import Image
 
-from draw_sprites import HEAD_ICON, PAL, ROOT, rows, stamp
+from draw_sprites import HEAD_ICON, ROOT, rows, stamp
 
 BACKGROUND = (158, 146, 118)
 
