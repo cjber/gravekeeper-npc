@@ -10,7 +10,7 @@
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T21:16:16Z",
+    "reviewed_at": "2026-12-22T21:16:26Z",
     "coverage": {
       "verdict": "pass",
       "note": "Marked zombies, progress, paging, the Writ, boss loot and settings are shown; the wrapped tooltip text appears on hover, which the gallery does not capture"
@@ -124,15 +124,7 @@
       "kind": "icon",
       "sha256": "a7ddbe9da7b81ce689e68a318185dc3d7a09ab9a01f12a34959ed76db230c92c",
       "checks": {
-        "LOOK-1": "pass",
-        "LOOK-2": "pass",
-        "LOOK-3": "pass",
-        "LOOK-4": "pass",
-        "LOOK-5": "pass",
-        "LOOK-6": "pass",
-        "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-10": "pass"
       },
       "note": "Gravekeeper head icon, unchanged"
     }
