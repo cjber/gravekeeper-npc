@@ -96,5 +96,11 @@ Check("page slices a full page", LootCatalog.Page(items, 1).First(), LootCatalog
 Check("last page holds the rest", LootCatalog.Page(items, 2).Count(), 100 - 2 * LootCatalog.SlotsPerPage);
 Check("a page leaves the shop's last slot free", LootCatalog.SlotsPerPage, 39);
 
+// tModLoader draws a config tooltip as written, so an unbroken sentence runs off a 1280 px screen.
+var longTooltipLines = File.ReadLines("GravekeeperNPC/Localization/en-US_Mods.GravekeeperNPC.hjson")
+    .SkipWhile(line => line != "Configs: {")
+    .Count(line => line.Trim().Length > 90);
+Check("config tooltip lines fit on screen", longTooltipLines, 0);
+
 Console.WriteLine(failures == 0 ? "all tests passed" : $"{failures} test(s) failed");
 return failures == 0 ? 0 : 1;

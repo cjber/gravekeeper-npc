@@ -50,37 +50,67 @@ Configs: {
 
 		KillsToUnlock: {
 			Label: Kills before an enemy's loot is sold
-			Tooltip: How many Bestiary kills of an enemy you need before the Gravekeeper stocks its drops.
+			Tooltip:
+				'''
+				How many Bestiary kills of an enemy you need before the Gravekeeper stocks its
+				drops.
+				'''
 		}
 
 		IncludeBossLoot: {
 			Label: Sell boss loot
-			Tooltip: Also stock the drops of bosses once you have defeated them. In Expert and Master worlds this sells what is inside the treasure bag. Bosses you list under the per-enemy kills below are sold even when this is off.
+			Tooltip:
+				'''
+				Also stock the drops of bosses once you have defeated them. In Expert and Master
+				worlds this sells what is inside the treasure bag. Bosses you list under the
+				per-enemy kills below are sold even when this is off.
+				'''
 		}
 
 		BossKillsToUnlock: {
 			Label: Defeats before a boss's loot is sold
-			Tooltip: How many times you must defeat a boss before the Gravekeeper stocks its drops. Counts modded bosses too.
+			Tooltip:
+				'''
+				How many times you must defeat a boss before the Gravekeeper stocks its drops.
+				Counts modded bosses too.
+				'''
 		}
 
 		EnemyKillOverrides: {
 			Label: Kills for specific enemies
-			Tooltip: Pick an enemy or boss and set its own kill count, replacing the settings above. 0 means the Gravekeeper never sells its drops.
+			Tooltip:
+				'''
+				Pick an enemy or boss and set its own kill count, replacing the settings above.
+				0 means the Gravekeeper never sells its drops.
+				'''
 		}
 
 		SharedKills: {
 			Label: Share kills between players
-			Tooltip: In multiplayer, every player's kills in this world count toward every player's shop, so a friend's kills can unlock loot for you. Your own Bestiary still counts too. Kills are counted from when the mod is added to the world.
+			Tooltip:
+				'''
+				In multiplayer, every player's kills in this world count toward every player's
+				shop, so a friend's kills can unlock loot for you. Your own Bestiary still
+				counts too. Kills are counted from when the mod is added to the world.
+				'''
 		}
 
 		PriceMultiplier: {
 			Label: Price multiplier
-			Tooltip: Multiplies every price. At 1, a common drop costs its normal value; rarer drops cost up to 6 times more.
+			Tooltip:
+				'''
+				Multiplies every price. At 1, a common drop costs its normal value; rarer drops
+				cost up to 6 times more.
+				'''
 		}
 
 		BossPriceMultiplier: {
 			Label: Boss loot price multiplier
-			Tooltip: Extra multiplier for items only bosses drop, on top of the price multiplier. Items a normal enemy also drops are not affected.
+			Tooltip:
+				'''
+				Extra multiplier for items only bosses drop, on top of the price multiplier.
+				Items a normal enemy also drops are not affected.
+				'''
 		}
 
 		MinPriceSilver: {
@@ -90,7 +120,11 @@ Configs: {
 
 		RarityMarkup: {
 			Label: Rare drops cost more
-			Tooltip: Charge extra for drops rarer than 1 in 10, up to 6 times the price. Turn off to price every item by value alone.
+			Tooltip:
+				'''
+				Charge extra for drops rarer than 1 in 10, up to 6 times the price. Turn off to
+				price every item by value alone.
+				'''
 		}
 
 		SortOrder: {

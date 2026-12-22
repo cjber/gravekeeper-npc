@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- Long setting tooltips wrap onto several lines instead of running off the screen.
+
 ## [1.3.1] - 2026-12-21
 
 ### Changed

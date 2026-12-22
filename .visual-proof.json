@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "002afa07645f62d55909f3b5f15587b6764d3d203b164c094a8c2629c271878f",
-  "source_commit": "290296f3ef6891513adbf77d7f69287fc0ce4d35",
+  "input_digest": "b308c873a62246eece573e515c7a046995396c02bd8569f39eea05aa0baeb09d",
+  "source_commit": "5274c561e18eb404ae98ffde9831eb9895a8576b",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T20:32:44Z"
+    "finished_at": "2026-12-22T21:16:05Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-21T20:33:00Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-22T21:16:26Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The gallery shows marked zombies, progress, paging, the Writ, boss loot and settings."
+      "note": "Marked zombies, progress, paging, the Writ, boss loot and settings are shown; the wrapped tooltip text appears on hover, which the gallery does not capture"
     }
   },
   "images": [
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "0234da67f1df1202d8cc87399211f66a590929744d03ee7e8e6b14aa38a99c54",
+      "sha256": "781b2c061df2cb854fe8edc1c82e720c73f3f2cb910dbfb6a0dd8099d8ec7687",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The boss item icon, effect and price are visible alongside the trading grid."
+      "note": "Boss loot shop with an Eater's Bone price tooltip, readable over the cottage"
     },
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "9cceeeaf53251333d9fcef8dd985c257e8d9effbe09f2c5798bb6dbec73037f3",
+      "sha256": "c5c2724b1b04e8bfd09ea71f7098742ca798bc907219352d2bd06d9200d1751f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -49,12 +49,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Dialogue and the second-page button are clear above the cottage."
+      "note": "Dialogue with the second page button clear above the cottage"
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "44f07ae717ade3e37e985f58a83e2b8d25ceedf036f9f5557dfa836894bfecbe",
+      "sha256": "dd5dab1428ae0e074565dcbef0d2896241d4eef67adccdd6ed4dc2d13de627aa",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -66,12 +66,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Unlock thresholds, sharing and price sliders fit within the settings panel."
+      "note": "Shop and Unlocks settings page, all labels readable"
     },
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "ca08f94ef27690e91f0bc8ff75110fd305da711ba9d570e6e93307526ed54ebc",
+      "sha256": "98ebd9f68bdff95f966858d3cdf20f3e0686d149c98db448a6ff93b86d9a1f54",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -83,12 +83,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Lead. Purple wisps mark the zombies beside the graves, framed by the player and the Gravekeeper at dusk."
+      "note": "Marked zombies beside the Gravekeeper at dusk"
     },
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "e38536dd46f2dc1e224f84554c2e1d3ab08b30daccfb9c11894d931ce58a7d0d",
+      "sha256": "bd0583e1458197d2caca24b42e54aa47cd728d1351f426561cfd3ee514ca46b7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,12 +100,12 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "Demon Eye tally of seven and three remaining read naturally above all three chat controls."
+      "note": "Progress line wraps cleanly in the dialogue box"
     },
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "88d6add02a3162a4187fab5d3fae20bc0862eb61ffea8b02b947caf0feb4a144",
+      "sha256": "4054d216495e7665dfbd9e1d4f7662559d80af90023aca29334fe447f0f1d718",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
         "LOOK-8": "pass",
         "LOOK-9": "pass"
       },
-      "note": "The 35-tile range, twelve kills and adjusted price fit inside the shop tooltip."
+      "note": "Full shop page with the Writ of Burial tooltip"
     },
     {
       "path": "media/icon-400.png",
@@ -126,7 +126,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The brimmed hat, pale face and beard remain distinct at 64 pixels."
+      "note": "Gravekeeper head icon, unchanged"
     }
   ]
 }
