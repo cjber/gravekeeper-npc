@@ -19,13 +19,9 @@ Check("an override replaces the normal count", LootCatalog.KillsRequired(false, 
 Check("an override replaces the boss count", LootCatalog.KillsRequired(true, 10, 5, 2), 2);
 Check("an override of zero hides the enemy", LootCatalog.KillsRequired(true, 10, 1, 0), LootCatalog.NeverSold);
 Check("a negative override hides the enemy", LootCatalog.KillsRequired(false, 10, 1, -4), LootCatalog.NeverSold);
-Check("own Bestiary count is used without shared kills", LootCatalog.Kills(3, 40, false), 3);
-Check("shared kills take the higher count", LootCatalog.Kills(3, 40, true), 40);
-Check("shared kills keep a higher own count", LootCatalog.Kills(60, 40, true), 60);
-
-Check("writ credit adds to the own count", LootCatalog.Kills(3, 40, false, 8), 11);
-Check("writ credit adds to shared kills", LootCatalog.Kills(3, 40, true, 8), 48);
-Check("a negative writ credit is ignored", LootCatalog.Kills(3, 0, false, -5), 3);
+Check("Bestiary kills are the count", LootCatalog.Kills(3), 3);
+Check("writ credit adds to the Bestiary count", LootCatalog.Kills(3, 8), 11);
+Check("a negative writ credit is ignored", LootCatalog.Kills(3, -5), 3);
 Check("a writ kill counts three times", LootCatalog.WritKill(12), (2, 11));
 Check("the last charge is spent", LootCatalog.WritKill(1), (2, 0));
 Check("a spent writ credits nothing", LootCatalog.WritKill(0), (0, 0));
@@ -73,17 +69,6 @@ Check("sort leaves the input list alone", Ids(unsorted), "30,10,20,40");
 Check("closest unlock picks highest progress", LootCatalog.ClosestIndex(new UnlockProgress[] { new(0, 10), new(5, 10), new(2, 3), new(10, 10) }), 2);
 Check("closest unlock ignores enemies with no kills or already unlocked", LootCatalog.ClosestIndex(new UnlockProgress[] { new(0, 10), new(10, 10), new(12, 10) }), -1);
 Check("closest unlock breaks ties by fewer kills left", LootCatalog.ClosestIndex(new UnlockProgress[] { new(1, 4), new(2, 8) }), 0);
-
-KillTally.Clear();
-Check("an unseen enemy has no kills", KillTally.Get("Slime"), 0);
-Check("adding a kill returns the new count", KillTally.Add("Slime"), 1);
-KillTally.Add("Slime");
-Check("kills add up per enemy", KillTally.Get("Slime"), 2);
-KillTally.Set("Slime", 9);
-Check("a set count replaces the old one", KillTally.Get("Slime"), 9);
-KillTally.Set("Slime", 0);
-Check("a zero count removes the enemy", KillTally.All.Count, 0);
-KillTally.Clear();
 
 Check("empty stock has one page", LootCatalog.PageCount(0), 1);
 Check("a full page fits one page", LootCatalog.PageCount(LootCatalog.SlotsPerPage), 1);

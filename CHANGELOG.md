@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. Writ of Burial credit still counts only for its holder.
+- The "Share kills between players" setting is removed, along with the separate world kill tally that only existed for it.
+
 ### Fixed
 
 - Long setting tooltips wrap onto several lines instead of running off the screen.

@@ -58,12 +58,8 @@ public static class LootCatalog
         return Math.Max(1, isBoss ? bossKillsToUnlock : killsToUnlock);
     }
 
-    /// <summary>
-    /// Kills to count for one enemy. The player's own Bestiary count is used alone unless shared kills are on,
-    /// when the world's tally of every player's kills counts too; the higher of the two wins.
-    /// </summary>
-    public static int Kills(int bestiaryKills, int tallyKills, bool useTally, int writBonus = 0) =>
-        (useTally ? Math.Max(bestiaryKills, tallyKills) : bestiaryKills) + Math.Max(0, writBonus);
+    /// <summary>Kills to count for one enemy: its Bestiary count plus any extra writ credit.</summary>
+    public static int Kills(int bestiaryKills, int writBonus = 0) => bestiaryKills + Math.Max(0, writBonus);
 
     /// <summary>
     /// One kill of the enemy a writ is bound to: the extra kills it credits (so the kill counts WritMultiplier times)

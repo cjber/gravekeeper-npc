@@ -67,7 +67,6 @@ Settings > Mod Configuration > Gravekeeper NPC.
 | Sell boss loot | Off | On or off | Put boss drops on sale after the boss is defeated. |
 | Defeats before a boss's loot is sold | 1 | 1 to 100 | Defeats of one boss needed before its drops go on sale. |
 | Kills for specific enemies | Empty | Any enemy or boss, 0 never sells it | Own kill count for each listed enemy; listed enemies sell even with boss loot off. |
-| Share kills between players | Off | On or off | Multiplayer only: every player's kills in the world count for every shop. |
 | Price multiplier | 2 | 0.1 to 10 | Multiplies every buy price. |
 | Boss loot price multiplier | 1 | 0.1 to 10 | Extra multiplier for items only bosses drop. |
 | Minimum price (silver) | 5 | 0 to 100 | The least an item can cost before the multipliers. |
@@ -76,12 +75,12 @@ Settings > Mod Configuration > Gravekeeper NPC.
 
 ## Compatibility
 
-Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer. In multiplayer the settings come from the server and each player's shop is built from their own Bestiary and writ; turn on Share kills between players to count everyone's kills in the world (counted from when the mod is added). Works with modded enemies and bosses: the Gravekeeper reads their Bestiary entries and drop rules, including modded treasure bags.
+Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer. In multiplayer the settings come from the server. The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. The one exception is Writ of Burial credit, which counts only for the player who holds the writ. Works with modded enemies and bosses: the Gravekeeper reads their Bestiary entries and drop rules, including modded treasure bags.
 
 ## Development
 
 ```bash
-dotnet run --project tests   # kill counts, writs, boss rules, pricing, sorting, paging, hints and the kill tally, no tModLoader needed
+dotnet run --project tests   # kill counts, writs, boss rules, pricing, sorting, paging and hints, no tModLoader needed
 scripts/gate.sh              # format check, tests, mod build and package to dist/
 scripts/smoke.sh             # headless server load and mod checks after the gate
 scripts/capture.sh           # rebuild docs/screenshots from a real client on Xvfb after the gate
