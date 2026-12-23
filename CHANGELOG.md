@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-23
+
 ### Changed
 
 - The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. Writ of Burial credit still counts only for its holder.
