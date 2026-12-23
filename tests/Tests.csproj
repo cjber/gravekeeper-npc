@@ -7,6 +7,5 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../GravekeeperNPC/Common/LootCatalog.cs" Link="LootCatalog.cs" />
-    <Compile Include="../GravekeeperNPC/Common/KillTally.cs" Link="KillTally.cs" />
   </ItemGroup>
 </Project>

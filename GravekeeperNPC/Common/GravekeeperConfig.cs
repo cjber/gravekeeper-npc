@@ -22,9 +22,6 @@ public class GravekeeperConfig : ModConfig
 
     public Dictionary<NPCDefinition, int> EnemyKillOverrides { get; set; } = new();
 
-    [DefaultValue(false)]
-    public bool SharedKills { get; set; }
-
     [Header("Prices")]
     [Range(0.1f, 10f)]
     [Increment(0.1f)]

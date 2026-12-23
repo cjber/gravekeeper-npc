@@ -1,9 +1,9 @@
 Adds the Gravekeeper, a town NPC who sells the loot of enemies you have slain.
 
-The Gravekeeper moves in once the Eye of Cthulhu has been defeated and a house is free. Each enemy has its own Bestiary count; once that enemy's count reaches the threshold (10 kills by default), its drops go on sale. Rarer drops cost more, and Next page in the chat window turns the page when the stock is larger than one shop window.
+The Gravekeeper moves in once the Eye of Cthulhu has been defeated and a house is free. Each enemy has its own Bestiary count; once that enemy's count reaches the threshold (10 kills by default), its drops go on sale. The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. Rarer drops cost more, and Next page in the chat window turns the page when the stock is larger than one shop window.
 
 Bosses can be added too: their loot goes on sale after a set number of defeats, including the contents of Expert and Master treasure bags and the loot of modded bosses. Give any enemy or boss its own kill count, or set it to 0 to never sell it.
 
 Buy a Writ of Burial from the last shop slot. Its base price is 1 gold before shop adjustments. Use it to bind the nearest eligible non-boss enemy within 35 tiles. Your next 12 kills of that enemy each count three times towards its stock, and shadowflame marks the enemies that count.
 
-Config: kills and boss defeats before loot is sold, per-enemy kill counts, shared kills in multiplayer, price multipliers, minimum price, rare-drop markup and shop order.
+Config: kills and boss defeats before loot is sold, per-enemy kill counts, price multipliers, minimum price, rare-drop markup and shop order.

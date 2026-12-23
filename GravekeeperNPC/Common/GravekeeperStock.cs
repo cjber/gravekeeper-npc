@@ -50,12 +50,9 @@ public static class GravekeeperStock
             if (isBoss && !config.IncludeBossLoot && forced == null) continue;
             int required = LootCatalog.KillsRequired(isBoss, config.KillsToUnlock, config.BossKillsToUnlock, forced);
             if (required == LootCatalog.NeverSold) continue;
-            string credit = ContentSamples.NpcBestiaryCreditIdsByNpcNetIds.GetValueOrDefault(type);
-            string key = KillKey(type, credit);
+            string key = KillKey(type);
             if (key == null) continue;
-            // An enemy with no Bestiary entry can only be counted by the world tally.
-            int bestiary = credit == null ? 0 : Main.BestiaryTracker.Kills.GetKillCount(credit);
-            int kills = LootCatalog.Kills(bestiary, KillTally.Get(key), config.SharedKills || credit == null, writ.BonusFor(key));
+            int kills = LootCatalog.Kills(Main.BestiaryTracker.Kills.GetKillCount(key), writ.BonusFor(key));
             yield return new Candidate(type, isBoss, kills, required);
         }
     }
@@ -68,13 +65,9 @@ public static class GravekeeperStock
         npc.boss || NPCID.Sets.ShouldBeCountedAsBoss[npc.type]
         || npc.type == NPCID.EaterofWorldsBody || npc.type == NPCID.EaterofWorldsTail;
 
-    /// <summary>The key the world tally uses for an enemy: its Bestiary credit id, or a modded enemy's own name when it has none.</summary>
-    public static string KillKey(int npcType, string credit = null)
-    {
-        credit ??= ContentSamples.NpcBestiaryCreditIdsByNpcNetIds.GetValueOrDefault(npcType);
-        if (credit != null) return credit;
-        return npcType >= NPCID.Count ? NPCLoader.GetNPC(npcType)?.FullName : null;
-    }
+    /// <summary>The key an enemy's kills and writ credit use: its Bestiary credit id.</summary>
+    public static string KillKey(int npcType) =>
+        ContentSamples.NpcBestiaryCreditIdsByNpcNetIds.GetValueOrDefault(npcType);
 
     /// <summary>
     /// Everything one enemy can drop. A treasure bag is replaced by what is inside it, so bosses sell their

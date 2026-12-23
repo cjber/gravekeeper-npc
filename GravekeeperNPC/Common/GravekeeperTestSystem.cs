@@ -1,7 +1,7 @@
 using System;
-using System.IO;
 using System.Linq;
 using GravekeeperNPC.Content.NPCs;
+using Newtonsoft.Json;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -54,7 +54,10 @@ public class GravekeeperTestSystem : ModSystem
         Check("default boss kills to unlock is 1", config.BossKillsToUnlock == LootCatalog.DefaultBossKillsToUnlock);
         Check("default boss price multiplier is 1", config.BossPriceMultiplier == LootCatalog.DefaultBossPriceMultiplier);
         Check("no per-enemy overrides by default", config.EnemyKillOverrides.Count == 0);
-        Check("shared kills are off by default", !config.SharedKills);
+        Check("config has no SharedKills option", typeof(GravekeeperConfig).GetProperty("SharedKills") == null);
+        var legacyConfig = new GravekeeperConfig();
+        JsonConvert.PopulateObject("{\"SharedKills\":true,\"KillsToUnlock\":7}", legacyConfig, ConfigManager.serializerSettings);
+        Check("a config file with the removed SharedKills option still loads", legacyConfig.KillsToUnlock == 7);
         Check("stock is sorted by item id by default", config.SortOrder == StockSort.ItemId);
 
         int npcType = ModContent.NPCType<Gravekeeper>();
@@ -82,7 +85,7 @@ public class GravekeeperTestSystem : ModSystem
         Check("config name is localised", IsLocalised(configs + "DisplayName"));
         foreach (string header in new[] { "Unlocking", "Prices", "Shop" })
             Check($"{header} header is localised", IsLocalised(configs + "Headers." + header));
-        foreach (string option in new[] { "KillsToUnlock", "PriceMultiplier", "MinPriceSilver", "RarityMarkup", "IncludeBossLoot", "BossKillsToUnlock", "BossPriceMultiplier", "EnemyKillOverrides", "SharedKills", "SortOrder" })
+        foreach (string option in new[] { "KillsToUnlock", "PriceMultiplier", "MinPriceSilver", "RarityMarkup", "IncludeBossLoot", "BossKillsToUnlock", "BossPriceMultiplier", "EnemyKillOverrides", "SortOrder" })
         {
             Check($"{option} label is localised", IsLocalised(configs + option + ".Label"));
             Check($"{option} tooltip is localised", IsLocalised(configs + option + ".Tooltip"));
@@ -103,7 +106,7 @@ public class GravekeeperTestSystem : ModSystem
         Check("built stock only holds sellable drops", stockValid);
 
         CheckBossRules(Check, config, npcType);
-        CheckTally(Check);
+        CheckBestiaryCreditIds(Check);
         CheckWrit(Check, config, npcType);
 
         UnlockHint? hint = GravekeeperStock.FindClosestUnlock(config, npcType);
@@ -208,38 +211,16 @@ public class GravekeeperTestSystem : ModSystem
         check("the writ costs one gold before shop adjustments", stock?.shopCustomPrice == Item.buyPrice(gold: 1));
     }
 
-    // The tally is saved with the world and sent to joining clients as one block, so check both round trips.
-    private static void CheckTally(Action<string, bool> check)
+    // ContentSamples.Initialize assigns a Bestiary credit id to every NPC type in this range.
+    private static void CheckBestiaryCreditIds(Action<string, bool> check)
     {
-        KillTally.Clear();
-        try
+        bool allHaveCredit = true;
+        for (int type = -65; type < NPCLoader.NPCCount; type++)
         {
-            KillTally.Add("Test/A");
-            KillTally.Add("Test/A");
-            KillTally.Add("Test/B");
-            var system = ModContent.GetInstance<KillTallySystem>();
-
-            var tag = new TagCompound();
-            system.SaveWorldData(tag);
-            KillTally.Clear();
-            system.LoadWorldData(tag);
-            check("tally survives a world save and load", KillTally.Get("Test/A") == 2 && KillTally.Get("Test/B") == 1);
-
-            using var stream = new MemoryStream();
-            using (var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true))
-                system.NetSend(writer);
-            KillTally.Clear();
-            stream.Position = 0;
-            using (var reader = new BinaryReader(stream))
-                system.NetReceive(reader);
-            check("tally survives the join sync", KillTally.Get("Test/A") == 2 && KillTally.Get("Test/B") == 1);
-
-            check("vanilla enemies have a kill key", GravekeeperStock.KillKey(NPCID.BlueSlime) != null);
+            if (!ContentSamples.NpcBestiaryCreditIdsByNpcNetIds.TryGetValue(type, out string credit) || string.IsNullOrEmpty(credit))
+                allHaveCredit = false;
         }
-        finally
-        {
-            KillTally.Clear();
-        }
+        check("every NPC type has a Bestiary credit id", allHaveCredit);
     }
 
     // Language.Exists is true for a key with an empty value, so a missing translation that tModLoader filled in

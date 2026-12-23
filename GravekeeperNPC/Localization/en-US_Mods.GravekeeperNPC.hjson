@@ -53,7 +53,8 @@ Configs: {
 			Tooltip:
 				'''
 				How many Bestiary kills of an enemy you need before the Gravekeeper stocks its
-				drops.
+				drops. Kills come from the world's Bestiary, which is stored with the world and
+				synced to every client, so the shop is shared by everyone in the world.
 				'''
 		}
 
@@ -82,16 +83,6 @@ Configs: {
 				'''
 				Pick an enemy or boss and set its own kill count, replacing the settings above.
 				0 means the Gravekeeper never sells its drops.
-				'''
-		}
-
-		SharedKills: {
-			Label: Share kills between players
-			Tooltip:
-				'''
-				In multiplayer, every player's kills in this world count toward every player's
-				shop, so a friend's kills can unlock loot for you. Your own Bestiary still
-				counts too. Kills are counted from when the mod is added to the world.
 				'''
 		}
 
