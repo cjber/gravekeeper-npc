@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "b308c873a62246eece573e515c7a046995396c02bd8569f39eea05aa0baeb09d",
-  "source_commit": "5274c561e18eb404ae98ffde9831eb9895a8576b",
+  "input_digest": "2ba5b12d1afd548c2823d7222ab9db341c4f39aaa1fecc5d662c4c378c47ed02",
+  "source_commit": "bc95aa3dbc0ff70057d51072ee1d4a5d32fa1472",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-22T21:16:05Z"
+    "finished_at": "2026-12-23T01:29:59Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T21:16:26Z",
+    "reviewed_at": "2026-12-23T01:30:42Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Marked zombies, progress, paging, the Writ, boss loot and settings are shown; the wrapped tooltip text appears on hover, which the gallery does not capture"
+      "note": "Hunt, shop, chat, progress, boss loot and settings are shown; settings no longer list Share kills"
     }
   },
   "images": [
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "781b2c061df2cb854fe8edc1c82e720c73f3f2cb910dbfb6a0dd8099d8ec7687",
+      "sha256": "64a889952e555d94ff6fd50dc96847fbfc6da720f0c18803889664685a6db437",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "c5c2724b1b04e8bfd09ea71f7098742ca798bc907219352d2bd06d9200d1751f",
+      "sha256": "d28610ee52fe6ef0391308b84af0bd3fe9d38ec014c51dac513ccf844543b056",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -54,7 +54,7 @@
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "dd5dab1428ae0e074565dcbef0d2896241d4eef67adccdd6ed4dc2d13de627aa",
+      "sha256": "39575be8ee67fd82f98cc8ad147cac05530f8ce6049654f9385d35f9c0d58ceb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -71,7 +71,7 @@
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "98ebd9f68bdff95f966858d3cdf20f3e0686d149c98db448a6ff93b86d9a1f54",
+      "sha256": "3e8bf1e8f70d12be3923148e0a304ef7028389d535f15dffa32f409b99c83c65",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -88,7 +88,7 @@
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "bd0583e1458197d2caca24b42e54aa47cd728d1351f426561cfd3ee514ca46b7",
+      "sha256": "c2b1f9018507f1177683c57377ea781165080bf33da49c29d8befec2dce89d0c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -105,7 +105,7 @@
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "4054d216495e7665dfbd9e1d4f7662559d80af90023aca29334fe447f0f1d718",
+      "sha256": "e37adfeaa10bb951bd6e1ff70c1e3131d6f4fa1f945dcdc7d89e16a8539511de",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
