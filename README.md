@@ -75,7 +75,7 @@ Settings > Mod Configuration > Gravekeeper NPC.
 
 ## Compatibility
 
-Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer. In multiplayer the settings come from the server. The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. Each player's Writ of Burial is their own. Works with modded enemies and bosses: the Gravekeeper reads their Bestiary entries and drop rules, including modded treasure bags.
+Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer. In multiplayer the settings come from the server. The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. The one exception is Writ of Burial credit, which counts only for the player who holds the writ. Works with modded enemies and bosses: the Gravekeeper reads their Bestiary entries and drop rules, including modded treasure bags.
 
 ## Development
 

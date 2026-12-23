@@ -15,10 +15,10 @@ tModLoader (Terraria) mod. The Gravekeeper is a town NPC who sells the drops of 
 ## Conventions
 
 - Keep Terraria-free rules (unlocking, merging, pricing, sorting, paging and unlock hints) in `Common/LootCatalog.cs` and test them in `tests/Program.cs`.
-- `Common/GravekeeperStock.cs` reads the world's Bestiary kill counts, which are stored with the world and synced to every client, so the shop is shared by everyone in the world, and reads drop rules; the shop is filled in `Gravekeeper.ModifyActiveShop`.
+- `Common/GravekeeperStock.cs` reads the world's Bestiary kill counts, which are stored with the world and synced to every client, and drop rules; the shop is filled in `Gravekeeper.ModifyActiveShop`.
 - User-facing text lives in `GravekeeperNPC/Localization/*.hjson`; keys in `en-US_Mods.GravekeeperNPC.hjson` start at `NPCs:` and `Configs:` because the file name supplies `Mods.GravekeeperNPC`.
 - The mod build writes to the repo-local `.tml-save/`, never to your own tModLoader data.
-- `ModifyActiveShop` runs on the local client only. It reads the world's Bestiary and the talking player's own Writ of Burial credit, so the shop is shared by everyone in the world.
+- `ModifyActiveShop` runs on the local client only. It reads the world's Bestiary and the talking player's own Writ of Burial credit, so the shop is shared by everyone in the world except for that credit.
 - The capture helper in `capture/` is test-only and must stay out of the mod package. The capture script stages its cottage graveyard in a fresh fixed-seed world.
 
 ## Standards

@@ -53,8 +53,8 @@ Configs: {
 			Tooltip:
 				'''
 				How many Bestiary kills of an enemy you need before the Gravekeeper stocks its
-				drops. Kills come from the world's Bestiary, which is stored with the world and
-				synced to every client, so the shop is shared by everyone in the world.
+				drops. Kills come from the world's Bestiary, so everyone's kills count for every
+				player. Only your Writ of Burial credit is your own.
 				'''
 		}
 
