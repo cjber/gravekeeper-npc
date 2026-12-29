@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "Bestattungsurkunde",
+			"Tooltip": "Bindet den nächsten Gegner im Umkreis von {2} Blöcken, außer Bossen.\nDeine nächsten {0} Siege über diesen Gegner zählen beim Totengräber {1}-fach.",
+			"Bound": "Gebunden an {0} ({1}/{2} Ladungen übrig)",
+			"Unbound": "Kein Gegner gebunden",
+			"NoEnemy": "Kein geeigneter Gegner im Umkreis von {0} Blöcken"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "Totengräber",
+			"Bestiary": "Er kümmert sich um die Toten und verwahrt ihre Hinterlassenschaften. Jeder Gegner, den du unter die Erde bringst, füllt seine Regale.",
+			"NoStock": "Noch nichts zu verkaufen. Erlege {0} Gegner derselben Art, dann findest du ihre Hinterlassenschaften bei mir.",
+			"NoStockProgress": "Für {1} habe ich {0} Striche auf der Liste. Noch {2}, dann verkaufe ich dir die Beute.",
+			"WritBound": "Deine Urkunde gilt für {0}. Noch {1} von {3} Ladungen. Jeder Sieg zählt {2}-fach.",
+			"NextPage": "Nächste Seite ({0}/{1})",
+			"Dialogue0": "Jede Leiche hinterlässt etwas. Ich sorge nur dafür, dass es in gute Hände kommt.",
+			"Dialogue1": "Seltene Schmuckstücke kosten mehr. Für manche brauchte es etliche Beerdigungen.",
+			"Dialogue2": "Kämpf weiter da draußen. Meine Regale füllen sich nicht von selbst.",
+			"Dialogue3": "Frag nicht, woher ich das habe. Du weißt es schon.",
+			"TownNPCMood": {
+				"Content": "Still wie eine Gruft. Genau mein Geschmack.",
+				"NoHome": "Selbst die Toten haben ein Dach. Such mir ein Haus.",
+				"FarFromHome": "Ich bin zu weit von meinem Grundstück entfernt.",
+				"LoveSpace": "Hier ist Platz. Genug für einen ganzen Friedhof.",
+				"DislikeCrowded": "Zu viele lebende Nachbarn für meinen Geschmack.",
+				"HateCrowded": "Hier ist mehr los als an Halloween auf dem Friedhof.",
+				"LikeNPC_Princess": "Ich mag {NPCName}.",
+				"Princess_LovesNPC": "Ich mag {NPCName}."
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "Laden und Freischaltungen",
+			"Headers": {
+				"Unlocking": "Freischaltung",
+				"Prices": "Preise",
+				"Shop": "Geschäft"
+			},
+			"KillsToUnlock": {
+				"Label": "Siege bis zum Verkauf der Beute",
+				"Tooltip": "So oft musst du einen Gegner laut Bestiarium besiegen, bevor der Totengräber seine Beute verkauft.\nDas Bestiarium der Welt zählt die Siege aller Spieler gemeinsam.\nNur der Bonus deiner Bestattungsurkunde gilt allein für dich."
+			},
+			"IncludeBossLoot": {
+				"Label": "Bossbeute verkaufen",
+				"Tooltip": "Verkauft auch Beute besiegter Bosse. In Experten- und Meisterwelten\nist das der Inhalt der Schatzbeutel. Bosse mit eigener Vorgabe weiter unten\nbleiben auch bei ausgeschalteter Option im Sortiment."
+			},
+			"BossKillsToUnlock": {
+				"Label": "Siege bis zum Verkauf der Bossbeute",
+				"Tooltip": "So oft musst du einen Boss besiegen, bis der Totengräber seine Beute verkauft.\nGilt auch für Bosse aus Mods."
+			},
+			"EnemyKillOverrides": {
+				"Label": "Siege für einzelne Gegner",
+				"Tooltip": "Lege für einen Gegner oder Boss eine eigene Anzahl statt der obigen Werte fest.\nBei 0 verkauft der Totengräber seine Beute nie."
+			},
+			"PriceMultiplier": {
+				"Label": "Preismultiplikator",
+				"Tooltip": "Multipliziert alle Preise. Bei 1 kostet gewöhnliche Beute den Normalwert,\nseltene bis zum Sechsfachen."
+			},
+			"BossPriceMultiplier": {
+				"Label": "Preismultiplikator für Bossbeute",
+				"Tooltip": "Zusätzlicher Faktor für reine Bossbeute, nach dem Preismultiplikator.\nBeute, die auch normale Gegner fallen lassen, bleibt unverändert."
+			},
+			"MinPriceSilver": {
+				"Label": "Mindestpreis (Silber)",
+				"Tooltip": "Kleinster Preis in Silber vor Multiplikator und Seltenheitsaufschlag."
+			},
+			"RarityMarkup": {
+				"Label": "Seltene Beute kostet mehr",
+				"Tooltip": "Bei Chancen unter 1 zu 10 steigt der Preis bis zum Sechsfachen.\nAusschalten, um nur den Gegenstandswert zu verwenden."
+			},
+			"SortOrder": {
+				"Label": "Ladensortierung",
+				"Tooltip": "Sortierung über alle Ladenseiten. Maßgeblich ist der tatsächliche Kaufpreis.",
+				"ItemId": "Gegenstands-ID",
+				"CheapestFirst": "Günstigste zuerst",
+				"MostExpensiveFirst": "Teuerste zuerst",
+				"RarestFirst": "Seltenste zuerst"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "Gegenstands-ID",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "Günstigste zuerst",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "Teuerste zuerst",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "Seltenste zuerst",
+				"Tooltip": ""
+			}
+		}
+	}
+}

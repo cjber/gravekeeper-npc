@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "2ba5b12d1afd548c2823d7222ab9db341c4f39aaa1fecc5d662c4c378c47ed02",
-  "source_commit": "bc95aa3dbc0ff70057d51072ee1d4a5d32fa1472",
+  "input_digest": "e36ddbaee6ef1568905bc09f011c54e2ab08abe0cab7c5e9ae113fe3530d920c",
+  "source_commit": "4414b776af5899e68b4c41f5692f6691c05a951e",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-23T01:29:59Z"
+    "finished_at": "2026-12-29T22:39:38Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T01:30:42Z",
+    "reviewer": "model:gpt-6",
+    "reviewed_at": "2026-12-29T22:40:21Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Hunt, shop, chat, progress, boss loot and settings are shown; settings no longer list Share kills"
+      "note": "The hunt, shop, Writ, paging, progress toward unlocking loot, boss stock and configuration are visible across six scenes."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "64a889952e555d94ff6fd50dc96847fbfc6da720f0c18803889664685a6db437",
+      "sha256": "c0c1f78c5956c8cf6ce6f62285467f4128dc636ab6ec3a64281e17d07565e535",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -29,15 +29,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Boss loot shop with an Eater's Bone price tooltip, readable over the cottage"
+      "note": "The Firecracker and 45 gold price sit at the right edge without obscuring the boss loot."
     },
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "d28610ee52fe6ef0391308b84af0bd3fe9d38ec014c51dac513ccf844543b056",
+      "sha256": "b4793462c6d84cca7f248cd247fd3fb3a8a22eea0e56cb26cde1024c26501f54",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -46,15 +45,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Dialogue with the second page button clear above the cottage"
+      "note": "The shop and next-page choices fit the dialogue."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "39575be8ee67fd82f98cc8ad147cac05530f8ce6049654f9385d35f9c0d58ceb",
+      "sha256": "c8b2d20037a14157939f345094a87f009d8b36eb97f23f3610ffdc21a3cee255",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,15 +61,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Shop and Unlocks settings page, all labels readable"
+      "note": "Thresholds and pricing options fit the settings panel."
     },
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "3e8bf1e8f70d12be3923148e0a304ef7028389d535f15dffa32f409b99c83c65",
+      "sha256": "fabf15a75af94582ea590e5624f134a0c53b9b9b7a6222d323e3b33cc55edafe",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,15 +77,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Marked zombies beside the Gravekeeper at dusk"
+      "note": "At dusk both marked zombies and the Gravekeeper stand out more clearly at thumbnail size than either dialogue scene."
     },
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "c2b1f9018507f1177683c57377ea781165080bf33da49c29d8befec2dce89d0c",
+      "sha256": "93975b8d2775d500f3edcde2779ff4de1e83b8788c904eac4c452a307ce66342",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -97,15 +93,14 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Progress line wraps cleanly in the dialogue box"
+      "note": "The closer framing shows seven Demon Eye kills and three remaining."
     },
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "e37adfeaa10bb951bd6e1ff70c1e3131d6f4fa1f945dcdc7d89e16a8539511de",
+      "sha256": "6c624a4d90e92803022fc22cf4dcb6a4f61a96fbeacca2101e2260a5364d6ebb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -114,19 +109,18 @@
         "LOOK-5": "pass",
         "LOOK-6": "pass",
         "LOOK-7": "pass",
-        "LOOK-8": "pass",
-        "LOOK-9": "pass"
+        "LOOK-8": "pass"
       },
-      "note": "Full shop page with the Writ of Burial tooltip"
+      "note": "The complete Writ tooltip sits below the stock."
     },
     {
       "path": "media/icon-400.png",
       "kind": "icon",
-      "sha256": "a7ddbe9da7b81ce689e68a318185dc3d7a09ab9a01f12a34959ed76db230c92c",
+      "sha256": "56565ead561d14016b72a84042847589f0adb903de8b7b81c0add4e6a6a24644",
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Gravekeeper head icon, unchanged"
+      "note": "The portrait has visible margin on all edges, distinct hat and shoulders."
     }
   ]
 }

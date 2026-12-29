@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "Certidão de Sepultamento",
+			"Tooltip": "Vincula o inimigo mais próximo em até {2} blocos, exceto chefes.\nAs próximas {0} baixas desse inimigo por você contam {1} vezes para o estoque do Coveiro.",
+			"Bound": "Vínculo com {0} ({1}/{2} cargas restantes)",
+			"Unbound": "Nenhum inimigo vinculado",
+			"NoEnemy": "Nenhum inimigo válido em até {0} blocos"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "Coveiro",
+			"Bestiary": "Cuida dos mortos e guarda o que deixam para trás. Cada inimigo que você manda para a cova abastece suas prateleiras.",
+			"NoStock": "Nada à venda ainda. Mate {0} inimigos do mesmo tipo e os pertences deles vão parar nas minhas prateleiras.",
+			"NoStockProgress": "Minha conta para {1} está em {0}. Mais {2} e poderei vender o saque.",
+			"WritBound": "Sua certidão está vinculada a {0}. Restam {1} de {3} cargas. Cada baixa conta {2} vezes.",
+			"NextPage": "Próxima página ({0}/{1})",
+			"Dialogue0": "Todo cadáver deixa alguma coisa. Só garanto que ela vá parar em boas mãos.",
+			"Dialogue1": "Bugigangas raras custam mais. Algumas só encontrei depois de muitos enterros.",
+			"Dialogue2": "Continue lutando por aí. Minhas prateleiras não se enchem sozinhas.",
+			"Dialogue3": "Não pergunte onde consegui isso. Você já sabe.",
+			"TownNPCMood": {
+				"Content": "Silêncio de uma cripta. Do jeito que eu gosto.",
+				"NoHome": "Até os mortos têm um teto. Arrume uma casa para mim.",
+				"FarFromHome": "Estou longe demais do meu terreno.",
+				"LoveSpace": "Quanto espaço! Cabe um cemitério inteiro aqui.",
+				"DislikeCrowded": "Vizinhos vivos demais para o meu gosto.",
+				"HateCrowded": "Esta cidade está mais cheia que um cemitério no Halloween.",
+				"LikeNPC_Princess": "Eu gosto de {NPCName}.",
+				"Princess_LovesNPC": "Eu gosto de {NPCName}."
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "Loja e desbloqueios",
+			"Headers": {
+				"Unlocking": "Desbloqueio",
+				"Prices": "Preços",
+				"Shop": "Loja"
+			},
+			"KillsToUnlock": {
+				"Label": "Baixas para vender o saque",
+				"Tooltip": "Baixas de um inimigo no Bestiário para o Coveiro vender o saque dele.\nO Bestiário do mundo soma as baixas de todos os jogadores para todos.\nSó o bônus da Certidão de Sepultamento é individual."
+			},
+			"IncludeBossLoot": {
+				"Label": "Vender saque de chefes",
+				"Tooltip": "Vende também o saque dos chefes derrotados. Em mundos Perito e Mestre,\nvende o conteúdo da Bolsa do Tesouro. Chefes com requisitos próprios abaixo\nsão incluídos mesmo com esta opção desativada."
+			},
+			"BossKillsToUnlock": {
+				"Label": "Vitórias para vender o saque de chefes",
+				"Tooltip": "Quantas vezes é preciso derrotar o chefe para o Coveiro vender seu saque.\nInclui chefes de mods."
+			},
+			"EnemyKillOverrides": {
+				"Label": "Baixas por inimigo",
+				"Tooltip": "Escolha um inimigo ou chefe e substitua os valores acima por um limite próprio.\nCom 0, o Coveiro nunca vende seu saque."
+			},
+			"PriceMultiplier": {
+				"Label": "Multiplicador de preço",
+				"Tooltip": "Multiplica todos os preços. Com 1, itens comuns custam o valor normal\ne os raros até 6 vezes esse valor."
+			},
+			"BossPriceMultiplier": {
+				"Label": "Multiplicador de preço do saque de chefes",
+				"Tooltip": "Fator extra além do multiplicador para o saque exclusivo de chefes.\nNão afeta itens que inimigos comuns também deixam."
+			},
+			"MinPriceSilver": {
+				"Label": "Preço mínimo (prata)",
+				"Tooltip": "Menor preço em prata antes do multiplicador e do acréscimo por raridade."
+			},
+			"RarityMarkup": {
+				"Label": "Saque raro custa mais",
+				"Tooltip": "Se a chance for menor que 1 em 10, o preço pode chegar a 6 vezes o valor.\nDesative para usar só o valor do item."
+			},
+			"SortOrder": {
+				"Label": "Ordem da loja",
+				"Tooltip": "Ordem dos itens em todas as páginas. O preço usado é o que você paga.",
+				"ItemId": "ID do item",
+				"CheapestFirst": "Mais baratos primeiro",
+				"MostExpensiveFirst": "Mais caros primeiro",
+				"RarestFirst": "Mais raros primeiro"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "ID do item",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "Mais baratos primeiro",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "Mais caros primeiro",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "Mais raros primeiro",
+				"Tooltip": ""
+			}
+		}
+	}
+}

@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "Acta de entierro",
+			"Tooltip": "Vincula al enemigo más cercano en un radio de {2} bloques, salvo jefes.\nTus próximas {0} bajas de ese enemigo cuentan ×{1} para el surtido del sepulturero.",
+			"Bound": "Vínculo con {0} (quedan {1}/{2} cargas)",
+			"Unbound": "Sin enemigo vinculado",
+			"NoEnemy": "No hay enemigos válidos en un radio de {0} bloques"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "Sepulturero",
+			"Bestiary": "Cuida de los muertos y guarda lo que dejan. Cada enemigo que mandas a la tumba amplía su surtido.",
+			"NoStock": "Aún no tengo nada. Mata a {0} enemigos del mismo tipo y verás sus pertenencias en mis estantes.",
+			"NoStockProgress": "Llevo {0} bajas de {1}. Con {2} más podré venderte su botín.",
+			"WritBound": "Tu acta está vinculada a {0}. Quedan {1} de {3} cargas. Cada baja cuenta {2} veces.",
+			"NextPage": "Página siguiente ({0}/{1})",
+			"Dialogue0": "Todo cadáver deja algo. Yo solo le busco un buen hogar.",
+			"Dialogue1": "Las baratijas raras cuestan más. Para encontrar algunas hicieron falta muchos entierros.",
+			"Dialogue2": "Sigue luchando ahí fuera. Mis estantes no se llenan solos.",
+			"Dialogue3": "No preguntes de dónde lo saqué. Ya lo sabes.",
+			"TownNPCMood": {
+				"Content": "Silencioso como una cripta. Así me gusta.",
+				"NoHome": "Hasta los muertos tienen techo. Búscame una casa.",
+				"FarFromHome": "Estoy demasiado lejos de mi parcela.",
+				"LoveSpace": "Cuánto espacio. Aquí cabe un cementerio entero.",
+				"DislikeCrowded": "Demasiados vecinos vivos para mi gusto.",
+				"HateCrowded": "Hay más gente aquí que en un cementerio en Halloween.",
+				"LikeNPC_Princess": "Me gusta {NPCName}.",
+				"Princess_LovesNPC": "Me gusta {NPCName}."
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "Tienda y desbloqueos",
+			"Headers": {
+				"Unlocking": "Desbloqueo",
+				"Prices": "Precios",
+				"Shop": "Tienda"
+			},
+			"KillsToUnlock": {
+				"Label": "Bajas para vender el botín",
+				"Tooltip": "Bajas de un enemigo en el bestiario para que el sepulturero venda su botín.\nEl bestiario del mundo suma las bajas de todos los jugadores para todos.\nSolo el crédito del acta de entierro es personal."
+			},
+			"IncludeBossLoot": {
+				"Label": "Vender botín de jefes",
+				"Tooltip": "Vende también el botín de jefes derrotados. En mundos experto y maestro\nse vende el contenido de la bolsa del tesoro. Los jefes con un requisito propio\nmás abajo se incluyen aunque desactives esta opción."
+			},
+			"BossKillsToUnlock": {
+				"Label": "Victorias para vender el botín de jefes",
+				"Tooltip": "Veces que debes derrotar a un jefe para que el sepulturero venda su botín.\nIncluye jefes de mods."
+			},
+			"EnemyKillOverrides": {
+				"Label": "Bajas por enemigo",
+				"Tooltip": "Elige un enemigo o jefe y sustituye los valores anteriores por su propio requisito.\nCon 0, el sepulturero nunca venderá su botín."
+			},
+			"PriceMultiplier": {
+				"Label": "Multiplicador de precio",
+				"Tooltip": "Multiplica todos los precios. Con 1, el botín común cuesta su valor normal\ny el raro hasta 6 veces más."
+			},
+			"BossPriceMultiplier": {
+				"Label": "Multiplicador de precio del botín de jefes",
+				"Tooltip": "Factor adicional tras el multiplicador para el botín exclusivo de jefes.\nNo afecta a objetos que también sueltan enemigos normales."
+			},
+			"MinPriceSilver": {
+				"Label": "Precio mínimo (plata)",
+				"Tooltip": "Precio mínimo en plata antes del multiplicador y del recargo por rareza."
+			},
+			"RarityMarkup": {
+				"Label": "El botín raro cuesta más",
+				"Tooltip": "Si la probabilidad es inferior a 1 entre 10, el precio sube hasta 6 veces.\nDesactívalo para usar solo el valor del objeto."
+			},
+			"SortOrder": {
+				"Label": "Orden de la tienda",
+				"Tooltip": "Orden de los objetos en todas las páginas. Se usa el precio que pagas.",
+				"ItemId": "ID de objeto",
+				"CheapestFirst": "Más baratos primero",
+				"MostExpensiveFirst": "Más caros primero",
+				"RarestFirst": "Más raros primero"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "ID de objeto",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "Más baratos primero",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "Más caros primero",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "Más raros primero",
+				"Tooltip": ""
+			}
+		}
+	}
+}

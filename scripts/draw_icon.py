@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Draw the mod icons from the Gravekeeper's hand-placed pixel art on a plain background.
 
-The 40 by 40 portrait grid uses the same palette as scripts/draw_sprites.py and is scaled by whole
-numbers only: x2 for the 80 px mod icon and x10 for the 400 px store icon. The 30 px icon is the
-24 px head sprite centred on the same flat background. Run from the repository root:
+The 40 by 40 portrait uses the palette from scripts/draw_sprites.py. The 80 px mod icon doubles
+each pixel to fill the slot. The store icon adds five pixels of margin on each side before scaling
+by eight to 400 px. The 30 px icon centres the 24 px head on the same background.
 python3 scripts/draw_icon.py
 """
 from PIL import Image
@@ -81,10 +81,9 @@ def main() -> None:
     stamp(portrait, 0, 28, COAT)
     stamp(portrait, 0, 0, PORTRAIT_HEAD)
 
-    icon = on_background(portrait, 40)
-    icon.resize((80, 80), Image.NEAREST).save(ROOT / "GravekeeperNPC" / "icon.png")
+    on_background(portrait, 40).resize((80, 80), Image.NEAREST).save(ROOT / "GravekeeperNPC" / "icon.png")
     (ROOT / "media").mkdir(exist_ok=True)
-    icon.resize((400, 400), Image.NEAREST).save(ROOT / "media" / "icon-400.png")
+    on_background(portrait, 50).resize((400, 400), Image.NEAREST).save(ROOT / "media" / "icon-400.png")
 
     head = Image.new("RGBA", (24, 24), (0, 0, 0, 0))
     stamp(head, 0, 0, HEAD_ICON)
