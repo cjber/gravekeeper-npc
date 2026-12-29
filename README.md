@@ -73,6 +73,10 @@ Settings > Mod Configuration > Gravekeeper NPC.
 | Rare drops cost more | On | On or off | Adds a markup for drops rarer than 1 in 10. |
 | Shop order | Item ID | Item ID, cheapest first, most expensive first, rarest first | Order of the stock across shop pages. |
 
+## Languages
+
+The mod is available in English, French, German, Italian, Polish, Brazilian Portuguese, Russian, Simplified Chinese and Spanish. All languages except English are machine translated. Corrections are welcome.
+
 ## Compatibility
 
 Requires tModLoader for Terraria 1.4.4. Works in single player and multiplayer. In multiplayer the settings come from the server. The shop reads the world's Bestiary, which is stored with the world and synced to every client, so the shop is shared by everyone in the world. The one exception is Writ of Burial credit, which counts only for the player who holds the writ. Works with modded enemies and bosses: the Gravekeeper reads their Bestiary entries and drop rules, including modded treasure bags.

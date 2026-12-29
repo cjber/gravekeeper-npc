@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "Acte d’inhumation",
+			"Tooltip": "Lie l’ennemi le plus proche dans un rayon de {2} blocs, hors boss.\nVos {0} prochaines victoires sur cet ennemi comptent {1} fois pour le stock du fossoyeur.",
+			"Bound": "Lien avec {0} ({1}/{2} charges restantes)",
+			"Unbound": "Aucun ennemi lié",
+			"NoEnemy": "Aucun ennemi valide dans un rayon de {0} blocs"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "Fossoyeur",
+			"Bestiary": "Il veille sur les morts et garde ce qu’ils laissent. Chaque ennemi que vous enterrez garnit ses étagères.",
+			"NoStock": "Rien à vendre pour le moment. Tuez {0} ennemis du même type et leurs affaires garniront mes étagères.",
+			"NoStockProgress": "J’en suis à {0} pour {1}. Encore {2} et je pourrai vous vendre son butin.",
+			"WritBound": "Votre acte est lié à {0}. Il reste {1} charges sur {3}. Chaque victoire compte {2} fois.",
+			"NextPage": "Page suivante ({0}/{1})",
+			"Dialogue0": "Chaque cadavre laisse quelque chose. Je veille juste à ce que ça tombe entre de bonnes mains.",
+			"Dialogue1": "Les bibelots rares coûtent plus cher. Il m’a fallu bien des enterrements pour en dénicher certains.",
+			"Dialogue2": "Continuez à vous battre. Mes étagères ne se remplissent pas toutes seules.",
+			"Dialogue3": "Ne me demandez pas d’où ça vient. Vous le savez déjà.",
+			"TownNPCMood": {
+				"Content": "Calme comme une crypte. Tout ce que j’aime.",
+				"NoHome": "Même les morts ont un toit. Trouvez-moi une maison.",
+				"FarFromHome": "Je suis trop loin de ma parcelle.",
+				"LoveSpace": "Que de place ! De quoi faire tout un cimetière.",
+				"DislikeCrowded": "Trop de voisins vivants à mon goût.",
+				"HateCrowded": "Cette ville est plus bondée qu’un cimetière à Halloween.",
+				"LikeNPC_Princess": "J'aime bien {NPCName}.",
+				"Princess_LovesNPC": "J'aime bien {NPCName}."
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "Boutique et déblocages",
+			"Headers": {
+				"Unlocking": "Déblocage",
+				"Prices": "Prix",
+				"Shop": "Boutique"
+			},
+			"KillsToUnlock": {
+				"Label": "Ennemis à tuer avant la vente",
+				"Tooltip": "Nombre de victimes d’un type au bestiaire pour que le fossoyeur vende son butin.\nLe bestiaire du monde cumule les victoires de tous les joueurs au profit de tous.\nSeul le bonus de votre acte d’inhumation est personnel."
+			},
+			"IncludeBossLoot": {
+				"Label": "Vendre le butin des boss",
+				"Tooltip": "Vend aussi le butin des boss vaincus. Dans les mondes expert et maître,\nil s’agit du contenu du sac de trésors. Le butin des boss configurés séparément\nci-dessous reste en vente même si cette option est désactivée."
+			},
+			"BossKillsToUnlock": {
+				"Label": "Victoires avant la vente du butin des boss",
+				"Tooltip": "Nombre de victoires sur un boss pour que le fossoyeur vende son butin.\nInclut les boss des mods."
+			},
+			"EnemyKillOverrides": {
+				"Label": "Seuils par ennemi",
+				"Tooltip": "Choisissez un ennemi ou boss et remplacez les seuils ci-dessus par le sien.\nÀ 0, le fossoyeur ne vend jamais son butin."
+			},
+			"PriceMultiplier": {
+				"Label": "Multiplicateur de prix",
+				"Tooltip": "Multiplie tous les prix. À 1, le butin courant coûte sa valeur habituelle,\nle plus rare jusqu’à 6 fois cette valeur."
+			},
+			"BossPriceMultiplier": {
+				"Label": "Multiplicateur de prix du butin des boss",
+				"Tooltip": "Facteur ajouté au multiplicateur pour le butin exclusif aux boss.\nLes objets également obtenus sur des ennemis ordinaires restent inchangés."
+			},
+			"MinPriceSilver": {
+				"Label": "Prix minimal (argent)",
+				"Tooltip": "Prix plancher en argent avant multiplicateur et majoration de rareté."
+			},
+			"RarityMarkup": {
+				"Label": "Butin rare plus cher",
+				"Tooltip": "Si les chances sont inférieures à 1 sur 10, le prix peut être multiplié par 6.\nDésactivez pour utiliser uniquement la valeur de l’objet."
+			},
+			"SortOrder": {
+				"Label": "Tri de la boutique",
+				"Tooltip": "Tri des objets sur toutes les pages. Le prix utilisé est celui que vous payez.",
+				"ItemId": "ID d’objet",
+				"CheapestFirst": "Prix croissant",
+				"MostExpensiveFirst": "Prix décroissant",
+				"RarestFirst": "Plus rares en premier"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "ID d’objet",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "Prix croissant",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "Prix décroissant",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "Plus rares en premier",
+				"Tooltip": ""
+			}
+		}
+	}
+}

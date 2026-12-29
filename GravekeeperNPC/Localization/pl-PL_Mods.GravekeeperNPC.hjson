@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "Akt pochówku",
+			"Tooltip": "Wiąże najbliższego wroga w promieniu {2} bloków, z wyjątkiem bossów.\nKolejne zabójstwa tego wroga ({0}) liczą się {1} razy do zapasów grabarza.",
+			"Bound": "Powiązano z: {0} (pozostało {1}/{2} ładunków)",
+			"Unbound": "Brak powiązanego wroga",
+			"NoEnemy": "Brak odpowiedniego wroga w promieniu {0} bloków"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "Grabarz",
+			"Bestiary": "Dba o zmarłych i zbiera to, co po sobie zostawiają. Każdy wróg, którego poślesz do grobu, uzupełnia jego zapasy.",
+			"NoStock": "Na razie nic nie sprzedaję. Zabij {0} wrogów jednego rodzaju, a ich dobytek trafi na moje półki.",
+			"NoStockProgress": "Na mojej liście przy {1} widnieje {0} kresek. Jeszcze {2} i sprzedam ci łupy.",
+			"WritBound": "Twój akt dotyczy: {0}. Pozostało {1} z {3} ładunków. Każde zabójstwo liczy się {2} razy.",
+			"NextPage": "Następna strona ({0}/{1})",
+			"Dialogue0": "Każdy trup coś po sobie zostawia. Ja tylko pilnuję, by trafiło to w dobre ręce.",
+			"Dialogue1": "Rzadkie błyskotki kosztują więcej. Żeby znaleźć niektóre z nich, musiałem wyprawić mnóstwo pogrzebów.",
+			"Dialogue2": "Walcz dalej. Moje półki same się nie zapełnią.",
+			"Dialogue3": "Nie pytaj, skąd to mam. Dobrze wiesz.",
+			"TownNPCMood": {
+				"Content": "Cicho jak w grobowcu. Tak lubię.",
+				"NoHome": "Nawet zmarli mają dach nad głową. Znajdź mi dom.",
+				"FarFromHome": "Jestem za daleko od swojej działki.",
+				"LoveSpace": "Ale tu miejsca. Zmieściłby się cały cmentarz.",
+				"DislikeCrowded": "Za dużo żywych sąsiadów jak na mój gust.",
+				"HateCrowded": "Tu większy tłok niż na cmentarzu w Halloween.",
+				"LikeNPC_Princess": "{NPCName} to ktoś, kogo lubię.",
+				"Princess_LovesNPC": "{NPCName} to ktoś, kogo lubię."
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "Sklep i odblokowywanie",
+			"Headers": {
+				"Unlocking": "Odblokowywanie",
+				"Prices": "Ceny",
+				"Shop": "Sklep"
+			},
+			"KillsToUnlock": {
+				"Label": "Zabójstwa potrzebne do sprzedaży łupów",
+				"Tooltip": "Liczba zabójstw wroga w bestiariuszu, po której grabarz sprzedaje jego łupy.\nBestiariusz świata sumuje zabójstwa wszystkich graczy dla każdego z nich.\nTylko premia z aktu pochówku jest osobista."
+			},
+			"IncludeBossLoot": {
+				"Label": "Sprzedawaj łupy z bossów",
+				"Tooltip": "Dodaje łupy z pokonanych bossów. W światach eksperckich i mistrzowskich\nsprzedaje zawartość torby skarbów. Bossowie z własnym progiem poniżej\nsą uwzględniani nawet po wyłączeniu tej opcji."
+			},
+			"BossKillsToUnlock": {
+				"Label": "Zwycięstwa wymagane do sprzedaży łupów z bossa",
+				"Tooltip": "Ile razy trzeba pokonać bossa, zanim grabarz sprzeda jego łupy.\nDotyczy też bossów z modów."
+			},
+			"EnemyKillOverrides": {
+				"Label": "Zabójstwa konkretnych wrogów",
+				"Tooltip": "Wybierz wroga lub bossa i ustaw własny próg zamiast powyższych wartości.\nPrzy 0 grabarz nigdy nie sprzedaje jego łupów."
+			},
+			"PriceMultiplier": {
+				"Label": "Mnożnik cen",
+				"Tooltip": "Mnoży wszystkie ceny. Przy 1 zwykłe łupy kosztują tyle, ile są warte,\na rzadkie nawet 6 razy tyle."
+			},
+			"BossPriceMultiplier": {
+				"Label": "Mnożnik cen łupów z bossów",
+				"Tooltip": "Dodatkowy mnożnik po mnożniku cen, tylko dla łupów wyłącznie z bossów.\nNie dotyczy przedmiotów wypadających też ze zwykłych wrogów."
+			},
+			"MinPriceSilver": {
+				"Label": "Cena minimalna (srebro)",
+				"Tooltip": "Najniższa cena w srebrze przed mnożnikiem i dopłatą za rzadkość."
+			},
+			"RarityMarkup": {
+				"Label": "Rzadkie łupy kosztują więcej",
+				"Tooltip": "Przy szansie poniżej 1 na 10 cena rośnie nawet sześciokrotnie.\nWyłącz, aby brać pod uwagę tylko wartość przedmiotu."
+			},
+			"SortOrder": {
+				"Label": "Kolejność w sklepie",
+				"Tooltip": "Sortowanie na wszystkich stronach sklepu według faktycznej ceny zakupu lub innej wybranej cechy.",
+				"ItemId": "ID przedmiotu",
+				"CheapestFirst": "Najtańsze najpierw",
+				"MostExpensiveFirst": "Najdroższe najpierw",
+				"RarestFirst": "Najrzadsze najpierw"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "ID przedmiotu",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "Najtańsze najpierw",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "Najdroższe najpierw",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "Najrzadsze najpierw",
+				"Tooltip": ""
+			}
+		}
+	}
+}

@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "安葬文书",
+			"Tooltip": "绑定{2}格内最近的非Boss敌怪。\n接下来你每击杀一次该敌怪，守墓人进货时按{1}次计算，共生效{0}次。",
+			"Bound": "已绑定{0}（剩余{1}/{2}次）",
+			"Unbound": "未绑定敌怪",
+			"NoEnemy": "{0}格内没有可绑定的敌怪"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "守墓人",
+			"Bestiary": "他照料死者，保管遗物。你每送走一个敌怪，他的货架就充实一分。",
+			"NoStock": "现在还没货。随便挑一种敌怪，干掉{0}个，我的货架上就有它们的遗物了。",
+			"NoStockProgress": "{1}我记了{0}个。再干掉{2}个，我就能卖它的掉落物了。",
+			"WritBound": "文书绑定了{0}，还剩{1}/{3}次。每杀一个算{2}个。",
+			"NextPage": "下一页（{0}/{1}）",
+			"Dialogue0": "每具尸体都会留下点什么。我只是帮这些东西找个好归宿。",
+			"Dialogue1": "稀罕玩意儿得贵些。有的办了好多场葬礼才碰上一件。",
+			"Dialogue2": "接着出去打吧。我的货架可不会自己上货。",
+			"Dialogue3": "别问我哪儿弄来的。你心里清楚。",
+			"TownNPCMood": {
+				"Content": "静得像座墓穴。正合我意。",
+				"NoHome": "连死人都有个遮风挡雨的地方。给我找间房吧。",
+				"FarFromHome": "离我的墓地太远了。",
+				"LoveSpace": "这儿真宽敞。够建一整座墓园了。",
+				"DislikeCrowded": "对我来说，活邻居多了点。",
+				"HateCrowded": "这镇子比万圣节的墓园还挤。",
+				"LikeNPC_Princess": "我喜欢{NPCName}。",
+				"Princess_LovesNPC": "我喜欢{NPCName}。"
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "商店与解锁",
+			"Headers": {
+				"Unlocking": "解锁条件",
+				"Prices": "价格",
+				"Shop": "商店"
+			},
+			"KillsToUnlock": {
+				"Label": "出售掉落物所需击杀数",
+				"Tooltip": "图鉴中该敌怪的击杀数达到此值后，守墓人便会出售其掉落物。\n世界图鉴会汇总所有玩家的击杀数，所有人共享。\n只有安葬文书的加成归个人所有。"
+			},
+			"IncludeBossLoot": {
+				"Label": "出售Boss掉落物",
+				"Tooltip": "也出售已击败Boss的掉落物。在专家和大师世界中，\n出售的是宝藏袋里的物品。下方单独设置击杀数的Boss\n即使关闭此选项也会出售其掉落物。"
+			},
+			"BossKillsToUnlock": {
+				"Label": "出售Boss掉落物所需击败次数",
+				"Tooltip": "击败Boss达到此次数后，守墓人便出售其掉落物。\n模组Boss也适用。"
+			},
+			"EnemyKillOverrides": {
+				"Label": "指定敌怪击杀数",
+				"Tooltip": "选择敌怪或Boss并单独指定击杀数，覆盖以上设置。\n设为0则守墓人永不出售其掉落物。"
+			},
+			"PriceMultiplier": {
+				"Label": "价格倍率",
+				"Tooltip": "调整所有价格。设为1时，普通掉落物按原价出售，\n稀有掉落物最高可达原价的6倍。"
+			},
+			"BossPriceMultiplier": {
+				"Label": "Boss掉落物价格倍率",
+				"Tooltip": "在价格倍率基础上，对Boss专属掉落物再乘以此倍率。\n普通敌怪也会掉落的物品不受影响。"
+			},
+			"MinPriceSilver": {
+				"Label": "最低价（银币）",
+				"Tooltip": "应用倍率和稀有度加价前的最低银币价格。"
+			},
+			"RarityMarkup": {
+				"Label": "稀有掉落物加价",
+				"Tooltip": "掉落率低于十分之一的物品加价，最高为原价的6倍。\n关闭后只按物品价值定价。"
+			},
+			"SortOrder": {
+				"Label": "商店排序",
+				"Tooltip": "设置整个商店的物品排序方式。按价格排序时使用实际购买价。",
+				"ItemId": "物品ID",
+				"CheapestFirst": "价格从低到高",
+				"MostExpensiveFirst": "价格从高到低",
+				"RarestFirst": "最稀有优先"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "物品ID",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "价格从低到高",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "价格从高到低",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "最稀有优先",
+				"Tooltip": ""
+			}
+		}
+	}
+}

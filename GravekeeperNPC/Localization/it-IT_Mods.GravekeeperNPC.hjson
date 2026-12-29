@@ -1,0 +1,104 @@
+{
+	"Items": {
+		"WritOfBurial": {
+			"DisplayName": "Atto di sepoltura",
+			"Tooltip": "Vincola il nemico più vicino entro {2} blocchi, esclusi i boss.\nLe prossime {0} uccisioni di quel nemico valgono {1} volte tanto per le scorte del becchino.",
+			"Bound": "Legame con {0} ({1}/{2} cariche rimaste)",
+			"Unbound": "Nessun nemico vincolato",
+			"NoEnemy": "Nessun nemico valido entro {0} blocchi"
+		}
+	},
+	"NPCs": {
+		"Gravekeeper": {
+			"DisplayName": "Becchino",
+			"Bestiary": "Si occupa dei morti e conserva ciò che lasciano. Ogni nemico che mandi sottoterra riempie i suoi scaffali.",
+			"NoStock": "Niente da vendere per ora. Uccidi {0} nemici dello stesso tipo e troverai i loro averi sui miei scaffali.",
+			"NoStockProgress": "Per {1} sono a quota {0}. Ancora {2} e potrò venderti il bottino.",
+			"WritBound": "Il tuo atto è vincolato a {0}. Restano {1} cariche su {3}. Ogni uccisione vale {2} volte tanto.",
+			"NextPage": "Pagina successiva ({0}/{1})",
+			"Dialogue0": "Ogni cadavere lascia qualcosa. Io mi limito a trovare qualcuno che ne abbia cura.",
+			"Dialogue1": "I ninnoli rari costano di più. Per trovarne certi ci sono voluti parecchi funerali.",
+			"Dialogue2": "Continua a combattere là fuori. I miei scaffali non si riempiono da soli.",
+			"Dialogue3": "Non chiedermi dove l’ho preso. Lo sai già.",
+			"TownNPCMood": {
+				"Content": "Silenzioso come una cripta. Proprio come piace a me.",
+				"NoHome": "Persino i morti hanno un tetto. Trovami una casa.",
+				"FarFromHome": "Sono troppo lontano dal mio terreno.",
+				"LoveSpace": "Quanto spazio! Ci starebbe un intero cimitero.",
+				"DislikeCrowded": "Troppi vicini vivi per i miei gusti.",
+				"HateCrowded": "Qui c’è più gente che al cimitero ad Halloween.",
+				"LikeNPC_Princess": "Mi piace {NPCName}.",
+				"Princess_LovesNPC": "Mi piace {NPCName}."
+			}
+		}
+	},
+	"Configs": {
+		"GravekeeperConfig": {
+			"DisplayName": "Negozio e sblocchi",
+			"Headers": {
+				"Unlocking": "Sblocco",
+				"Prices": "Prezzi",
+				"Shop": "Negozio"
+			},
+			"KillsToUnlock": {
+				"Label": "Uccisioni per vendere il bottino",
+				"Tooltip": "Uccisioni nel bestiario necessarie perché il becchino venda il bottino di un nemico.\nIl bestiario del mondo somma le uccisioni di tutti a beneficio di tutti.\nSolo il bonus dell’atto di sepoltura è personale."
+			},
+			"IncludeBossLoot": {
+				"Label": "Vendi bottino dei boss",
+				"Tooltip": "Vende anche il bottino dei boss sconfitti. Nei mondi esperto e maestro\nvende il contenuto della borsa del tesoro. I boss con requisiti specifici\nqui sotto sono inclusi anche se disattivi questa opzione."
+			},
+			"BossKillsToUnlock": {
+				"Label": "Vittorie per vendere il bottino dei boss",
+				"Tooltip": "Vittorie su un boss necessarie perché il becchino venda il suo bottino.\nVale anche per i boss delle mod."
+			},
+			"EnemyKillOverrides": {
+				"Label": "Uccisioni per singolo nemico",
+				"Tooltip": "Scegli un nemico o boss e sostituisci i valori sopra con una soglia dedicata.\nCon 0 il becchino non vende mai il suo bottino."
+			},
+			"PriceMultiplier": {
+				"Label": "Moltiplicatore prezzi",
+				"Tooltip": "Moltiplica tutti i prezzi. A 1, il bottino comune costa il valore normale,\nquello raro fino a 6 volte tanto."
+			},
+			"BossPriceMultiplier": {
+				"Label": "Moltiplicatore prezzi bottino dei boss",
+				"Tooltip": "Fattore aggiuntivo oltre al moltiplicatore per il bottino esclusivo dei boss.\nNon si applica agli oggetti lasciati anche dai nemici comuni."
+			},
+			"MinPriceSilver": {
+				"Label": "Prezzo minimo (argento)",
+				"Tooltip": "Prezzo minimo in argento prima del moltiplicatore e del rincaro per rarità."
+			},
+			"RarityMarkup": {
+				"Label": "Bottino raro più costoso",
+				"Tooltip": "Con probabilità sotto 1 su 10 il prezzo sale fino a 6 volte tanto.\nDisattiva per usare solo il valore dell’oggetto."
+			},
+			"SortOrder": {
+				"Label": "Ordine del negozio",
+				"Tooltip": "Ordine degli oggetti fra le pagine. Conta il prezzo che paghi.",
+				"ItemId": "ID oggetto",
+				"CheapestFirst": "Prima i meno cari",
+				"MostExpensiveFirst": "Prima i più cari",
+				"RarestFirst": "Prima i più rari"
+			}
+		},
+		"StockSort": {
+			"Tooltip": "",
+			"ItemId": {
+				"Label": "ID oggetto",
+				"Tooltip": ""
+			},
+			"CheapestFirst": {
+				"Label": "Prima i meno cari",
+				"Tooltip": ""
+			},
+			"MostExpensiveFirst": {
+				"Label": "Prima i più cari",
+				"Tooltip": ""
+			},
+			"RarestFirst": {
+				"Label": "Prima i più rari",
+				"Tooltip": ""
+			}
+		}
+	}
+}
