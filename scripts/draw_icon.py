@@ -81,7 +81,7 @@ def main() -> None:
     stamp(portrait, 0, 28, COAT)
     stamp(portrait, 0, 0, PORTRAIT_HEAD)
 
-    icon = on_background(portrait, 40)
+    icon = on_background(portrait, 50)
     icon.resize((80, 80), Image.NEAREST).save(ROOT / "GravekeeperNPC" / "icon.png")
     (ROOT / "media").mkdir(exist_ok=True)
     icon.resize((400, 400), Image.NEAREST).save(ROOT / "media" / "icon-400.png")

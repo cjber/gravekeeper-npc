@@ -251,7 +251,8 @@ public class CaptureSystem : ModSystem
         else if (index == 2)
         {
             SeedProgressBestiary();
-            Frame(midX, 2f, 0.83f);
+            ambientTime = 43000.0;
+            Frame(midX + 20f, 3f, 0.78f);
         }
         else if (index == 3)
         {
@@ -380,14 +381,16 @@ public class CaptureSystem : ModSystem
         if (phase == 1)
         {
             // Shop slots are drawn under the inventory at a 0.755 scale: ten columns, four visible rows.
-            // The first shop shot hovers the Writ of Burial in the last slot; the boss shot hovers the first item.
-            int slot = shotIndex == 0 ? 39 : 0;
+            // Keep the tooltip below the stock, even on partly filled boss pages.
+            Item[] items = Main.instance.shop[Main.npcShop].item;
+            int slot = Array.FindLastIndex(items, 39, 40, item => item is { IsAir: false });
+            if (slot < 0)
+                throw new InvalidOperationException("No stock in the visible shop slots.");
             int col = slot % 10;
             int row = slot / 10;
             int x = (int)(73f + col * 56f * 0.755f + 20f);
             int y = (int)(Main.instance.invBottom + row * 56f * 0.755f + 20f);
             SetMouse(x, y);
-            Item[] items = Main.instance.shop[Main.npcShop].item;
             int firstType = items[slot] != null ? items[slot].type : ItemID.None;
             if (timer > 15 && Main.HoverItem.type > ItemID.None && Main.HoverItem.shopCustomPrice > 0)
             {
