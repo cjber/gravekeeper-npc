@@ -259,7 +259,7 @@ public class CaptureSystem : ModSystem
             SeedBossBestiary();
             SetConfig("SortOrder", "MostExpensiveFirst");
             SetConfig("IncludeBossLoot", true);
-            Frame(midX - 50f, 2f, 0.83f);
+            Frame(midX - 60f, 2.6f, 0.78f);
         }
         else if (index == LeadShot)
         {
@@ -381,11 +381,11 @@ public class CaptureSystem : ModSystem
         if (phase == 1)
         {
             // Shop slots are drawn under the inventory at a 0.755 scale: ten columns, four visible rows.
-            // Keep the tooltip below the stock, even on partly filled boss pages.
+            // The last slot holds the Writ. Hover the right edge of the first row for a boss drop.
             Item[] items = Main.instance.shop[Main.npcShop].item;
-            int slot = Array.FindLastIndex(items, 39, 40, item => item is { IsAir: false });
-            if (slot < 0)
-                throw new InvalidOperationException("No stock in the visible shop slots.");
+            int slot = shotIndex == 0 ? 39 : 9;
+            if (items[slot] is not { IsAir: false })
+                throw new InvalidOperationException("Expected stock in the highlighted shop slot.");
             int col = slot % 10;
             int row = slot / 10;
             int x = (int)(73f + col * 56f * 0.755f + 20f);
