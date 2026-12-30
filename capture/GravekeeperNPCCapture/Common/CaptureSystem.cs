@@ -74,6 +74,8 @@ public class CaptureSystem : ModSystem
     {
     }
 
+    private static Vector2 HideThickCursor(On_Main.orig_DrawThickCursor orig, bool smart) => Vector2.Zero;
+
     private static void HideCursorLayer(On_Main.orig_DrawInterface_36_Cursor orig)
     {
     }
@@ -90,6 +92,7 @@ public class CaptureSystem : ModSystem
         Directory.CreateDirectory(captureDir);
         Main.OnPostDraw += OnPostDraw;
         On_Main.DrawCursor += HideCursor;
+        On_Main.DrawThickCursor += HideThickCursor;
         On_Main.DrawInterface_36_Cursor += HideCursorLayer;
         Mod.Logger.Info($"{Prefix} START dir={captureDir}");
     }
@@ -100,6 +103,7 @@ public class CaptureSystem : ModSystem
         {
             Main.OnPostDraw -= OnPostDraw;
             On_Main.DrawCursor -= HideCursor;
+            On_Main.DrawThickCursor -= HideThickCursor;
             On_Main.DrawInterface_36_Cursor -= HideCursorLayer;
         }
         active = false;
