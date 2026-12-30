@@ -1,16 +1,16 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "e36ddbaee6ef1568905bc09f011c54e2ab08abe0cab7c5e9ae113fe3530d920c",
-  "source_commit": "4414b776af5899e68b4c41f5692f6691c05a951e",
+  "input_digest": "39c441f6a094fca0093a19a1c43047a9ca477202b37504001febcfadd8cf12a9",
+  "source_commit": "f4313781645f4be5531f85807b887979a6207ad7",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-29T22:39:38Z"
+    "finished_at": "2026-12-30T19:49:10Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-29T22:40:21Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-30T19:51:33Z",
     "coverage": {
       "verdict": "pass",
       "note": "The hunt, shop, Writ, paging, progress toward unlocking loot, boss stock and configuration are visible across six scenes."
@@ -20,7 +20,7 @@
     {
       "path": "docs/screenshots/boss.png",
       "kind": "capture",
-      "sha256": "c0c1f78c5956c8cf6ce6f62285467f4128dc636ab6ec3a64281e17d07565e535",
+      "sha256": "2993f8e0a33c5f09388ce6dd1cb510c9c1c07ac26fbdaa58714f1116afa77868",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -31,12 +31,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The Firecracker and 45 gold price sit at the right edge without obscuring the boss loot."
+      "note": "Boss stock in the Gravekeeper's shop with the Firecracker tooltip; no cursor."
     },
     {
       "path": "docs/screenshots/chat.png",
       "kind": "capture",
-      "sha256": "b4793462c6d84cca7f248cd247fd3fb3a8a22eea0e56cb26cde1024c26501f54",
+      "sha256": "0d7c327606e6a2a114ce089d45295b323eb6218c2cb8b3f4e7e0b50dcbccf925",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The shop and next-page choices fit the dialogue."
+      "note": "Gravekeeper chat line about rare prices with the next-page button, beside the house and graves."
     },
     {
       "path": "docs/screenshots/config.png",
       "kind": "capture",
-      "sha256": "c8b2d20037a14157939f345094a87f009d8b36eb97f23f3610ffdc21a3cee255",
+      "sha256": "c4d2b2671ecf043313fe65120fca45428e7c21dbc29e24561c851dbdb26b2677",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Thresholds and pricing options fit the settings panel."
+      "note": "Shop and Unlocks config page over the scene, settings readable."
     },
     {
       "path": "docs/screenshots/lead-hunt.png",
       "kind": "capture",
-      "sha256": "fabf15a75af94582ea590e5624f134a0c53b9b9b7a6222d323e3b33cc55edafe",
+      "sha256": "e62660f4821aadd21308985b3fad60e97349957a3e7c026413a7045068d91f39",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "At dusk both marked zombies and the Gravekeeper stand out more clearly at thumbnail size than either dialogue scene."
+      "note": "Dusk hunt: two bound zombies marked by the Writ, Gravekeeper and player in frame."
     },
     {
       "path": "docs/screenshots/progress.png",
       "kind": "capture",
-      "sha256": "93975b8d2775d500f3edcde2779ff4de1e83b8788c904eac4c452a307ce66342",
+      "sha256": "491de075667fdeb7ff733ab6341ed8b506b29ee64e7d7c5f90c4402c8eec75ef",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The closer framing shows seven Demon Eye kills and three remaining."
+      "note": "Gravekeeper's Demon Eye tally toward unlocking loot."
     },
     {
       "path": "docs/screenshots/shop.png",
       "kind": "capture",
-      "sha256": "6c624a4d90e92803022fc22cf4dcb6a4f61a96fbeacca2101e2260a5364d6ebb",
+      "sha256": "46073eef8db15b67796c88d600984710d5884a3d0965bd7700e2993fb6fabedf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -111,7 +111,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The complete Writ tooltip sits below the stock."
+      "note": "Shop with the Writ of Burial tooltip hovered; no cursor."
     },
     {
       "path": "media/icon-400.png",
@@ -120,7 +120,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "The portrait has visible margin on all edges, distinct hat and shoulders."
+      "note": "Hand-placed pixel Gravekeeper bust on a plain background."
     }
   ]
 }
